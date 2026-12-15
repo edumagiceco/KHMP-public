@@ -65,7 +65,7 @@ function review_begin(array &$j):void {
         }
         $public=$refs&&!array_filter($refs,fn($id)=>($sources[$id]['kind']??'')!=='web');
         $issues[$v['id']]=['id'=>$v['id'],'signature'=>review_signature($v),'label'=>$v['label'],'claim'=>$v['claim'],'refs'=>$refs,'group'=>$group,
-            'before'=>$c['text']??'','units'=>$c?($j['units'][$c['id']]??[]):[],'type'=>$c['type']??'',
+            'before'=>$c['text']??'','ruleDetail'=>$v['detail'],'units'=>$c?($j['units'][$c['id']]??[]):[],'type'=>$c['type']??'',
             'public'=>(bool)$public,'blocking'=>$v['state']==='fail','question'=>review_question($v,$c),
             'status'=>'검토 대기','reason'=>'','evidence'=>[]];
     }
@@ -150,7 +150,7 @@ function review_prompt(array $j,string $phase):array {
     $r=$j['review'];$input=['cutoff'=>$j['to'],'issues'=>[],'documents'=>[]];
     foreach($r['issues'] as $v){
         if(!$v['public'])continue;
-        $input['issues'][]=array_intersect_key($v,array_flip(['id','group','label','claim','before','refs','question','blocking','type','search','query']));
+        $input['issues'][]=array_intersect_key($v,array_flip(['id','group','label','claim','before','refs','question','blocking','type','search','query','ruleDetail']));
     }
     $text=['type'=>'string'];
     $list=fn($t)=>['type'=>'array','items'=>$t];
@@ -165,6 +165,7 @@ function review_prompt(array $j,string $phase):array {
         foreach($r['docs'] as $key=>$d)if(in_array($key,$wanted,true))$input['documents'][$key]=array_intersect_key($d,array_flip(['org','date','title','lines','origin']));
         $system.='각 issue id별 하나씩 판정한다. refs에 속하는 실제 lines의 문단 키(S01-1 등)만 evidence에 넣고, 관련 기관 원문과 후속 보도를 각각 한 문단 이상 대조한다. 제목 차이만으로 불일치 판정 금지. 기관 원발표를 전재한 보도는 독립 근거가 아니다. 날짜는 사건일과 발표일을 구분한다. 착수와 추가 승인 대기는 양립 가능하다. 각 search는 조사 기간 내 지정 발행처 목록의 후속 변경 탐색 결과다. changes는 관련 정정·취소 후보이며 missing은 조회하지 못한 대상 발행처다. 탐색 범위 안에서만 판정하고 미발견을 변경 없음으로 일반화하지 않는다. 질문은 현재 제시된 자료의 일치 여부다. 정정·반대 근거가 있으면 보류한다. '.
           'verdict match는 주체, 수량, 시점, 조건, 상태가 뒷받침되는 경우다. 초기 착수 사건은 초기 착수와 조건 일치 여부만 판정한다. 실제 인도·납품 일정이 확인 과제이면 일정 증거가 없을 때 open. 근거 부족은 open, 실질적 상충은 conflict, 오류 교정은 fix. 미확인을 미발표로 단정하지 않는다. '.
+          'blocking이 참이면 규칙이 실패했다. 실제 날짜나 수량 오류면 verdict fix로 원문이 뒷받침하는 수치만 바꾼 rewrite를 작성한다. 같은 사건·단위·주체·서술과 나머지 글자는 유지한다. 원문이 맞으면 match로 증거 문단을 제시한다. '.
           'reason은 결정 근거 65자 이내. question은 남은 업무 질문 70자 이내 또는 빈 문자열. rewrite는 문제가 있는 문장만 원문 범위에서 독립된 한국어 한 문장으로 수정하고 대상·수치·조건을 보존한다. 인도 일정 확인이 필요한 판단은 공급 확정과 실제 납품을 구분한 확인 권고문으로 구체화한다. 근거 번호 삽입 금지. 문장 없는 경고나 수정 불필요 시 빈 문자열. ';
         if($phase==='audit'){
             $input['proposals']=$j['_proposals']??[];
@@ -210,10 +211,16 @@ function review_rows(array $r,array $data):array {
     }
     return $out;
 }
+function review_quantity_text(string $s):string {
+    $numbers=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+    $s=preg_replace_callback('/\b('.implode('|',$numbers).')(?=\s+cycles?\b)/iu',static fn($m)=>(string)(1+array_search(strtolower($m[1]),$numbers,true)),$s);
+    return preg_replace_callback('/(?<![\d,.])(\d{1,3}(?:,\d{3})+)(?=\s*(?:개\s*)?주기)/u',static fn($m)=>str_replace(',','',$m[1]),$s);
+}
 function review_cycle(string $t):array {
-    $t=str_ireplace(['six cycles','twelve cycles'],['6 cycles','12 cycles'],$t);
-    preg_match_all('/(?:추가|additional)\s*(\d+)\s*(?:개\s*)?(?:주기|cycles?)/iu',$t,$m);
-    preg_match_all('/(\d+)\s*(?:개\s*)?주기\s*(?:의\s*)?추가\s*공급/u',$t,$reverse);
+    $t=review_quantity_text($t);
+    $value='(?<![\d.,-])(\d+)(?![\d.,])\s*(?:개\s*)?(?:주기(?:\s*분(?:량)?)?|cycles?\b)';
+    preg_match_all('/(?:추가(?:로|분|적인)?|additional)\s*'.$value.'/iu',$t,$m);
+    preg_match_all('/'.$value.'\s*(?:의|을|를|에\s*해당하는)?\s*추가\s*(?:공급|납품|계약)/iu',$t,$reverse);
     return array_values(array_unique(array_merge($m[1],$reverse[1])));
 }
 function review_guard(array $r,array $v,array $row):string {
@@ -232,12 +239,17 @@ function review_guard(array $r,array $v,array $row):string {
     if(!empty($v['search']['changes']))return '정정·변경 검토';
     if(!empty($v['search']['missing'])||empty($v['search']['titles']))return '조회 실패';
     if($row['verdict']==='open'||preg_match('/납품|인도|공급 일정/u',$v['before']))return '업무 확인';
-    if($row['verdict']!=='match'||$v['blocking'])return '수정 검토';
+    if($row['verdict']!=='match')return '수정 검토';
     $original=array_filter($v['refs'],fn($id)=>!str_starts_with($id,'X'));
     if(array_diff($original,array_keys($docs))||count($docs)<2)return '근거 부족';
     if(count(array_unique(array_column($docs,'org')))<2)return '동일 발행처';
     if(!array_filter($docs,fn($d)=>$d['org']!=='World Nuclear News'))return '원발표 필요';
-    if(!in_array($v['label'],['상태 불일치','복수 출처 대조','발표와 이행 상태'],true))return '업무 확인';
+    if($v['blocking']){
+        if(!in_array($v['label'],['시작일 불일치','발표일 불일치','계약일 불일치','완료일 불일치'],true))return '수정 검토';
+        $bound=[];
+        foreach($docs as $key=>$doc)$bound[]=['text'=>$proof[$key],'date'=>$doc['date']];
+        if(!research_dated_actions($v['before'])||research_date_issue($v['before'],$bound))return '날짜 재확인';
+    }elseif(!in_array($v['label'],['상태 불일치','복수 출처 대조','발표와 이행 상태'],true))return '업무 확인';
     $cycles=[];$starts=[];$pending=[];$completed=[];
     if(preg_match('/않|아니|미확정|취소|일부만|철회|부인|불확실|미승인|무산|번복|연기|계획|잠정|가정|예정|거부|유보/u',$v['before']))return '부정·조건 재확인';
     foreach($proof as $ref=>$t){
@@ -259,6 +271,10 @@ function review_guard(array $r,array $v,array $row):string {
                 $starts[]=strtolower($when).' '.(preg_match('/'.preg_quote($m[1],'/').',?\s+(20\d\d)/i',$t,$y)?$y[1]:substr($docs[$ref]['date'],0,4));
             }
         }
+    }
+    if($v['blocking']){
+        if(count($starts)!==count($docs)||count(array_unique($starts))!==1)return '날짜 재확인';
+        return '대조 완료';
     }
     if(count($cycles)===count($docs)&&count(array_unique($cycles))===1){
         $targets=[];
@@ -307,10 +323,11 @@ function review_patch(array &$j,array &$v,array $row):void {
     $v['proposal']=$after;
     $index=array_search($id,array_column($j['claims'],'id'),true);
     if($index===false||$j['claims'][$index]['text']!==$before||mb_strlen($after)<6)return;
-    // Keep factual assertions in the draft unless a person edits them. Auto edits
-    // must be conservative, explicitly scoped checks or recommendations.
+    // A fact can only change through the constrained, typed correction below.
     if(!in_array($v['type'],['판단','확인사항'],true)&&!$v['blocking'])return;
-    if(!preg_match('/확인|대조|점검|검토|문의/u',$after)||preg_match('/이미|완료|체결|미공개|미발표|되지 않았|보장|전량|[<>]/u',$after))return;
+    $factual=$v['blocking']&&$row['verdict']==='fix'&&$v['type']==='사실';
+    if($v['blocking']&&$row['verdict']!=='fix')return;
+    if((!$factual&&!preg_match('/확인|대조|점검|검토|문의/u',$after))||preg_match('/이미|완료|체결|미공개|미발표|되지 않았|보장|전량|[<>]/u',$after))return;
     $bound='';
     foreach($row['evidence'] as $key){
         $ref=explode('-',$key)[0];$bound.=' '.($j['review']['docs'][$ref]['lines'][$key]??'');
@@ -322,6 +339,13 @@ function review_patch(array &$j,array &$v,array $row):void {
         preg_match_all('/[A-Za-z][A-Za-z0-9-]{1,}|[가-힣]{2,}/u',$s,$matches);
         return array_unique(array_map(fn($w)=>mb_strtolower(preg_replace('/(?:에서|으로|에게|에는|에|는|을|를|가|와|과|의|이|은|로)$/u','',$w)),$matches[0]));
     };
+    // Restore an omitted possessive before accepting an otherwise grounded
+    // follow-up question. The exact phrase must be in the original and source.
+    if(!$factual&&preg_match('/^([가-힣]{3,18})의\s+(추가 공급|공급 일정|계약 조건)/u',$before,$prefix)
+        &&str_starts_with($after,$prefix[2])&&str_contains($bound,$prefix[1])){
+        $after=$prefix[1].'의 '.$after;
+        if(mb_strlen($after)>300)return;
+    }
     $old=$terms($before);$newTerms=$terms($after);$source=$terms($bound);
     $generic='/^(?:공급|추가|예정|확정|인도|일정|계획|주기|해당|상태|발표|관련|기존|설계|업무|실제|우선|운영|지원|공개|내용|현황|대한|연료|진행)$/u';
     foreach(array_intersect($old,$source) as $word)if(mb_strlen($word)>=2&&!preg_match($generic,$word)&&!str_contains(mb_strtolower($after),$word))return;
@@ -330,8 +354,32 @@ function review_patch(array &$j,array &$v,array $row):void {
         return;
     }
     $prior=research_numbers($before);$next=research_numbers($after);
-    if(array_diff($prior,$next))return;
-    if($new=array_diff($next,$prior)){
+    if($factual){
+        // A factual rewrite may only replace a date or a typed quantity. A
+        // newly invented event, entity, unit or qualifier remains blocked.
+        $shape=static fn($s)=>preg_replace('/\s+/u','',preg_replace('/\d+(?:[.,]\d+)*/u','#',$s));
+        if($shape($after)!==$shape($before)||$prior===$next||count($prior)!==count($next))return;
+        if(!in_array($v['label'],['시작일 불일치','발표일 불일치','수치 불일치','계약일 불일치','완료일 불일치'],true))return;
+        $docs=[];$proof=[];
+        foreach($row['evidence'] as $key){
+            $ref=explode('-',$key)[0];$d=$j['review']['docs'][$ref];
+            if(!in_array($ref,$j['claims'][$index]['refs'],true))continue;
+            $docs[$ref]=['date'=>$d['date'],'text'=>($docs[$ref]['text']??'').' '.$d['lines'][$key]];
+        }
+        if(!$docs||research_date_issue($after,$docs))return;
+        $found=research_numbers(research_localize(implode(' ',array_column($docs,'text')).' '.implode(' ',array_column($docs,'date'))));
+        if(array_diff($next,$found))return;
+        $quantities=static fn($values)=>array_values(array_filter($values,fn($n)=>!preg_match('/(?:년|월|일)$/u',$n)));
+        if($quantities($prior)!==$quantities($next)){
+            if($v['label']!=='수치 불일치')return;
+            $beforeQty=review_cycle($before);
+            if(count($beforeQty)!==1||count($quantities($next))!==1)return;
+            $qty=review_cycle($after);
+            if(count($qty)!==1||review_cycle(implode(' ',array_column($docs,'text')))!==$qty)return;
+            if(array_values(array_diff($prior,$quantities($prior)))!==array_values(array_diff($next,$quantities($next))))return;
+        }
+    }elseif(array_diff($prior,$next))return;
+    if(!$factual&&($new=array_diff($next,$prior))){
         // An additional quantity is allowed only with the same explicit qualifier
         // in both the claim's original sources and a separate cited paragraph.
         $q=review_cycle($after);
@@ -348,7 +396,7 @@ function review_patch(array &$j,array &$v,array $row):void {
     if(preg_match('/납품|인도/u',$before)&&!preg_match('/납품|인도/u',$after))return;
     $test=$j;
     $test['claims'][$index]['text']=$after;
-    if($v['blocking'])$test['claims'][$index]['type']='확인사항';
+    if($v['blocking']&&!$factual)$test['claims'][$index]['type']='확인사항';
     unset($test['review']);
     research_check($test);
     $bad=fn($x)=>array_map('review_signature',array_filter($x['checks'],fn($c)=>$c['state']==='fail'));
@@ -359,10 +407,27 @@ function review_patch(array &$j,array &$v,array $row):void {
 }
 function review_finalize(array &$j,array $rows):void {
     $r=&$j['review'];
+    $control=$j;unset($control['review']);research_check($control);
     foreach($r['issues'] as $id=>&$v){
         $row=$rows[$id]??null;
         if(!$row){$v['status']=$v['public']?'근거 부족':'직접 검토';continue;}
+        if($v['blocking']&&$v['claim']){
+            foreach($control['checks'] as $check)if($check['state']==='warn'&&$check['claim']===$v['claim']&&$check['label']===$v['label']){
+                $v['blocking']=false;$v['ruleDetail']=$check['detail'];$v['signature']=review_signature($check);
+            }
+        }
         $v['status']=review_guard($r,$v,$row);
+        $v['aiResult']=['match'=>'근거 일치','open'=>'근거 부족','fix'=>'수정 제안','conflict'=>'상충'][$row['verdict']];
+        $v['ruleResult']=$v['status'];
+        foreach($control['checks'] as $check){
+            if($check['state']==='fail'&&$v['claim']&&$check['claim']===$v['claim']){
+                if($v['status']==='대조 완료')$v['status']='규칙 재검사 보류';
+                $v['ruleResult']=$check['label'];
+            }
+        }
+        $v['arbitration']='AI '.$v['aiResult'].' / 규칙 '.$v['ruleResult'];
+        if($row['verdict']==='match'&&$v['status']!=='대조 완료')$v['arbitration'].=' · 이견 유지, 직접 확인';
+        if($v['blocking']&&$v['status']==='대조 완료')$v['arbitration'].=' · 날짜별 원문 재확인';
         $v['reason']=$row['reason'];$v['evidence']=$row['evidence'];
         if($v['status']!=='대조 완료'&&preg_match('/없다|미공개|미발표|발표되지 않|제시되지 않|명시되지 않/u',$v['reason'])){
             $v['modelNote']=$v['reason'];
@@ -371,7 +436,14 @@ function review_finalize(array &$j,array $rows):void {
         $v['verdict']=$row['verdict'];
         if($row['question']&&$v['status']!=='대조 완료')$v['question']=$row['question'];
         if($v['status']==='대조 완료')++$r['resolved'];
-        else review_patch($j,$v,$row);
+        else{
+            $count=count($r['changes']);
+            review_patch($j,$v,$row);
+            if(count($r['changes'])>$count){
+                $v['arbitration'].=' · 수정 후 재검사 통과, 검토자 확인 필요';
+                $v['retested']=true;
+            }elseif(!empty($v['proposal']))$v['arbitration'].=' · 제안 미적용, 원문 유지';
+        }
     }
     unset($v);
     $r['phase']='done';
@@ -421,10 +493,7 @@ function review_step(array &$j,?callable $transport=null,?array $indexes=null):v
             $limit=$j['reviewMode']==='deep'?7:5;
             require_demo($j['calls']<$limit,'검증 호출 한도에 도달했습니다. 미결 항목은 직접 확인하세요.');
             $payload=review_prompt($j,$phase);
-            $receipt=reserve_usage('all',cfg()['calls_day'],$transport===null?
-                ['research',cost_code('research',$j['id']),$label,run_model($j['model'])]:null);
-            ++$j['calls'];++$r['calls'];$j['_busy']=true;
-            research_save($j);
+            $receipt=research_reserve($j,$label,run_model($j['model']),$transport===null,true);
             try{
                 $ans=$transport?$transport('chat/completions',$payload):research_transport('chat/completions',$payload,$receipt,$j['model']);
             }finally{cost_close($receipt);}

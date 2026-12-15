@@ -20,7 +20,7 @@ export async function request(url, body = null, binary = false, columns = null) 
   if (!response.ok || response.redirected) {
     const info = await response.json().catch(() => ({}));
     const expired = response.redirected || [401, 403, 419].includes(response.status);
-    throw Error((info.error || '요청을 처리할 수 없습니다.') + (expired ? ' 다시 로그인하거나 새로고침하세요.' : ''));
+    throw Object.assign(Error((info.error || '요청을 처리할 수 없습니다.') + (expired ? ' 다시 로그인하거나 새로고침하세요.' : '')), {httpStatus:response.status});
   }
   if (binary) return response.blob();
   return response.json();

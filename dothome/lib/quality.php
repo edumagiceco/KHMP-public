@@ -128,7 +128,7 @@ function quality_markers(array $j):array {
         $event='';
         foreach($j['events'] as $ev)if(in_array($refs,$ev['refs'],true))$event=$ev['id'];
         $patterns=[
-            '추가 규모'=>'/(?:추가\s*[\d,.]+\s*(?:개\s*)?(?:주기|기|톤|kg|MW|GW)|additional\s+(?:[\d,.]+|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(?:cycles?|reactors?|tonnes?|MW|GW))/iu',
+            '추가 규모'=>'/(?:추가(?:로|분)?\s*[\d,.]+\s*(?:개\s*)?(?:주기|기|톤|kg|MW|GW)|\d+\s*(?:개\s*)?주기(?:분(?:량)?)?(?:의|을|를)?\s*추가\s*공급|additional\s+(?:[\d,.]+|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(?:cycles?|reactors?|tonnes?|MW|GW))/iu',
             '기한·목표 단서'=>'/\bby\s+20\d\d\b|20\d\d년(?:까지|을?\s*목표)/iu',
             '변경 폭'=>'/\b\d+\s+years?\s+(?:ahead of|earlier than|later than)|\d+년\s*(?:앞당|연기|단축)/iu'
         ];

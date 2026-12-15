@@ -610,3 +610,9 @@
     font-size: 13px;
   }
 }
+
+#bcMissing{padding:14px 18px;margin:12px 0;border:1px solid #eac787;border-radius:10px;background:#fffbf2;color:#67440c}
+#bcMissing summary{font-weight:700;cursor:pointer}
+#bcMissing p{font-size:14px;line-height:1.7}
+#bcMissing button{white-space:nowrap}
+

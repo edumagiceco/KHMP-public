@@ -1,4 +1,4 @@
-import { request, endpoint } from './client.js?v=p20';
+import { request, endpoint } from './client.js?v=recover1';
 
 const labels = { 'gpt-6.1-terra': 'Terra', 'gpt-6-luna': 'Luna' };
 const models = Object.keys(labels);

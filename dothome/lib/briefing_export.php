@@ -34,7 +34,7 @@ function brief_review(array $j):array {
     if(!$r||!$r['initial'])return [];
     $rows=['AI-검토'=>'최초 '.$r['initial'].'건 · 대조 완료 '.$r['resolved'].'건 · 보완 '.count($r['changes']).'문장 · 추가 요청 '.$r['calls'].'회. 재인용은 독립 확인으로 보지 않습니다. '.($r['note']??'')];
     foreach($r['issues'] as $id=>$v){
-        $rows['AI-'.$id]=trim(implode(' · ',array_filter([$v['status'],$v['label'],$v['claim'],implode(', ',$v['evidence']),$v['reason'],$v['status']==='대조 완료'?'':$v['question']])));
+        $rows['AI-'.$id]=trim(implode(' · ',array_filter([$v['status'],$v['arbitration']??'',$v['label'],$v['claim'],implode(', ',$v['evidence']),$v['reason'],$v['status']==='대조 완료'?'':$v['question']])));
     }
     foreach($r['extra'] as $ref)$rows['AI-'.$ref]=$r['docs'][$ref]['title'].' '.$r['docs'][$ref]['url'];
     foreach($r['changes'] as $change)$rows['수정전-'.$change['claim']]=$change['before'];
@@ -50,6 +50,15 @@ final class BriefingMismatch extends InvalidArgumentException {
         parent::__construct('출력 보류 · 본문 또는 근거 대조 실패 '.implode(', ',$missing));
     }
 }
+function brief_can_hold(array $j):bool {
+    if($j['state']!=='ready')return false;
+    $found=false;
+    foreach($j['checks'] as $v)if($v['state']==='fail'){
+        if(in_array($v['label'],['원문 인용 범위','인용 누락','발표일과 출처 도메인'],true))return false;
+        $found=true;
+    }
+    return $found;
+}
 function brief_verify(string $bytes,array $j):array {
     return office_archive($bytes,static function(ZipArchive $z)use($j,$bytes){
         $xml=office_xml($z,'Contents/section0.xml');
@@ -61,6 +70,11 @@ function brief_verify(string $bytes,array $j):array {
             if(str_starts_with($s,'부록 · '))$appendix++;
             $lines[$s][]=$pages;
             $raw.=' '.$s;
+        }
+        if(!empty($j['_warningCopy'])){
+            $pageWarnings=[];
+            foreach($lines as $s=>$nums)if(str_contains($s,'검증 보류 · 미승인')&&str_contains($s,'조사 기록'))array_push($pageWarnings,...$nums);
+            office_require(count(array_unique($pageWarnings))===$pages,'미승인 표시 누락');
         }
         $index=[];$lost=[];$digest=[];$ranks=[];$core=$pages-$appendix;
         $has=function($id,$text)use(&$index,&$lost,$lines){
@@ -87,7 +101,7 @@ function brief_verify(string $bytes,array $j):array {
         foreach($j['events'] as $v)
             $has($v['id'],$v['id'].' '.$v['date'].' · '.$v['title'].' / '.$v['status'].' '.briefing_refs($v['refs'],$sourceMap));
         $n=0;
-        foreach($j['checks'] as $v)if($v['state']==='warn'){
+        foreach($j['checks'] as $v)if($v['state']==='warn'||(!empty($j['_warningCopy'])&&$v['state']==='fail')){
             ++$n;$has($v['id'],$v['id'].' '.brief_notice($j,$v));
         }
         foreach(brief_review($j) as $key=>$line)$has($key,$key.' '.$line);
@@ -138,14 +152,23 @@ final class BriefingSheet {
         return $xml.office_para($seq,63,[[120,$signature]]);
     }
 }
-function briefing_hwpx(array $job,?array &$audit=null):string {
+function briefing_hwpx(array $job,?array &$audit=null,bool $warningCopy=false):string {
+    if($warningCopy){
+        office_require(brief_can_hold($job),'경고 검토본을 생성할 수 없습니다.');
+        $job['_warningCopy']=true;
+    }
     $target=$job['pages'];$approved=$job['state']==='approved';
     office_require($approved||$job['state']==='ready','먼저 보고서를 작성하세요.');
     office_require(in_array($target,[1,2,5],true),'지원하는 본문 목표는 1·2·5쪽입니다.');
     $sources=array_column($job['sources'],null,'id');
     office_require($job['claims']&&$sources&&count($sources)===count($job['sources']),'근거와 문장을 확인하세요.');
-    $warnings=[];
+    $warnings=[];$blocks=[];
     foreach($job['checks'] as $v){
+        if($warningCopy&&$v['state']==='fail'){
+            $warnings[]=$v;
+            $blocks[$v['claim']?:'전체'][]=$v['id'].' '.$v['label'];
+            continue;
+        }
         office_require(in_array($v['state'],['pass','warn'],true),'검증 보류 항목이 남아 있습니다.');
         if($v['state']==='warn')$warnings[]=$v;
     }
@@ -161,6 +184,10 @@ function briefing_hwpx(array $job,?array &$audit=null):string {
     };
     $parts=array_fill(0,$target,[]);
     $extra=[];
+    if($warningCopy){
+        $parts[0][]=['검증 보류 · 미승인','검토 전용','오류가 남아 있습니다. 승인·제출·의사결정에 사용하지 마세요.','warn'];
+        foreach($blocks as $id=>$reasons)$parts[0][]=['검증 보류 · 미승인',$id.' 확인',implode(' / ',$reasons),'warn'];
+    }
     $parts[0][]=['조사 개요','주제',$job['topic'],'body'];
     $parts[0][]=['조사 개요','범위',$job['region'].' / '.$job['field'].' · 사건 '.count($job['events']).'건 · 자료 '.count($sources).'건 · 검토 '.count($warnings).'건','body'];
     $parts[0][]=['조사 개요','검토 기준',$purpose,'body'];
@@ -183,6 +210,7 @@ function briefing_hwpx(array $job,?array &$audit=null):string {
         };
         $label=$c['id'].' P'.$rank.' '.$type;
         $group=$labels[$type];
+        if(isset($blocks[$c['id']]))$group='검증 보류 · '.$c['id'].' · 원문 확인 필요';
         if(preg_match('/^(?:이는|이러한|이에 따라|다만|해당|이 같은)\s/u',$c['text'])){
             $prior=($job['claims'][(int)substr($c['id'],1)-2]??null);
             if($prior&&array_intersect($prior['refs'],$c['refs']))$group.=' · '.$prior['id'].' 관련';
@@ -234,7 +262,7 @@ function briefing_hwpx(array $job,?array &$audit=null):string {
     if(($job['reviewMode']??'')==='case')$mode='기존 공개 사례 · 원문 재조회';
     if(!empty($job['review']['changes']))$mode.=' · AI 보완';
     if(!empty($job['parent']))$mode.=' 후 편집';
-    $version=($approved?'승인본 ':'검토본 ').$job['version'];
+    $version=$warningCopy?'검증 보류 · 미승인 '.$job['version']:($approved?'승인본 ':'검토본 ').$job['version'];
     $scope=$mode.' / '.$job['from'].' ~ '.$job['to'];
     $signature='조사 기록  '.$job['created'].'  ·  '.$version.'  ·  판본  '.substr($job['revision'],0,12);
     foreach($pages as $idx=>$sheet){
@@ -246,6 +274,7 @@ function briefing_hwpx(array $job,?array &$audit=null):string {
         ['<!--BODY-->'=>$body],$job['topic']."\n".$scope."\n".$version);
     $audit=brief_verify($bytes,$job);
     office_require($audit['pages']===count($pages),'쪽 구성 대조 실패');
+    $audit['warningCopy']=$warningCopy;
     $audit['target']=$target;
     $audit['expanded']=max(0,$audit['body']-$target);
     return $bytes;

@@ -1,5 +1,5 @@
-import { routePanel } from './routing.js?v=r1';
-import { request, endpoint } from './client.js?v=p20';
+import { routePanel } from './routing.js?v=recover1';
+import { request, endpoint } from './client.js?v=recover1';
 
 const count = (n) => Number(n || 0).toLocaleString('ko-KR');
 const decimal = (n, d = 2) => Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d });
@@ -34,7 +34,7 @@ function csv(data, fx) {
       '원/달러',
       '원화 하한',
       '원화 상한',
-      '집계 상태',
+      '집계 상태','요청 식별자',
     ],
   ];
   for (const r of data.reports) {
@@ -53,7 +53,7 @@ function csv(data, fx) {
         v.longWrites,
         fx,
         ...[v.lo, v.hi].map((x) => (x == null ? '' : won(x, fx).toFixed(6))),
-        v.state,
+        v.state,v.trace,
       ]);
     }
   }
@@ -179,7 +179,7 @@ export function costDesk(root, esc, health) {
         .map(
           (
             t,
-          ) => `<tr><td>${esc(t.stage)}<small>${esc(t.stamp.slice(11))} · ${{ unknown: '사용량 미확인', unpriced: '단가 없음', pending: '응답 미확인', range: '범위 추정', priced: '단가 적용' }[t.state]}</small></td>
+          ) => `<tr><td>${esc(t.stage)}<small>${esc(t.stamp.slice(11))} · ${esc(t.trace||'')} · ${{ interrupted:'응답 중단 · 과금 미확인', unknown: '사용량 미확인', unpriced: '단가 없음', pending: '응답 대기', range: '범위 추정', priced: '단가 적용' }[t.state]}</small></td>
       <td>${digits(t.input)}</td><td>${digits(t.cached)}</td><td>${digits(t.writes)}</td><td>${digits(t.output)}</td><td>${t.input == null ? '—' : count(+t.input + +t.output)}</td><td>${money(t)}</td></tr>`,
         )
         .join('')}</tbody></table></div>
@@ -217,6 +217,11 @@ export function costDesk(root, esc, health) {
     <p>${history ? '기록이 있는 날짜 기준' : '집계 ' + elapsed + '일 평균 × ' + days + '일 · 오늘 포함'}</p><small>${history ? '조회 월의 기록만 표시합니다.' : elapsed < 7 ? '관측 7일 미만 · 참고용 추정' : '월 전체를 같은 속도로 사용한다고 가정'}</small></section></div>
     <div class="bc-note">${restored ? '이전 실측 ' + count(restored) + '회 복원 · ' : ''}한도 기록 중 상세 내역 없음 ${count(Math.max(0, unknown))}회 · 비용 미확인 ${count(calls - priced)}회 (응답 대기 ${count(total(t, 'pending'))}회 포함).
     누락분은 금액에서 제외됩니다. 실제 청구액은 다를 수 있습니다.</div>
+    ${d.unconfirmed?.length?`<details id="bcMissing"><summary>중단·비용 미확인 내역　중단 ${count(total(t,'interrupted'))}회 · 비용 미확인 전체 ${count(calls-priced)}회</summary>
+    <p>선택 월의 미확인 요청 중 최근 30건입니다. 5분 이상 응답이 없으면 중단으로 표시하며 과금 여부는 확정하지 않습니다. 서버 한도에는 포함하고 금액 합계에서는 제외합니다. 실행 번호를 선택해 상세 기록을 대조하세요.</p>
+    <div class="bc-scroll"><table><thead><tr><th>실행 번호</th><th>시각 (UTC)</th><th>단계</th><th>요청 식별자</th><th>상태</th></tr></thead><tbody>
+    ${d.unconfirmed.map(u=>`<tr><td><button data-unconfirmed="${esc(u.ref)}">${esc(u.ref)}</button></td><td>${esc(u.stamp)}</td><td>${esc(u.stage)}</td><td>${esc(u.trace)}</td><td>${esc(({pending:'대기 중',interrupted:'응답 중단',unpriced:'단가 없음'})[u.state]||'응답 미확인')}</td></tr>`).join('')}
+    </tbody></table></div></details>`:''}
     <div id="rtPanel"></div>
     <section><div class="bc-heading"><h2>일별 추이</h2><div class="bc-actions"><button data-metric="cost" aria-pressed="${metric === 'cost'}">비용 상한</button><button data-metric="tokens" aria-pressed="${metric === 'tokens'}">토큰</button></div></div><div id="bcTrend">${chart()}</div></section>
     <section><div class="bc-heading"><h2>업무별 사용량</h2><small>캐시 읽기·쓰기는 입력에 포함됩니다.</small></div><div class="bc-scroll">
@@ -279,6 +284,12 @@ export function costDesk(root, esc, health) {
         // Cross-tab notification is optional. Server lock is already in flight.
       }
       return locking;
+    }
+    if(b.dataset.unconfirmed){
+      query={...query,filter:b.dataset.unconfirmed,page:1,task:'',family:''};
+      await load();
+      const detail=root.querySelector('.bc-run');if(detail){detail.open=true;detail.scrollIntoView({block:'center'});}
+      return;
     }
     if (b.id === 'bcRefresh') return load();
     if (b.id === 'bcCSV') return csv(data, fx);

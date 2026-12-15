@@ -1,5 +1,5 @@
 import { previewFile } from './preview.js?v=1';
-import { request, endpoint } from './client.js?v=p20';
+import { request, endpoint } from './client.js?v=recover1';
 import { releaseScanner, readImage, norm, candidates, arrange } from './connect-scan.js?v=p20';
 const paths = {
   scan: 'M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20M7 8h5m-5 8h10',

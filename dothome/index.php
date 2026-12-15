@@ -8,11 +8,12 @@
     <title>연료실 업무지원실 · AI4PM</title>
     <link rel="stylesheet" href="assets/app.css" />
     <link rel="stylesheet" href="assets/report.css" />
-    <link rel="stylesheet" href="assets/research.css?v=a3" />
+    <link rel="stylesheet" href="assets/research.css?v=recover1" />
     <link rel="stylesheet" href="assets/connect.css?v=f1" />
     <link rel="stylesheet" href="assets/desk.css?v=d1" />
     <link rel="stylesheet" href="assets/ux.css?v=p20" />
-    <link rel="stylesheet" href="assets/cost.css?v=r1" />
+    <link rel="stylesheet" href="assets/cost.css?v=recover1" />
+    <link rel="stylesheet" href="assets/forecast.css?v=q1" />
   </head>
   <body>
     <aside>
@@ -35,6 +36,6 @@
     </main>
     <dialog></dialog>
     <div id="toast" role="status"></div>
-    <script type="module" src="assets/app.js?v=a3"></script>
+    <script type="module" src="assets/app.js?v=q2"></script>
   </body>
 </html>

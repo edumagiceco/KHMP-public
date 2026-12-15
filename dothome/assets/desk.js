@@ -1,4 +1,4 @@
-import { request, endpoint } from './client.js?v=p20';
+import { request, endpoint } from './client.js?v=recover1';
 const seoul = () => new Date(Date.now() + 32400000).toISOString().slice(0, 10);
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const icon = (k) =>

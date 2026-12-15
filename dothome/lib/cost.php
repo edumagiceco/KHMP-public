@@ -93,6 +93,7 @@ function cost_totals():string {
     return "COUNT(*) calls, COUNT(input_tokens) measured, COUNT(lo) priced,
        SUM(state='range') estimated, SUM(restored) restored,
        SUM(state='pending' AND created>UTC_TIMESTAMP()-INTERVAL 5 MINUTE) pending,
+       SUM(state='interrupted' OR (state='pending' AND created<=UTC_TIMESTAMP()-INTERVAL 5 MINUTE)) interrupted,
        SUM(input_tokens) input, SUM(output_tokens) output, SUM(read_tokens) cached,
        SUM(write_tokens) writes, SUM(long_writes) longWrites,
        SUM(input_tokens IS NOT NULL AND read_tokens IS NULL) missingReads,
@@ -136,13 +137,17 @@ function cost_dashboard(array $d):array {
         $limit=20;
         $page=min($page,max(1,(int)ceil($total/$limit)));
         $offset=($page-1)*$limit;
+        $unconfirmed=query_db("SELECT run_code ref,task,step_name stage,created stamp,LEFT(request_id,12) trace,
+            CASE WHEN state='pending' AND created<=UTC_TIMESTAMP()-INTERVAL 5 MINUTE THEN 'interrupted' ELSE state END state
+            FROM ai4pm_cost_calls WHERE created>=? AND created<? AND lo IS NULL ORDER BY created DESC LIMIT 30",[$from,$to])->fetchAll();
         $reports=query_db("SELECT run_code ref,task,MAX(created) stamp,GROUP_CONCAT(DISTINCT model_name ORDER BY model_name) model,$group
             FROM ai4pm_cost_calls WHERE $where GROUP BY run_code,task ORDER BY stamp DESC,ref DESC LIMIT $limit OFFSET $offset",$params)->fetchAll();
         $steps=[];
         if($reports){
             $codes=array_column($reports,'ref');
             $in=implode(',',array_fill(0,count($codes),'?'));
-            $steps=query_db("SELECT run_code ref,step_name stage,created stamp,model_name model,state,restored,
+            $steps=query_db("SELECT run_code ref,step_name stage,created stamp,model_name model,LEFT(request_id,12) trace,
+                CASE WHEN state='pending' AND created<=UTC_TIMESTAMP()-INTERVAL 5 MINUTE THEN 'interrupted' ELSE state END state,restored,
                 input_tokens input,output_tokens output,read_tokens cached,write_tokens writes,long_writes longWrites,lo,hi
                 FROM ai4pm_cost_calls WHERE $where AND run_code IN ($in) ORDER BY created,request_id",[...$params,...$codes])->fetchAll();
         }
@@ -150,7 +155,7 @@ function cost_dashboard(array $d):array {
     }catch(Throwable $ex){if($pdo->inTransaction())$pdo->rollBack();throw $ex;}
     $cap=(int)(cfg()['calls_day']??300);
     $remaining=max(0,$cap-$amount);
-    return compact('routes','comparison','months','month','today','first','amount','remaining','cap','daily','quotas','tasks','reports','steps','total','page','limit')+
+    return compact('unconfirmed','routes','comparison','months','month','today','first','amount','remaining','cap','daily','quotas','tasks','reports','steps','total','page','limit')+
         ['now'=>gmdate('c'),'names'=>COST_TASKS,'rates'=>COST_RATES,'model'=>cfg()['model']??'예시','expires'=>$_SESSION['cost_until']??0];
 }
 function cost_action(string $op,array $d):array {

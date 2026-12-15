@@ -1,5 +1,5 @@
 import { previewFile } from './preview.js?v=1';
-import { endpoint, request } from './client.js?v=p20';
+import { endpoint, request } from './client.js?v=recover1';
 import { pdfImage } from './reader.js';
 // Store a run reference and synthetic issue settings, never the PDF contents or full drafts.
 

@@ -1,6 +1,6 @@
 import { purchaseDocs } from './operations.js?v=p20';
 import { trace, clearTrace, traceText } from './observation.js?v=p20';
-import { request, endpoint } from './client.js?v=p20';
+import { request, endpoint } from './client.js?v=recover1';
 export function fieldDesk(root, s, e, blocked, flush) {
   const $ = (q) => root.querySelector(q);
   let parent = null;

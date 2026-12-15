@@ -1,7 +1,7 @@
-import { sourceReview } from './sourceReview.js?v=a3';
-import { integrityView, collection, statistics } from './integrity.js?v=a3';
+import { sourceReview } from './sourceReview.js?v=recover1';
+import { integrityView, collection, statistics } from './integrity.js?v=recover1';
 import { previewFile } from './preview.js?v=1';
-import { endpoint, request } from './client.js?v=p20';
+import { endpoint, request } from './client.js?v=recover1';
 import { createUxc } from './uxc.js?v=f1';
 
 const names = ['자료 조사', '정보 정리', '시장 분석', '업무 영향', '보고서 작성', '근거 검증'];
@@ -83,6 +83,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
     reason = '',
     ack = false,
     error = '',
+    restoring = '',
     running = false,
     epoch = 0,
     consent = false,
@@ -372,7 +373,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
                   ? '<small>최신 구매안에 연결됐습니다.</small>'
                   : '<small>기존 승인본입니다. 구매안에는 최신 승인이 적용됩니다.</small>'
                 : btn('approve', '검토 완료 및 승인', '', 'primary', approve&&!job.unresolved?.length)) +
-            btn('export', approved ? '승인본 한글 미리보기' : '검토본 한글 미리보기', job.id, '', !failed&&!job.proof?.error)
+            btn('export', job.proof?.warningCopy?'검증 보류 · 경고 검토본 받기':approved ? '승인본 한글 미리보기' : '검토본 한글 미리보기', job.id, '', (!failed||job.proof?.warningCopy)&&!job.proof?.error)
       }</div>
       ${approved ? '' : '<small>승인하면 구매안에 연결되고 이전 구매안은 재검토 대상이 됩니다. UxC 자료가 포함된 경우에는 제목과 판본만 전달합니다.</small>'}</div>`;
   }
@@ -389,6 +390,8 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
       ${job.state === 'held' && job.mode === 'api' && [3, 4].includes(job.stage) ? btn('partial', '기존 분석만 묶기 · 무료', '', '', allowWrite()) : ''}
       ${job.retryable ? btn('retry', job.mode === 'api' ? '중단 단계 재시도 · 유료' : '중단 단계 재시도', '', '', allowWrite()) : ''}
       <span class="tag ${failed || job.state === 'held' ? 'warn' : ''}">${failed ? '검증 보류' : job.state === 'running' && paused ? (running ? '단계 완료 후 멈춤' : '일시 정지') : status[job.state]}</span></div></div>
+      ${restoring?`<p id="mxRecovered" class="note" role="status">${esc(restoring)}</p>`:''}
+      ${job.interruption?`<p class="alert">${esc(job.interruption.step)} 응답이 중단됐습니다. 관리자 화면에서 ${esc(job.version)}의 비용을 확인하세요.</p>`:''}
       ${job.error ? `<div class="alert">${esc(job.error)}</div>` : ''}
       ${paused && job.stage === 1 && !running ? '<div class="note">자료를 확인하고 제외할 출처를 선택한 뒤 계속 진행하세요.</div>' : ''}
       ${sourceReview(job,esc)}${metrics()}${collection(job,esc,job.stage===1&&paused&&!running,included)}${integrityView(job,esc,btn,role(),!!editing,panel)}
@@ -422,7 +425,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
               x,
             ) => `<div class="mx-item spread"><div><small>${esc(x.created)} · ${esc(x.version)} · ${esc(x.audience)}</small>
       <h3>${esc(x.topic)}</h3><span class="tag ${x.state === 'held' || x.blocked ? 'warn' : ''}">${x.blocked ? '검증 보류' : status[x.state]} ${x.stage}/6</span> <small>${kinds[x.mode]}</small></div>
-      <div class="row">${['ready', 'approved'].includes(x.state) ? btn('pair', '비교 기준', x.id) + btn('export', '한글 미리보기', x.id, '', !x.blocked) : ''}
+      <div class="row">${['ready', 'approved'].includes(x.state) ? btn('pair', '비교 기준', x.id) + btn('export', x.canHold?'경고 검토본':'한글 미리보기', x.id, '', !x.blocked||x.canHold) : ''}
       ${x.state === 'approved' ? btn('rewrite', '이어서 조사', x.id, '', allowWrite()) : ''}
       ${btn('open', compareJob && compareJob.id !== x.id ? '비교 열기' : '열기', x.id, 'primary')}</div></div>`,
           )
@@ -500,6 +503,33 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
     );
     if (j.state === 'running' && !paused) timer = setTimeout(step, j.mode === 'examples' ? 800 : 150);
   }
+  const transient=e=>[502,503,504].includes(e.httpStatus)||e instanceof TypeError||e instanceof SyntaxError||e.message==='요청을 처리할 수 없습니다.';
+  const waitForStatus=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function advanceSaved(request,stamp) {
+    try{return await call('step',request);}catch(e){
+      if(!transient(e)||!request.cursor)throw e;
+    }
+    for(const delay of [900,2100,4200]){
+      if(stamp!==epoch||job?.id!==request.id)break;
+      restoring='연결이 끊겨 저장된 단계와 요청 상태를 확인하고 있습니다.';draw();
+      await waitForStatus(delay);
+      if(stamp!==epoch||job?.id!==request.id)break;
+      try{
+        const current=await call('status',{id:request.id});
+        if(stamp!==epoch||job?.id!==request.id)break;
+        if(current.state!=='running'||current.cursor!==request.cursor){
+          restoring=current.state==='held'?'처리 결과 미확인 · 중복 과금을 막기 위해 멈췄습니다.':'저장된 결과를 복구했습니다. 처리된 단계는 다시 요청하지 않았습니다.';
+          return current;
+        }
+        if(paused)return current;
+        // Same cursor, no reservation on the server. A late request with
+        // this cursor is deduplicated on the server under its session lock.
+        restoring='저장된 단계에서 재개합니다.';draw();
+        return await call('step',request);
+      }catch(e){if(!transient(e))throw e;}
+    }
+    restoring='';throw Error('서버 상태를 확인하지 못했습니다. 기존 조사에서 계속 진행을 선택하세요.');
+  }
   async function step() {
     if (paused || running || !job || job.state !== 'running') return;
     if (job.mode === 'api' && document.body.classList.contains('guided')) {
@@ -518,7 +548,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
     }, 1000);
     draw();
     try {
-      const j = await call('step', { id, ...(job.stage === 1 ? { excludedIds: [...excluded], includeIds:[...included] } : {}) });
+      const j = await advanceSaved({ id,cursor:job.cursor, ...(job.stage === 1 ? { excludedIds: [...excluded], includeIds:[...included] } : {}) },stamp);
       if (stamp !== epoch || job?.id !== id) return;
       show(j, !paused && !(j.stage === 1 && pauseAtSearch));
     } catch (e) {
@@ -536,8 +566,10 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
   }
   async function download(id) {
     const data = job?.id === id ? job : await call('status', { id });
-    const file = await call('export', { id, revision: data.revision }, true);
-    return previewFile(file, '시장정보_' + data.version + '.hwpx');
+    const warningCopy=!!data.proof?.warningCopy;
+    if(warningCopy&&!confirm('검증 보류 문장이 포함된 미승인 검토본입니다. 검토 목적으로만 내려받으시겠습니까?'))return;
+    const file = await call('export', { id, revision: data.revision,warningCopy }, true);
+    return previewFile(file, (warningCopy?'검증보류_미승인_':'')+'시장정보_' + data.version + '.hwpx');
   }
   function stop() {
     epoch++;
@@ -559,7 +591,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
     selected = '';
     previous = null;
     compareJob = null;
-    form = formDefaults();reviewMode='standard';
+    restoring='';form = formDefaults();reviewMode='standard';
     error = '';
     active = -1;
     consent = false;
@@ -688,14 +720,22 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
           if (form.mode === 'api' && !consent) throw Error('전송 범위와 API 비용을 확인한 뒤 동의해 주세요.');
           const pdf = uxc.selection();
           if (pdf?.date > form.to) throw Error('조사 종료일보다 늦게 발행된 PDF는 사용할 수 없습니다.');
-          const created = await invoke('start', {
+          const startToken=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+          const params={startToken,
             ...form,reviewMode,
             pages: +form.pages,
             role: role(),
             consent: true,expectedModel:health.models?.research,
             previous: previous?.id,
             uxc: pdf,
-          });
+          };
+          let created;
+          try{created=await invoke('start',params);}catch(e){
+            if(stamp!==epoch||!transient(e))throw e;
+            await waitForStatus(900);
+            if(stamp!==epoch)return;
+            created=await invoke('start',params);
+          }
           uxc.invalidate();
           consent = false;
           compareJob = null;
@@ -718,7 +758,7 @@ export function createResearch({ esc, health, role, toast, publish, latest }) {
           if(job.stage===1&&job.sources.filter(x=>x.kind==='web'&&!excluded.has(x.id)).length+included.size>6)
             throw Error('공개 기사를 6건 이내로 선택하세요. 기존 자료 탭에서 제외할 수 있습니다.');
           const updated = await invoke('status', { id: job.id });
-          if (updated.stage !== job.stage || updated.state !== 'running') show(updated);
+          if (updated.cursor!==job.cursor || updated.stage !== job.stage || updated.state !== 'running') show(updated,updated.state==='running');
           else {
             paused = false;
             timer = setTimeout(step, 100);

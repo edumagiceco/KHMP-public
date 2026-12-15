@@ -17,6 +17,7 @@ const shapes = {
 };
 export const icon = (k) => `<svg class="ux-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${shapes[k]}"/></svg>`;
 const tasks = [
+  ['forecast','graph','분기 가격전망','정광·변환·농축의 원문과 판단을 한 분기로 묶습니다.','전망 검토본과 사후평가'],
   ['research', 'web', '시장동향 조사', '공개 발표와 UxC 발췌문을 검토합니다.', '출처가 연결된 한글 보고서'],
   ['report', 'paper', '정보지 두 호 비교', '교육용 PDF의 지수와 정정 내용을 비교합니다.', '분기 시장분석 보고서'],
   ['connect', 'person', '해외 출장·명함 찾기', '명함을 읽고 면담 이력과 약속을 확인합니다.', '출장보고서와 후속 일정'],
@@ -45,6 +46,7 @@ const grouped = [
       ['cost','API 비용 관리'],
     ],
   ],
+  ['graph','분기 가격전망',[['forecast','분기 가격전망']]],
   ['desk', '개인 업무비서', [['desk', '내 업무·통합 검색']]],
   [
     'web',

@@ -1,18 +1,19 @@
 import { initTrace, observe } from './observation.js?v=p20';
 import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=p20';
-import { landing, mainNav, documents, learning, experience } from './experience.js?v=cost1';
+import { forecastDesk } from './forecast.js?v=q2';
+import { landing, mainNav, documents, learning, experience } from './experience.js?v=q1';
 import { previewFile } from './preview.js?v=1';
-import { createDesk } from './desk.js?v=r1';
+import { createDesk } from './desk.js?v=recover1';
 import { protectWorkspace } from './sync.js?v=p20';
 import { changesDesk, changeSign, outdated } from './changes.js?v=p20';
-import { createConnect } from './connect.js?v=r1';
-import { createResearch } from './research.js?v=a3';
-import { fieldDesk } from './field.js?v=cost1';
-import { costDesk } from './cost.js?v=r1';
+import { createConnect } from './connect.js?v=recover1';
+import { createResearch } from './research.js?v=recover1';
+import { fieldDesk } from './field.js?v=recover1';
+import { costDesk } from './cost.js?v=recover1';
 import { columnPicker, selectedColumns } from './columns.js?v=p20';
-import { connect, endpoint, request } from './client.js?v=p20';
+import { connect, endpoint, request } from './client.js?v=recover1';
 import { readQuarter } from './reader.js?v=p20';
-import { createReportWorkbench } from './report.js?v=p20';
+import { createReportWorkbench } from './report.js?v=recover1';
 
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)],
@@ -167,6 +168,7 @@ const warnings = () => Object.keys(s.q).filter((k) => limits().some((v) => s.q[k
 const quote = () =>
   top('market') || { id: 'M00', text: '교육용 선승인 문장. 5월호 표 31과 12월호 표 33의 장기 전망을 대조했다.' };
 const fresh = () =>
+  !top('market')?.forecastStale &&
   (!top('market')?.marketSignature || signedMarket()) &&
   goodP() &&
   (!health.pilot || (quote().id !== 'M00' && s.reason.trim() !== '추진안 원본과 대조')) &&
@@ -418,7 +420,7 @@ function purchase() {
   let dif = diff(),
     q = quote(),
     last = top('buy'),
-    blocked = dif.length || !goodP() || (health.pilot && q.id === 'M00');
+    blocked = q.forecastStale || dif.length || !goodP() || (health.pilot && q.id === 'M00');
   const conclusion = dif.length
     ? '구매계획과 다른 조건이 ' + dif.length + '곳 있습니다.'
     : !goodP()
@@ -450,6 +452,7 @@ ${fullP() ? `<details><summary>허용 통화 ${currencies.size}종 · 시연 기
 ${act(btn('fix', '선택한 값으로 수정', 'primary', edit() && dif.length && goodP()), btn('fault', '오류 예제', '', edit()), btn('normal', '정상 예제', '', edit()), btn('extended', '통화·인도일 오류 예제', '', edit()))}<hr>
 ${upload('p')}<a href="assets/samples/samples.zip" download>실습 파일 내려받기 ↓</a>　<a href="assets/samples/field-buy.xlsx" download>4개 조건 한글 양식 ↓</a></section>
 <section><h2>${q.id === 'M00' ? '실습용 기본 근거' : '승인한 시장 근거'} ${q.id}</h2><div class=line>${esc(q.text)}</div>
+${q.forecastStale?'<p class="alert" id="fqStale">분기 전망 근거가 변경되었습니다. <a href="#forecast">변환 전망을 검토하고 다시 인계하세요.</a></p>':''}
 ${health.pilot ? note('실증용 구매문서에는 직접 작성한 시장 근거와 검토 사유가 필요합니다.', true) : ''}<div id="uxStale" class="alert" ${last && !fresh() ? '' : 'hidden'}>시장 근거, 검토 사유 또는 원본이 바뀌었습니다. 이전 구매안은 보존하고 재승인 전에는 출력을 보류합니다.</div>
 ${purchaseForm(s, esc, edit(), health.pilot)}${field('reason', '검토 및 수정 사유', s.reason, true)}<small>${blocked ? '기준값과 불일치를 먼저 해결하세요.' : !review() ? '검토 권한으로 전환하면 승인할 수 있습니다.' : '승인 후 문서를 미리 보고 각각 내려받을 수 있습니다.'}</small>
 ${act(btn('approveP', fresh() ? '✓ ' + last.id + ' 승인 완료' : last ? '변경 내용 재승인' : '구매안 승인', fresh() ? '' : 'primary', !blocked && review() && !fresh() && !!s.reason.trim()), btn('zip', '구매 문서 5개 미리보기', '', fresh()))}
@@ -658,13 +661,14 @@ function render() {
   const reporting = health.reportEnabled && location.hash === '#report';
   if (reporting) page = 1;
   const workspace = ['#research', '#briefings'].includes(location.hash);
-  if (workspace || ['#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost'].includes(location.hash))
+  if (workspace || ['#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost', '#forecast'].includes(location.hash))
     page = location.hash.slice(1);
   observe(
     {
       1: '시장',
       2: '구매',
       3: '취합',
+      forecast: '시장',
       research: '시장',
       briefings: '시장',
       connect: '면담',
@@ -682,6 +686,10 @@ function render() {
       `<a class="btn" href="#field">${esc(health.pilot)} · ${pilotRole} / 실증함·잠금</a>`;
     $('header .tag').textContent = '합성 실증 · 최종 판정은 실증함에서';
     if (pilotRole === '검토자') $('header [data-a=reset]').disabled = true;
+  }
+  if(page==='forecast'){
+    $('article').innerHTML='<div id="forecastDesk"></div>';
+    return forecastDesk($('#forecastDesk'),{...marketHooks,save});
   }
   if (page === 'cost') {
     $('article').innerHTML='<div id="costDesk"></div>';
@@ -830,7 +838,7 @@ function version(k, text, reason, lines, extra = {}) {
       ? Object.values(s.evidence || {})
       : k === 'buy'
         ? [s.purchaseFile]
-        : !extra.researchId && !extra.reportId && !extra.correction
+        : !extra.researchId && !extra.reportId && !extra.forecastRef && !extra.correction
           ? [s.priceFile]
           : []
   )
@@ -876,7 +884,7 @@ function changeP(k, j, v) {
   log('구매 조건 변경', s.changes.at(-1).join(' / '));
 }
 document.oninput = (e) => {
-  if (e.target.closest('#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
+  if (e.target.closest('#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
   let t = e.target,
     idx = t.dataset.sim;
   if (idx != null) {
@@ -909,7 +917,7 @@ document.oninput = (e) => {
       const approvedNow = fresh(),
         b = $('[data-a=approveP]');
       b.disabled =
-        (pilotRole &&
+        !!quote().forecastStale || (pilotRole &&
           (quote().id === 'M00' || s.reason.trim().length < 6 || sections(s, true).some((v) => v.trim().length < 4))) ||
         approvedNow ||
         !review() ||
@@ -946,7 +954,7 @@ document.oninput = (e) => {
   save();
 };
 document.onchange = async (e) => {
-  if (e.target.closest('#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
+  if (e.target.closest('#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
   let t = e.target;
   try {
     if (t.dataset.verify) {
@@ -1094,6 +1102,14 @@ document.onclick = async (e) => {
     d = $('dialog');
   try {
     if (['zip', 'acceptQ', 'approveP', 'acceptM', 'excel', 'exportM'].includes(a)) await workspaceState.flush();
+    if(['zip','approveP'].includes(a)&&quote().forecastId){
+      const ref=quote();
+      const freshData=await request(endpoint('forecast/load'),{id:ref.forecastId});
+      const it=freshData.job.items.cmo;
+      if(ref.forecastStale||it.decision?.adoptedRev!==ref.forecastRevision||!it.decision?.value||it.decision.wording!==ref.text){
+        ref.forecastStale=true;save();render();throw Error('변경된 분기 전망을 다시 인계하세요.');
+      }
+    }
     switch (a) {
       case 'close':
         return d.close();
@@ -1270,6 +1286,7 @@ document.onclick = async (e) => {
         toast('검토 사유나 조건을 수정하면 새 판본을 승인할 수 있습니다.');
         return;
       case 'approveP': {
+        if(quote().forecastStale)throw Error('변경된 분기 전망을 다시 인계하세요.');
         if (top('market')?.marketSignature && !signedMarket())
           throw Error('시장 근거가 변경됐습니다. 시장 검토본을 다시 작성하세요.');
         if (

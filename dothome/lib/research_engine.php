@@ -128,6 +128,7 @@ function research_numbers(string $s):array {
     // Keep named item counters typed. Do not turn unrelated counts into a match.
     $s=preg_replace('/(\d+)\s*(?:(?:개|기)(?:의)?\s*(?:농축\s*)?(?:캐스케이드|cascades?)|\s+(?:uranium\s+enrichment\s+)?cascades?\b)/iu','$1캐스케이드',$s);
     $s=preg_replace('/(?:캐스케이드|cascades?)\s*(\d+)\s*(?:기|개)/iu','$1캐스케이드',$s);
+    $s=review_quantity_text($s);
     // Normalize the counter only when the underlying unit is explicitly cycles.
     $s=preg_replace('/(\d+)\s*(?:개\s*)?주기/u','$1주기',$s);
     $s=preg_replace('/(\d+)\s+cycles?\b/i','$1주기',$s);
@@ -164,7 +165,8 @@ function research_transition(string $claim,array $sources):?array {
     $qualified='/(?:여부|예정|검토|가능성|미정|미확인|전망|추정|계획|보류|불확실|않|아니|없|못|전이다|목표|준비|하려|하기로|기대|필요|조건부|경우|요청|문의|확인해야|\?|subject to|\b(?:not|never|no|without|proposed|expected|pending|scheduled|plans?|may|might|will|would|could)\b)/iu';
     $assertion='(?:했|하였|됐|되었|된|되어|돼서|한\s*(?:상태|것|바|뒤|후|이후|다음|결과|바로|물량)|한다|합니다|한다는|된다|됩니다|되다|됨|함|시켰|중이|마쳤|끝냈|완료(?:이다|다)?|중$|[.。]?$)';
     $pieces=static fn($s)=>preg_split('/(?<=[.?!。])\s+|[\n;]|(?:했으나|했지만|했으며|했고|됐고|됐으며|되었으나|되어(?=\s)|돼서(?=\s)|한\s+(?:뒤|후|이후)(?=\s|,))\K/u',$s,-1,PREG_SPLIT_NO_EMPTY);
-    $advice=null;
+    $claim=preg_replace('/(?:실제\s*)?(?:인도|납품|출하|배송)\s*완료(?:와는|와|를|는|로)\s*(?:구별|구분|혼동하지|간주하지)/u','단계 구분',$claim,-1,$qualifiedDelivery);
+    $advice=$qualifiedDelivery?['warn','실제 인도와 구별하라는 검토 의견입니다. 납품 일정은 별도 자료에서 확인하세요.']:null;
     foreach($groups as $label=>[$ko,$en]){
         $pattern='~(?<![미불])'.$ko.'\s*'.$assertion.'~u';
         foreach($pieces($claim) as $part) {
@@ -201,19 +203,79 @@ function research_period_values(string $text):array {
     }
     return $map;
 }
+// Attach a date to the predicate in its clause, never to the first verb
+// elsewhere in the document. An announcement alone is not evidence of delivery.
+function research_dated_actions(string $text):array {
+    $text=research_calendar($text);
+    $types=[
+        '발표'=>'발표|공표|공시|보도|announced|published',
+        '계약'=>'체결|서명|signed',
+        '착수'=>'개시|시작|착수|began|commenced|started',
+        '완료'=>'완료|완공|준공|인도했|납품했|completed|delivered',
+        '기타'=>'개최|열렸|발생|시행'
+    ];
+    $actions=[];
+    $date='(?:(20\d\d)년\s*)?(\d{1,2})월\s*(\d{1,2})일';
+    if(!preg_match_all('/'.$date.'/u',$text,$dates,PREG_SET_ORDER|PREG_OFFSET_CAPTURE))return [];
+    $last=0;
+    foreach($dates as $i=>$d){
+        [$literal,$pos]=$d[0];$end=$pos+strlen($literal);
+        $left=substr($text,$last,$pos-$last);$last=$end;
+        $right=substr($text,$end,($dates[$i+1][0][1]??strlen($text))-$end);
+        $left=preg_split('/[;。\n]|[.!?]\s+/u',$left);
+        $left=mb_substr(end($left),-62);
+        $right=mb_substr(preg_split('/[;。\n]|[.!?]\s+/u',$right)[0],0,86);
+        $role=null;$offset=PHP_INT_MAX;
+        if(preg_match('/(계약일|시작일|착수일|발표일|완료일)(?:은|는|이|가)?\s*[:：]?\s*$/u',$left,$explicit)){
+            $role=match($explicit[1]){'계약일'=>'계약','시작일','착수일'=>'착수','완료일'=>'완료',default=>'발표'};
+            $offset=-1;
+        }
+        foreach($types as $key=>$re){
+            if($offset===-1)break;
+            if(preg_match('/(?:'.$re.')(?:일(?:자)?(?:은|는|이|가)?|(?:\s+[^,;.\n]{0,46})?\s+(?:on|as of))\s*[:：]?\s*$/iu',$left)){
+                $role=$key;break;
+            }
+            $verbPattern='/(?:'.$re.')(?:했|됐|되었|하였|한\s*(?:뒤|후)|되다|된\s*것|됨|함|(?<=[a-z])\b|(?=\s*(?:[,，.。]|$)))/iu';
+            if(preg_match($verbPattern,$right,$verb,PREG_OFFSET_CAPTURE)&&$verb[0][1]<$offset){
+                $role=$key;$offset=$verb[0][1];
+            }
+        }
+        if(!$role)continue;
+        $actions[]=['role'=>$role,'year'=>$d[1][0],'month'=>(int)$d[2][0],'day'=>(int)$d[3][0],'date'=>$literal];
+    }
+    return $actions;
+}
+function research_date_issue(string $claim,array $sources):?array {
+    $items=research_dated_actions($claim);
+    if(!$items)return null;
+    $evidence=[];
+    foreach($sources as $s){
+        $all=research_dated_actions($s['text']);
+        if(research_date($s['date']??'')){
+            $all[]= ['role'=>'발표','year'=>substr($s['date'],0,4),'month'=>(int)substr($s['date'],5,2),'day'=>(int)substr($s['date'],8,2)];
+        }
+        if(research_date($s['eventDate']??'')&&preg_match('/착수|개시|시작/u',$s['status']??'')){
+            $all[]=['role'=>'착수','year'=>substr($s['eventDate'],0,4),'month'=>(int)substr($s['eventDate'],5,2),'day'=>(int)substr($s['eventDate'],8,2)];
+        }
+        foreach($all as $e)$evidence[$e['role']][]=$e;
+    }
+    foreach($items as $i){
+        $role=$i['role'];$dates=$evidence[$role]??[];
+        if(!checkdate($i['month'],$i['day'],(int)($i['year']?:2000)))return ['fail','잘못된 날짜',$i['date'].' 표기를 확인하세요.'];
+        if(!$dates&&$role==='발표')continue;
+        foreach($dates as $d)if($i['month']===$d['month']&&$i['day']===$d['day']&&(!$i['year']||$i['year']===$d['year']))continue 2;
+        return ['fail',($role==='착수'?'시작':$role).'일 불일치',$i['date'].' · '.$role.' 날짜를 인용한 원문에서 확인하지 못했습니다. 발표일과 이행일을 따로 대조하세요.'];
+    }
+    return null;
+}
+
 function research_relations(string $claim,array $sources):?array {
     $raw=implode("\n",array_column($sources,'text'));
 
     $raw=research_calendar($raw);
     $claim=research_calendar($claim);
-    // Do not use an English press dateline as evidence for a start date.
-    if (preg_match('/시작했|착수했|개시했/u',$claim)
-        &&preg_match('/(?:(20\d\d)년\s*)?(\d{1,2})월\s*(\d{1,2})일/u',$claim,$when)
-        &&preg_match('/\b(?:began|started|commenced)\s+on\s+20\d\d년/iu',$raw)) {
-        $expected=($when[1]!==''?$when[1]:'20\d\d').'년 '.(int)$when[2].'월 '.(int)$when[3].'일';
-        if(!preg_match('/\b(?:began|started|commenced)\s+on\s+'.$expected.'/iu',$raw))
-            return ['fail','시작일 불일치','발표일이 아닌 본문에 명시된 시작일을 대조하세요.'];
-    }
+    $dateIssue=research_date_issue($claim,$sources);
+    if($dateIssue)return $dateIssue;
     // Keep each measure paired with its label rather than matching a bag of numbers.
     $facts=static function($value){
         $map=[];
@@ -262,12 +324,6 @@ function research_relations(string $claim,array $sources):?array {
         $support=array_filter($lines,fn($l)=>str_contains($l,$target)&&preg_match('/'.$state.'/iu',$l)&&!preg_match($uncertain,$l));
         if(!$support && preg_match('/'.$state.'/iu',$raw))
             return ['fail','변경 대상·확정 여부 확인','가능성 또는 다른 항목의 변경을 확정 사실로 인용했는지 확인하세요.'];
-    }
-    if(preg_match('/개최|열렸|발생|착수|체결|시행|인도했/u',$claim,$event)
-        &&preg_match('/(?:(20\d\d)년\s*)?(\d{1,2})월\s*(\d{1,2})일|20\d\d-\d\d-\d\d/u',$claim,$date)){
-        $actual=array_filter($lines,fn($l)=>str_contains($l,$event[0])&&str_contains($l,$date[0]));
-        if(!$actual&&!array_filter($sources,fn($s)=>!empty($s['eventDate'])&&in_array($date[0],[$s['eventDate'],date('Y년 n월 j일',strtotime($s['eventDate']))],true)))
-            return ['fail','사건일 근거 확인','발표일과 사건일을 구분하고 본문의 실제 일자를 대조하세요.'];
     }
     $available=research_period_values($raw);
     foreach(research_period_values($claim) as $period=>$values){

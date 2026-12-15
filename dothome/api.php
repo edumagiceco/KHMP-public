@@ -27,7 +27,7 @@ try {
     $pilot=pilot_uid();
     if($pilot!==null){
         $view=$pilot[1]==='R';
-        if($view&&!in_array($action,['health','events','logout','field/list','field/leave','field/review','connect/load','connect/summary','research/list','research/status','research/compare','research/export','report/status','report/sample','report/page','report/export'],true))
+        if($view&&!in_array($action,['health','events','logout','field/list','field/leave','field/review','forecast/load','forecast/decide','forecast/observe','forecast/reuse','forecast/gate','forecast/export','forecast/archive','connect/load','connect/summary','research/list','research/status','research/compare','research/export','report/status','report/sample','report/page','report/export'],true))
             throw new DemoProblem('검토자는 실증함에서 제출본만 판정할 수 있습니다.',403);
         if(!$view&&in_array($action,['field/review','research/approve','report/approve'],true))
             throw new DemoProblem('작성자는 자신의 검토본을 판정할 수 없습니다.',403);
@@ -48,7 +48,7 @@ try {
         response_json(['ok'=>true]);
     }
     if ($action==='report/clear') {
-        clean_session_data();
+        clean_session_data();unset($_SESSION['outlooks']);
         response_json(['ok'=>true]);
     }
     if ($action==='events') {
@@ -89,6 +89,10 @@ try {
         require_once __DIR__.'/lib/field.php';
         if(in_array($action,['field/enter','field/leave'],true))unset($_SESSION['cost_key'],$_SESSION['cost_until']);
         response_json(field_action(substr($action,6),$data));
+    }
+    if(str_starts_with($action,'forecast/')){
+        require_once __DIR__.'/lib/forecast.php';
+        response_json(fq_action(substr($action,9),$data,$pilot));
     }
     if ($action==='event') {
         add_event($data['role']??'',$data['title']??'',$data['detail']??'');

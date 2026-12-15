@@ -14,6 +14,7 @@ export function sourceReview(job,e){
     ${v.units.map(u=>`<p><small>${e([u.text,u.phase,u.match].join(' · '))}</small><br>
       ${[['주체·대상',u.subjects],['수량',u.values],['시점',u.dates],['조건',u.conditions]].map(([label,items])=>`<small>${label} · ${e(items?.join(', ')||(label==='주체·대상'?'문맥 확인':'표시 없음'))}　</small>`).join('')}</p>`).join('')}
     ${change?`<p class="rv-pass">자동 보완 후 재검사</p><p>${e(change.after)}</p>`:v.proposal?`<p>미적용 제안 · ${e(v.proposal)}</p>`:''}
+    ${v.arbitration?`<p class="rv-ruling">${e(v.arbitration)}</p>`:''}
     <p><b>판정 근거</b>　${e(v.reason||'추가 확인 중이거나 충분한 근거가 없습니다.')}</p>
     ${ok?'':`<p class="rv-question">${e(v.question)}</p>`}
     ${v.search?`<p><small>${e(v.search.from+' ~ '+v.search.to)} · 후속 제목 ${v.search.titles}건 중 변경 후보 ${v.search.changes.length}건 · 미조회 ${e(v.search.missing.join(', ')||'없음')}</small></p>${v.search.changes.map(s=>`<p>${e(s)}</p>`).join('')}`:''}

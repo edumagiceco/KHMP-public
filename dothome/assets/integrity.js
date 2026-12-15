@@ -43,7 +43,7 @@ export function integrityView(j,e,btn,role,editing,panel){
  <p>문장 ${a.claims}/${j.claims.length} · 사건 ${a.events}/${j.events.length} · 주의 ${a.warnings}건 · 출처 ${a.sources}건 · 원문 주소 ${a.urls}건</p>
  ${j.markers?.length?`<div class="ig-markers"><b>원문에서 보존한 수량·시점 단서</b>${j.markers.map(k=>`<p>${e(k.id+' · '+k.text+' ['+k.refs.join(', ')+']')}　${k.covered?'인용 문장에 수치 있음':'별도 보존 · 확인 필요'}</p>`).join('')}</div>`:''}
  <small>생성 문장과 파일을 대조했습니다. 조사 범위 밖의 정보와 사실 여부는 원문에서 확인하세요. 쪽수는 문서의 지정 구분 기준입니다.</small>`;
- return `<section id="igProof" class="ig-box">${pipeline}${proof}
+ return `<section id="igProof" class="ig-box">${pipeline}${a.warningCopy?'<div class="alert" id="igHeld">검증 보류 · 미승인 검토본만 제공됩니다. 원문을 대조하고 수정하기 전에는 승인할 수 없습니다.</div>':''}${proof}
  <details id="igWarnings" ${panel==='decision'?'open':''}><summary>승인 전 확인 · 미결 ${todo.length}건　${e(todo.join(' · '))}　/ 주의 ${warnings.length}건</summary>
  <p>담당자 필수와 추가 조사는 근거를 기록해야 승인이 가능합니다. 문장을 수정하면 새 판본에서 다시 검토합니다.</p>
  ${decisions||'추가 주의 없음'}

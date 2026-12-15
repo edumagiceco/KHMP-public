@@ -101,7 +101,7 @@ function finish_example(array &$r): void {
 }
 
 // Charge before dispatch, including attempts whose response is interrupted.
-function reserve_usage(string $bucket,int $limit,?array $info=null): ?string {
+function reserve_usage(string $bucket,int $limit,?array $info=null,?callable $checkpoint=null): ?string {
     $pdo=db();
     if($info!==null)cost_schema(); // Never run DDL inside a quota transaction.
     $pdo->beginTransaction();
@@ -112,6 +112,7 @@ function reserve_usage(string $bucket,int $limit,?array $info=null): ?string {
         $q=query_db('UPDATE ai4pm_usage SET amount=amount+1 WHERE quota_day=? AND bucket=? AND amount<?',[$day,$bucket,$limit]);
         require_demo($q->rowCount()===1,'오늘의 체험 한도에 도달했습니다.',429);
         $receipt=$info===null?null:cost_insert($info,$ts);
+        if($checkpoint)$checkpoint($receipt);
         $pdo->commit();
         return $receipt;
     } catch (Throwable $e) {

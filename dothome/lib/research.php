@@ -37,11 +37,12 @@ function research_save(array $j,bool $create=false):void {
 }
 function research_public(array $j):array {
     if(in_array($j['state'],['ready','approved'],true)){
-        if(in_array('fail',array_column($j['checks'],'state'),true)){
+        $warningCopy=brief_can_hold($j);
+        if(!$warningCopy&&in_array('fail',array_column($j['checks'],'state'),true)){
             $j['proof']=['error'=>'근거 검사 보류 · 본문을 수정한 뒤 파일을 다시 검사하세요.'];
         }else{
             try{
-                briefing_hwpx($j,$proof);
+                briefing_hwpx($j,$proof,$warningCopy);
                 $j['proof']=$proof;
             }catch(BriefingMismatch $e){
                 $j['proof']=['error'=>$e->getMessage(),'missing'=>$e->missing];
@@ -118,9 +119,24 @@ function research_start(array $data):array {
             $j['stage']=5;
         }
     }
+    if(isset($data['startToken']))$j['cursor']=bin2hex(random_bytes(12));
     if ($isApi) reserve_usage('visitor-'.owner_id(),$c['runs_session']);
     research_save($j,true);
     return $j;
+}
+// The quota, receipt and in-flight state must be committed together.
+function research_reserve(array &$j,string $label,string $model,bool $real,bool $review=false):?string {
+    $saved=$j;
+    try{
+        return reserve_usage('all',cfg()['calls_day'],$real?
+            ['research',cost_code('research',$j['id']),$label,$model]:null,
+            static function($receipt)use(&$j,$review,$label){
+                ++$j['calls'];
+                if($review)++$j['review']['calls'];
+                $j['_busy']=true;$j['_receipt']=$receipt;$j['_lastStep']=$label;
+                research_save($j);
+            });
+    }catch(Throwable $e){$j=$saved;throw $e;}
 }
 function research_advance(array &$j,array $data,?callable $transport=null,?array $indexes=null):void {
     $idx=$j['stage'];$live=$j['mode']==='api';
@@ -162,11 +178,7 @@ function research_advance(array &$j,array $data,?callable $transport=null,?array
             }
             $task=$combined?array_replace($j,['stage'=>4]):$j;
             $payload=$idx===0?research_select_payload($j,$pool):research_prompt($task);
-            $receipt=reserve_usage('all',$c['calls_day'],$transport===null?
-                ['research',cost_code('research',$j['id']),$combined?'업무 영향·초안':$step['name'],$c['model']]:null);
-            $j['calls']++;
-            $j['_busy']=true;
-            research_save($j);
+            $receipt=research_reserve($j,$combined?'업무 영향·초안':$step['name'],$c['model'],$transport===null);
             try{
                 $response=$transport===null?research_transport('chat/completions',$payload,$receipt,$j['model']):$transport('chat/completions',$payload);
             }finally{cost_close($receipt);}
@@ -243,13 +255,25 @@ function research_action(string $action,array $data):array {
                 $meta['publishers']=array_values(array_unique(array_column($row['sources'],'org')));
             }
             $items[]=$meta+array_intersect_key($row,array_flip(['id','topic','created','state','version','mode','stage','audience','summary','from','to','stats']))
-                +['blocked'=>in_array('fail',array_column($row['checks'],'state'),true)];
+                +['canHold'=>brief_can_hold($row),'blocked'=>in_array('fail',array_column($row['checks'],'state'),true)];
         }
         return ['items'=>$items];
     }
     if (in_array($action,['start','retry','revise'],true))
         require_demo(in_array($role,['통합 시연','작성자'],true),'작성자 역할을 확인하세요.',403);
-    if ($action==='start')return research_public(research_start($data));
+    if($action==='start'){
+        $token=$data['startToken']??null;
+        if($token!==null){
+            require_demo(is_string($token)&&preg_match('/^[a-f0-9]{32}$/D',$token),'작업 번호를 확인하세요.');
+            if(isset($_SESSION['researchStart'][$token]))return research_public(research_read($_SESSION['researchStart'][$token]));
+        }
+        $created=research_start($data);
+        if($token!==null){
+            $_SESSION['researchStart'][$token]=$created['id'];
+            $_SESSION['researchStart']=array_slice($_SESSION['researchStart'],-80,null,true);
+        }
+        return research_public($created);
+    }
     $j=research_read($data['id']??'');
     if($action==='compare')return ['pairs'=>research_pairs(research_index(research_read($data['previous']??'')),research_index($j))];
     if ($action==='recover'){
@@ -270,11 +294,18 @@ function research_action(string $action,array $data):array {
             }
             $j['steps'][4]['engine']='분석본 조립';
         }
+        if(isset($j['cursor']))$j['cursor']=bin2hex(random_bytes(12));
         $j['retryable']=false;$j['error']='';$j['state']='running';$j['steps'][$j['stage']]['state']='running';
         $j['steps'][$j['stage']]['summary']='';
         research_save($j);return research_public($j);
     }
     if ($action==='status') {
+        if(!empty($j['_busy'])&&$j['state']==='running'){
+            if(!empty($j['_receipt'])){
+                query_db("UPDATE ai4pm_cost_calls SET state='interrupted' WHERE request_id=? AND state='pending'",[$j['_receipt']]);
+            }
+            $j['interruption']=['step'=>$j['_lastStep']??'AI 요청','calls'=>$j['calls'],'time'=>date('Y-m-d H:i:s')];
+        }
         if(!empty($j['_busy'])&&isset($j['review'])&&$j['stage']===6&&$j['state']==='running'){
             unset($j['_busy'],$j['_proposals']);
             $j['state']='ready';$j['review']['phase']='done';
@@ -291,6 +322,15 @@ function research_action(string $action,array $data):array {
         return research_public($j);
     }
     if ($action==='step'){
+        // Session lock serializes status/step. A late duplicate never advances
+        // the next stage or reserves a second charge for this cursor.
+        if(isset($j['cursor'])){
+            require_demo(isset($data['cursor'])&&is_string($data['cursor']),'최신 화면에서 재개하세요.',409);
+            if(!hash_equals($j['cursor'],$data['cursor']))return research_public($j);
+            require_demo(empty($j['_busy']),'요청 처리 상태를 다시 확인하세요.',409);
+            $j['cursor']=bin2hex(random_bytes(12));
+        }
+        ignore_user_abort(true);
         research_advance($j,$data);
         return research_public($j);
     }
@@ -353,7 +393,8 @@ function research_action(string $action,array $data):array {
     }
     require_demo($j['revision']===($data['revision']??''),'최신 판본을 확인하세요.');
     research_check($j);
-    require_demo(!in_array('fail',array_column($j['checks'],'state'),true),'보류 문장을 수정하고 다시 검사하세요.');
+    $warningCopy=$action==='export'&&($data['warningCopy']??false)===true&&brief_can_hold($j);
+    require_demo($warningCopy||!in_array('fail',array_column($j['checks'],'state'),true),'보류 문장을 수정하거나 경고 검토본을 선택하세요.');
     if ($action==='approve'){
         require_demo(!$j['unresolved'],'미결 주의 항목을 검토하세요. '.implode(', ',$j['unresolved']));
         require_demo($j['state']==='ready' && in_array($role,['통합 시연','검토자'],true) && ($data['ack']??false)===true,'검토자 원문 확인이 필요합니다.',403);
@@ -366,7 +407,8 @@ function research_action(string $action,array $data):array {
     }
     if ($action==='export'){
         require_once __DIR__.'/briefing_export.php';
-        $bytes=briefing_hwpx($j,$verified);
+        $bytes=briefing_hwpx($j,$verified,$warningCopy);
+        header('X-AI4PM-Review: '.($warningCopy?'held':'normal'));
         header('X-AI4PM-Verified: '.$verified['sha256']);
         header('X-AI4PM-Pages: '.$verified['pages']);
         binary_response($bytes,'application/hwp+zip');

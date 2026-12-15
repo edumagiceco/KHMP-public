@@ -1,0 +1,76 @@
+#forecastDesk{--ink:#11384e;--spruce:#006c60;--line:#d3e2e5;max-width:1360px;margin:auto;min-width:0;scroll-margin-top:80px}
+#forecastDesk h1,#forecastDesk h2,#forecastDesk h3{color:var(--ink);letter-spacing:-.035em;margin:0}
+#forecastDesk h1{font-size:clamp(23px,2.1vw,32px)}
+#forecastDesk h2{font-size:20px}
+#forecastDesk h3{font-size:17px;margin:16px 0 8px}
+#forecastDesk p{margin:8px 0 13px;line-height:1.7}
+#forecastDesk small{color:#4c6577;font-size:13px;line-height:1.55}
+#forecastDesk button{min-height:38px;font-size:14px;border-radius:8px;padding:7px 13px}
+#forecastDesk button.selected,#forecastDesk button.primary{background:#00675e;color:white;border-color:#00675e}
+#forecastDesk button.done{color:#07554f;background:#daf4ed}
+#forecastDesk button:hover:not(:disabled){border-color:#008078;box-shadow:0 2px 4px #0b3d4b16}
+#forecastDesk fieldset{padding:0;margin:0;border:0;min-width:0}
+#forecastDesk label{display:block;margin:5px 0 9px;color:#36576b;font-weight:650;font-size:14px;min-width:0}
+#forecastDesk input,#forecastDesk textarea,#forecastDesk select{display:block;margin:5px 0 0;width:100%;max-width:100%;font:inherit;font-size:15px;font-weight:400;background:#fff;color:var(--ink);padding:9px;border:1px solid #adbfcd;border-radius:6px;min-width:0}
+#forecastDesk input:disabled,#forecastDesk select:disabled,#forecastDesk textarea:disabled{background:#f2f6f8}
+#forecastDesk input[type=hidden]{display:none}
+#forecastDesk input[type=number]{font-variant-numeric:tabular-nums}
+#forecastDesk .fq-head,#forecastDesk .fq-context,#forecastDesk .fq-actions,#forecastDesk .fq-tabs,#forecastDesk .fq-products{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;min-width:0}
+#forecastDesk .fq-actions,#forecastDesk .fq-products{justify-content:flex-start;margin:9px 0}
+#forecastDesk .fq-head>.fq-actions{align-items:end}
+#forecastDesk .fq-head>.fq-actions label{margin:0}
+#forecastDesk .fq-context{font-size:14px;color:#406172}
+#forecastDesk .fq-tabs{gap:4px;margin:15px 0;padding:5px;background:#e1eaf0;border-radius:10px}
+#forecastDesk .fq-tabs button{flex:1;white-space:nowrap;padding:7px 8px;background:transparent;border:0}
+#forecastDesk .fq-tabs button.selected{background:white;color:#005b54;box-shadow:0 2px 5px #05273c20;font-weight:800}
+#forecastDesk .fq-overview{background:linear-gradient(115deg,#103149 20%,#075254);padding:25px 30px;display:flex;justify-content:space-between;align-items:center;border-radius:14px;color:#edfafa;gap:25px}
+#forecastDesk .fq-overview h2{font-size:clamp(22px,2vw,30px);color:white;margin-top:4px}
+#forecastDesk .fq-overview small{color:#91e7d4;font-weight:700}
+#forecastDesk .fq-light{color:#0a403e;border:0;background:#b1f2e1}
+#forecastDesk .fq-meter{width:24%;font-size:14px;color:#c8eee8}
+#forecastDesk .fq-meter b{display:block;color:#fff;font-size:42px;line-height:1.2}
+#forecastDesk .fq-meter b small{font-size:25px}
+.fq-meter div{display:flex;gap:6px;margin:12px 0}
+.fq-meter i{height:8px;flex:1;border-radius:4px;background:#ffffff33}
+.fq-meter .filled{background:#6ceacf}
+#forecastDesk .fq-card{background:#fff;padding:21px 24px;margin:16px 0 0;border:1px solid var(--line);border-radius:13px;min-width:0;box-shadow:0 3px 5px #143c5105}
+.fq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.fq-grid.col-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fq-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.fq-line:first-of-type{margin-top:12px}
+.fq-line small,.fq-scroll small{display:block}
+.fq-tag{background:#fef0d3;color:#774501;font-size:13px;font-weight:bold;padding:3px 10px;border-radius:13px;display:inline-block;white-space:nowrap}
+.fq-tag.ok{background:#dcf6ee;color:#075849}
+.fq-scroll{overflow-x:auto;max-width:100%;margin:15px 0}
+#forecastDesk table{border-collapse:collapse;width:100%;text-align:left;table-layout:auto}
+#forecastDesk th,#forecastDesk td{padding:11px 12px;font-size:14px;text-align:left;border:0;border-bottom:1px solid #dfebee;white-space:nowrap}
+#forecastDesk th{background:#eff5f6;color:#34566a}
+#forecastDesk td input{min-width:74px}
+.fq-num{font-size:18px;color:#007568}
+#forecastDesk details{padding:10px 0;margin-top:7px;border-top:1px solid var(--line)}
+#forecastDesk summary{cursor:pointer;font-size:14px;color:#145772;font-weight:bold}
+.fq-doc,.fq-series{padding:10px 16px;background:#f4f8fa;border-radius:9px;min-width:0}
+.fq-pdf img{display:block;width:100%;margin-top:8px}
+#forecastDesk .fq-msg,#fqNotice{padding:12px 15px;border-left:3px solid #008475;background:#e9f6f4;color:#115b58;margin:12px 0;border-radius:5px}
+.fq-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:10px}
+.fq-stats>div{font-size:14px;color:#456474;background:#f0f5f8;padding:12px 16px;border-radius:8px}
+.fq-stats b{display:block;font-size:23px;color:#12394b}
+.fq-series strong{display:block;font-size:27px;color:#006b63}
+.fq-series progress{display:block;width:100%;height:16px;accent-color:#007e70}
+.fq-cases{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#forecastDesk[aria-busy=true]{opacity:.68;pointer-events:none}
+#forecastDesk ol{padding-left:22px}
+#forecastDesk li{margin-top:12px}
+@media(max-width:1150px){.fq-cases{grid-template-columns:repeat(4,1fr)}.fq-doc .fq-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.fq-grid,.fq-grid.col-3{grid-template-columns:1fr}.fq-stats{grid-template-columns:repeat(2,1fr)}.fq-cases{grid-template-columns:repeat(3,1fr)}
+#forecastDesk .fq-card{padding:16px 12px}#forecastDesk .fq-overview{padding:18px;align-items:start;flex-direction:column;gap:10px}#forecastDesk .fq-meter{width:100%}#forecastDesk .fq-meter b{font-size:25px}
+#forecastDesk .fq-head .fq-actions{width:100%}#forecastDesk .fq-head label{width:100%}#forecastDesk .fq-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#forecastDesk .fq-tabs button{white-space:normal;font-size:13px;padding:3px}#forecastDesk .fq-products button{flex:1;font-size:13px;padding:6px 3px}.fq-doc .fq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fq-stats b{font-size:19px}}
+
+
+#forecastDesk .fq-overview p{color:#e0f4f1}
+#forecastDesk .fq-context small{display:inline}
+#forecastDesk .fq-actions{max-width:100%}
+#forecastDesk .fq-head>div,#forecastDesk label{min-width:0}
+#forecastDesk .fq-scroll input{max-width:120px}
+#forecastDesk small+small{margin-left:6px}
+
