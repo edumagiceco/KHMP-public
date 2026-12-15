@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>연료실 업무 현황</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/field.css" />
+    <script defer src="/shared.js"></script>
+    <script defer src="/field.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap top">
+        <a class="logo" href="/field" aria-label="연료실 업무 현황 홈">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#3479ff" />
+            <path
+              d="M4 21 Q11 13 18 19 T32 14 M6 26 Q12 19 18 24 T31 21 M7 14 Q12 9 18 13 T29 9"
+              stroke="white"
+              stroke-width="2.6"
+            /></svg
+          >연료실</a
+        >
+        <nav aria-label="업무 메뉴" id="nav"></nav>
+        <div class="env" id="env"></div>
+      </div>
+    </header>
+    <main class="wrap" id="desk" aria-live="polite">업무 자료를 여는 중입니다.</main>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="row split">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="닫기">×</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>보고서 3방식 비교 · 연료실</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/report-demo.css" />
+    <script defer src="/shared.js"></script>
+    <script defer src="/report-demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/field"
+          ><svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg
+          >연료실 대시보드</a
+        >
+        <span>12월 23일 시연</span><strong>합성 자료 · 업무 기록과 분리</strong>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="top">
+        <div>
+          <h1>보고서 작성 방식 비교</h1>
+          <p>같은 자료로 만든 초안을 읽고, 담당자가 직접 작성하거나 확인할 부분을 비교하세요.</p>
+        </div>
+        <div class="tools">
+          <button id="persist">검토 기록 저장</button><button id="history">저장 이력</button>
+          <button id="inputs">공통 자료 보기</button><button id="matrix">검토 항목 비교</button
+          ><button id="export">비교표 저장 ↓</button><button id="live" class="solid" hidden>Terra로 다시 작성</button>
+        </div>
+      </div>
+      <div id="loading" role="status">합성 입력을 확인하고 보고서를 구성하고 있습니다.</div>
+      <div id="content" hidden>
+        <section class="ribbon">
+          <div><b>2020년 2분기 농축시장</b><span id="reference"></span></div>
+          <div id="session"></div>
+        </section>
+        <div role="status" id="notice" hidden></div>
+        <nav id="sections" aria-label="공통 보고서 목차"></nav>
+        <div id="cards"></div>
+        <div class="subline">
+          <button id="how">시간과 검토량 산정 기준</button
+          ><span>검토 기록을 저장하면 다시 열 때 수정문과 검토 시간을 복원합니다.</span>
+        </div>
+      </div>
+    </main>
+    <dialog id="modal" aria-labelledby="dtitle">
+      <div class="dialog-head">
+        <h2 id="dtitle"></h2>
+        <button id="close" aria-label="닫기">닫기</button>
+      </div>
+      <div id="dialog-body"></div>
+      <div id="dialog-actions"></div>
+    </dialog>
+  </body>
+</html>

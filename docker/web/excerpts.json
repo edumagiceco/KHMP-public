@@ -1,0 +1,57 @@
+{
+  "The supplier extended maintenance at its conversion facility. The restart date has not been set, and no replacement shipments have been confirmed.": {
+    "status": "delay",
+    "body": {
+      "summary": "공급 시설의 정비가 연장되고 재가동 일정과 대체 물량이 확인되지 않아 납기 지연 우려가 커졌다.",
+      "supply": "공급사는 변환 시설의 정비를 연장했으며, 재가동 날짜는 정해지지 않았고 대체 물량도 확인되지 않았다.",
+      "demand": "구매자들의 연간 변환 수요와 주문 시점은 변하지 않았다.",
+      "selection": "같은 장기 지표를 비교하기 위해 장기 표끼리 비교하고, 현물 표는 거래 구분이 달라 제외했다.",
+      "limits": "유통업체의 재고는 단기 배송을 감당할 만큼 충분하지만 배송을 보장하지는 않으며, 현재 배송 기간 이후의 재고는 배정되지 않아 불확실하다.",
+      "question": "변환 시설의 재가동 일정은 언제 확정될 예정인가?"
+    }
+  },
+  "Correction Notice. The supplier withdrew the maintenance extension and confirmed normal shipments. This update supersedes the previous dispatch notice.": {
+    "status": "normal",
+    "body": {
+      "summary": "공급사가 정비 연장을 철회하고 정상 출하를 확인해 납기 지연 우려가 완화됐다.",
+      "supply": "공급사는 정비 연장 공지를 철회하고 정상 출하를 확인했으며, 이 정정은 이전 출하 공지를 대체한다.",
+      "demand": "구매자들의 연간 변환 수요와 주문 시점은 변하지 않았다.",
+      "selection": "같은 장기 지표를 비교하기 위해 장기 표끼리 비교하고, 현물 표는 거래 기준이 달라 제외했다.",
+      "limits": "유통업체의 재고는 단기 배송분을 충당할 수 있지만, 현재 배송 기간 이후에 쓸 재고는 확보가 확정되지 않았다.",
+      "question": "현재 배송 기간 이후의 납기에 대비해 재고를 어떻게 확보할 계획인가요?"
+    }
+  },
+  "Maintenance is taking more time than expected. The supplier cannot yet confirm the shipping date or the availability of replacement shipments.": {
+    "status": "delay",
+    "body": {
+      "summary": "정비가 예상보다 길어지고 출하일과 대체 물량을 아직 확인하지 못해 납기 지연 우려가 커졌다.",
+      "supply": "정비가 예상보다 오래 걸리고 있으며 공급사는 출하일이나 대체 물량의 확보 여부를 아직 확인하지 못하고 있다.",
+      "demand": "구매자들의 연간 변환 수요와 주문 시점은 변하지 않았다.",
+      "selection": "같은 유럽 변환 장기 지표와 기준 연도를 비교하기 위해 장기 표끼리 비교했으며, 현물 표는 거래 유형이 달라 제외했다.",
+      "limits": "유통업체의 재고는 단기 납품을 충당할 수 있으나 현재 납품 기간 이후의 재고는 확보가 확정되지 않아 그 이후 납품은 불확실하다.",
+      "question": "정비 후 재가동 일정과 대체 물량의 확보 가능성은 어떻게 되는가?"
+    }
+  },
+  "The operator postponed the end of its maintenance shutdown. No alternative volume has been secured and a new shipping date has yet to be agreed.": {
+    "status": "delay",
+    "body": {
+      "summary": "정비 종료가 연기되고 대체 물량과 새 출하일이 확보되지 않아 납기 지연 우려가 커졌다.",
+      "supply": "운영사는 정비 중단의 종료를 연기했으며, 대체 물량은 확보되지 않았고 새 출하일도 아직 합의되지 않았다.",
+      "demand": "구매자들의 연간 변환 수요와 주문 시점은 변하지 않았다.",
+      "selection": "같은 지역·계약 유형·기준·연도의 장기 표끼리 비교하고 계약 유형이 다른 현물 표는 제외했다.",
+      "limits": "유통업체의 재고는 단기 배송을 충당할 만큼 충분하지만, 현재 배송 기간 이후의 재고는 배정되지 않아 불확실하다.",
+      "question": "연기된 정비 종료와 재가동 일정은 언제이며 대체 물량을 확보할 계획이 있는가?"
+    }
+  },
+  "The outage will last longer than planned. Substitute suppliers have not confirmed replacement volumes or delivery dates.": {
+    "status": "delay",
+    "body": {
+      "summary": "정비 중단 기간이 늘어 대체 물량과 인도 일정을 확인할 필요가 있다.",
+      "supply": "대체 공급사는 물량과 인도일을 아직 확정하지 않았다.",
+      "demand": "구매자들의 연간 변환 수요와 주문 시점은 변하지 않았다.",
+      "selection": "같은 장기 지표를 비교하기 위해 장기 표끼리 비교하고, 현물 표는 거래 구분이 달라 제외했다.",
+      "limits": "유통업체의 재고는 단기 배송을 감당할 만큼 충분하지만 배송을 보장하지는 않으며, 현재 배송 기간 이후의 재고는 배정되지 않아 불확실하다.",
+      "question": "대체 물량과 인도 가능일은 언제 확정됩니까?"
+    }
+  }
+}

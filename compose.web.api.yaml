@@ -1,0 +1,19 @@
+services:
+  web:
+    environment:
+      SITE_MODE: api
+      SITE_MODEL: ${AI4PM_API_MODEL:-gpt-4.1-mini}
+      SITE_CALLS_DAY: ${AI4PM_CALLS_DAY:-30}
+      SITE_RUNS_SESSION: ${AI4PM_RUNS_SESSION:-3}
+    volumes:
+      - usage:/state
+    secrets:
+      - openai_key
+      - visitor_password
+secrets:
+  openai_key:
+    file: ${AI4PM_KEY_FILE:-./.secrets/openai_key}
+  visitor_password:
+    file: ${AI4PM_PASSWORD_FILE:-./.secrets/visitor_password}
+volumes:
+  usage:

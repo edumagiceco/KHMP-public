@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>닷홈 설정 파일 만들기 · 연료실 AI4PM</title>
+<style>
+*{box-sizing:border-box}body{background:#ecf2f5;color:#122f43;font:16px/1.55 system-ui,sans-serif;margin:0}main{max-width:760px;margin:32px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 36px #18394c12}header{background:#113345;color:white;padding:24px 34px}header small{color:#79ddc5;font-weight:700;letter-spacing:.05em}header p{margin:4px 0;color:#d4e4e9}h1{font-size:26px;margin:9px 0}form{padding:22px 34px 26px}h2{font-size:18px;margin:16px 0 8px}label{display:block;font-weight:600;font-size:15px}input,select,button{font:inherit;border:1px solid #bdcfd9;width:100%;border-radius:7px;padding:11px;margin:5px 0 10px;color:inherit;background:white}input:focus,select:focus{outline:2px solid #168171}button{background:#006b60;padding:13px;border:none;color:white;font-weight:bold;cursor:pointer}details{border-top:1px solid #dde6ed;margin-top:13px;padding:12px 0}summary{cursor:pointer;font-weight:600}small{font-size:14px}p{margin:6px 0 12px}aside{font-size:15px;background:#eef8f5;padding:12px 16px;border-radius:8px}code{overflow-wrap:anywhere}#msg{color:#085949;font-weight:650}#warning{color:#9c4507} .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}[hidden]{display:none!important}@media(max-width:640px){main{margin:0;border-radius:0}form,header{padding:20px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><small>AI4PM　/　설치 준비</small><h1>닷홈 설정 파일 만들기</h1><p>demo.example.org · PHP 8.4 · MySQL 8.0</p></header>
+<form autocomplete="off">
+<aside>압축을 푼 PC에서만 사용하는 도구입니다. 입력값은 네트워크로 보내거나 브라우저 저장소에 보관하지 않습니다. <b>생성된 PHP 파일에는 비밀번호가 들어 있습니다.</b></aside>
+<h2>1. 데이터베이스 연결</h2>
+<label>닷홈 DB 암호<input type="password" id="pass" autocomplete="new-password" required placeholder="FTP 암호와 다를 수 있습니다"></label>
+<details><summary>DB 접속 정보 확인</summary><div class="grid">
+<label>DB 서버<input id="host" value="localhost" required pattern="[a-zA-Z0-9.\-]+"></label>
+<label>포트<input id="port" type="number" min="1" max="65535" value="3306" required></label>
+<label>DB 이름<input id="db" value="example_user" required pattern="[a-zA-Z0-9_\-]+"></label>
+<label>DB 아이디<input id="user" value="example_user" required></label></div>
+<small>호스트와 포트는 기본값입니다. 닷홈에서 별도 값을 안내받았다면 바꾸세요.</small></details>
+<h2>2. 체험판 접속</h2>
+<label>방문자 암호<input type="password" id="visitor" autocomplete="new-password" minlength="16" required placeholder="DB 암호와 다르게 16자 이상"></label>
+<label>보고서 모드<select id="mode"><option value="examples">합성 예시 · 비용 없음</option><option value="api">실시간 OpenAI API · 운영자 과금</option></select></label>
+<div id="paid" hidden><label>운영자 전용 OpenAI API 키<input type="password" id="token" autocomplete="new-password" minlength="16"></label>
+<small>기본 gpt-6.1-terra · 하루 서버 전체 300회 요청, 세션당 3건 생성. 실제 호출에는 별도 API 요금이 발생합니다.</small></div>
+<h2>3. 저장 위치</h2>
+<label>업로드할 위치<select id="path"><option value="ai4pm-private.php">권장 · /hosting/example_user/ai4pm-private.php</option><option value="config.php">웹 루트 밖에 접근할 수 없을 때 · html/ai4pm/config.php</option></select></label>
+<p id="warning">파일을 채팅이나 메일로 공유하지 마세요. 서버에 올린 뒤 다운로드 폴더의 사본을 안전하게 관리하세요.</p>
+<button id="create" type="submit">설정 파일 다운로드</button><div id="msg" role="status"></div></form></main>
+<script>
+const el=id=>document.getElementById(id),v=id=>el(id).value;
+const offline=location.protocol==='file:';
+if(!offline){el('msg').textContent='파일을 PC에 저장한 뒤 직접 열어 주세요.';document.querySelectorAll('input,button,select').forEach(i=>i.disabled=true)}
+el('mode').onchange=()=>{let active=v('mode')==='api';el('paid').hidden=!active;el('token').required=active;if(!active)el('token').value=''};
+const quote=s=>"'"+s.replaceAll('\\','\\\\').replaceAll("'","\\'")+"'";
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();if(!offline)return;
+ if(v('visitor')===v('pass')){el('msg').textContent='방문자 암호는 다른 암호를 사용하세요.';return}
+ const params={db_host:v('host'),db_port:Number(v('port')),db_name:v('db'),db_user:v('user'),db_password:v('pass'),visitor_password:v('visitor'),mode:v('mode'),openai_key:v('mode')==='api'?v('token').trim():'',model:'gpt-6.1-terra',calls_day:300,runs_session:3};
+ const body="<?php\ndeclare(strict_types=1);\nreturn [\n"+Object.entries(params).map(([k,w])=>"    "+quote(k)+" => "+(typeof w==='number'?w:quote(w))+",").join('\n')+"\n];\n";
+ const u=URL.createObjectURL(new Blob([body],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=v('path');a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),3000);el('msg').textContent='다운로드한 '+v('path')+' 파일을 선택한 위치에 올려 주세요.';
+ for(const k of ['visitor','pass','token'])el(k).value='';
+};
+</script></body></html>

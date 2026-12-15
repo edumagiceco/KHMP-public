@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연료시장 분석실 · KHMP</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mvp.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183b60'/%3E%3Cpath d='M8 9h16v4H8zm0 7h12v3H8zm0 6h16v3H8z' fill='white'/%3E%3C/svg%3E">
+  <script src="/shared.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/cases.js" defer></script>
+  <script src="/stage2.js" defer></script>
+  <script src="/stage3.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+  <script src="/methods.js" defer></script>
+  <script src="/mvp.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="연료시장 분석실 홈">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="currentColor"/><path d="M9 10h18v4H9zm0 7h13v3H9zm0 6h18v3H9z" fill="white"/></svg>
+      <span><strong>연료시장 분석실</strong><small>원문 근거와 함께 검토하는 시장분석</small></span>
+    </a>
+    <div class="header-state"><span class="dot"></span> 로컬 시제품 <span class="divider">|</span> <span id="model-status">연결 상태 확인 중</span></div>
+  </header>
+  <nav class="nav" aria-label="작업 메뉴">
+    <a href="/field" class="nav-tab">연료실 업무 현황</a>
+    <button class="nav-tab active" data-view="cases" aria-selected="true">사례</button>
+    <button class="nav-tab" data-view="playbook" aria-selected="false">작성 지침서</button>
+    <button class="nav-tab" data-view="write" aria-selected="false">보고서 작성</button>
+    <button class="nav-tab" data-view="compare" aria-selected="false">보고서 비교</button>
+    <button class="nav-tab" data-view="mvp" aria-selected="false">통합 MVP 검토</button>
+    <button class="nav-tab" data-view="tuning" aria-selected="false">조정 기록</button>
+    <button class="nav-tab" data-view="validation" aria-selected="false">검증 결과</button>
+    <button class="nav-tab" data-view="eval" aria-selected="false">전문가 평가</button>
+    <button class="nav-tab" data-view="documents" aria-selected="false">자료 탐색 <span id="document-total"></span></button>
+    <button class="nav-tab" data-view="usage" aria-selected="false">LLM 사용량</button>
+    <span class="scope-label">검증용 보고서는 별도 권한으로 관리됩니다.</span>
+  </nav>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main class="workspace">
+    <section class="main-pane" id="main-pane" aria-label="작업 내용">
+      <div id="mvp-view" hidden></div>
+      <div id="cases-view">
+        <div class="pane-heading"><div><span class="small-label">학습 2019 1분기~2021 1분기 / 검증 2021 2분기~2023</span><h1>사례와 분할</h1></div><button id="refresh-cases" class="quiet">새로고침</button></div>
+        <div id="cases-summary" class="case-summary" aria-live="polite"></div>
+        <div class="document-filters"><select id="cases-market" aria-label="분야"><option value="">전체 분야</option><option>농축</option><option>정광</option><option>변환</option><option>종합</option></select><select id="cases-split" aria-label="구분"><option value="">학습·검증 전체</option><option value="TRAIN">학습</option><option value="VALID">검증</option></select></div>
+        <div id="cases-table" class="table-wrap"></div>
+        <p class="field-help">검증 쪽 사람 보고서는 지침서 기준 고정과 검증 작성이 끝난 뒤에만 채점기가 엽니다. 이 화면과 모든 API는 그 내용·구조화 결과를 보여 주지 않습니다.</p>
+      </div>
+      <div id="compare-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">사람 보고서(구조화) · Agent 보고서 · 채점표</span><h1 id="compare-title">보고서 비교</h1></div><span id="compare-badge" class="badge">검토 전 초안</span></div>
+        <div class="compare-toolbar">
+          <label for="compare-case">사례</label><select id="compare-case"></select>
+          <label for="compare-run">Agent 작성본</label><select id="compare-run"></select>
+          <button id="compare-write" class="primary" type="button">이 사례 작성 실행</button>
+          <span id="compare-write-help" class="field-help"></span>
+        </div>
+        <div id="compare-inputs" class="field-help"></div>
+        <div class="compare-columns">
+          <section class="paper compare-side" aria-label="사람 보고서"><h2>사람 보고서 <small>구조화 보기</small></h2><div id="compare-gold"></div></section>
+          <section class="paper compare-side" aria-label="Agent 보고서"><h2>Agent 보고서 <small>출처와 판단 근거 검토</small></h2><div id="compare-agent"></div></section>
+        </div>
+        <section class="paper" aria-label="채점표"><h2>채점표</h2><div id="compare-score"></div></section>
+      </div>
+      <div id="playbook-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">지침용 학습 보고서에서 만든 버전 고정 문서</span><h1>작성 지침서</h1></div><span id="playbook-badge" class="badge"></span></div>
+        <div class="compare-toolbar">
+          <label for="playbook-market">분야</label><select id="playbook-market"><option>농축</option><option>정광</option><option>변환</option></select>
+          <label for="playbook-version">버전</label><select id="playbook-version"></select>
+          <label for="playbook-diff">비교할 버전</label><select id="playbook-diff"><option value="">비교 안 함</option></select>
+        </div>
+        <div class="compare-columns">
+          <section class="paper"><h2>지침서 본문</h2><div id="playbook-body" class="markdown-body"></div></section>
+          <section class="paper"><h2>재료 사례와 출처 대응</h2><div id="playbook-side"></div></section>
+        </div>
+        <section class="paper"><h2>버전 차이</h2><pre id="playbook-diff-text" class="diff-text">비교할 버전을 고르세요.</pre></section>
+        <details class="paper"><summary>지침서 고치기 (저장하면 새 버전)</summary>
+          <form id="playbook-form">
+            <label for="playbook-text">본문(Markdown)</label><textarea id="playbook-text" rows="24"></textarea>
+            <label for="playbook-editor">편집자</label><input id="playbook-editor" required maxlength="100">
+            <label for="playbook-note">변경 이유</label><input id="playbook-note" required minlength="3" maxlength="500">
+            <button class="primary" type="submit">새 버전으로 저장</button>
+          </form>
+        </details>
+      </div>
+      <div id="write-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">자료 수집 → 수치표 → 항목별 작성 → 가격 전망 → 조립·자체 점검</span><h1>보고서 작성</h1></div><a href="/report-demo" id="report-demo-link" target="_blank" rel="noopener" hidden>12월 23일 · 보고서 3방식 비교 ↗</a></div>
+        <div class="compare-toolbar">
+          <label for="write-case">사례</label><select id="write-case"></select>
+          <label for="write-provider">공급자</label><select id="write-provider"><option value="terra">GPT-6.1 Terra · ChatGPT 구독</option><option value="anthropic">Anthropic Sonnet 5.5</option><option value="local">로컬 LLM</option></select>
+          <button id="write-start" class="primary" type="button">5단계 작성 실행</button>
+          <label for="write-run">작성 기록</label><select id="write-run"></select>
+          <button id="write-compare" class="quiet" type="button">보고서 비교로 이동</button>
+        </div>
+        <div id="write-access" class="field-help" aria-live="polite"></div>
+        <div id="write-stages" class="stage-list"></div>
+        <section class="paper"><h2>단계 산출물</h2><div id="write-detail"></div></section>
+      </div>
+      <div id="tuning-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">조정용 5건 · 반복별 지침서·프롬프트 버전과 점수</span><h1>조정 기록</h1></div><button id="refresh-tuning" class="quiet">새로고침</button></div>
+        <div id="tuning-table" class="table-wrap"></div>
+      </div>
+      <div id="validation-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">고정한 작성 기준으로 검증 사례를 한 번씩 작성한 결과</span><h1>검증 결과</h1></div><button id="refresh-validation" class="quiet">새로고침</button></div>
+        <div id="validation-body" class="paper"></div>
+      </div>
+      <div id="eval-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">작성자를 가리고 좌우 무작위 배치 · 저장 후 공개</span><h1>전문가 평가</h1></div></div>
+        <div class="compare-toolbar">
+          <label for="eval-case">사례</label><select id="eval-case"></select>
+          <label for="eval-reviewer">평가자</label><input id="eval-reviewer" maxlength="100" placeholder="이름">
+          <button id="eval-open" class="primary" type="button">평가 시작</button>
+        </div>
+        <div id="eval-body"></div>
+      </div>
+      <div id="documents-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">원문과 정제 상태</span><h1>자료 탐색</h1></div><span class="badge" id="ready-count"></span></div>
+        <div class="document-filters"><input id="document-query" type="search" placeholder="문서 제목 검색" aria-label="문서 제목 검색"><select id="document-filter" aria-label="자료 범위"><option value="ready">정제된 개발 자료</option><option value="all">전체 목록</option><option value="eval">평가용 목록</option></select></div>
+        <div id="document-table" class="table-wrap"></div>
+        <section id="document-detail" class="paper document-detail" hidden></section>
+      </div>
+      <div id="usage-view" hidden>
+        <div class="pane-heading"><div><span class="small-label">이 작업 저장소의 누적 기록</span><h1>LLM 사용량과 한도</h1></div><button id="refresh-usage" class="quiet">사용량 새로고침</button></div>
+        <p class="field-help">이 화면을 열어 두면 5초마다 갱신됩니다. 토큰은 응답 완료 후 확인된 값만 집계하며, 진행 중에는 예약 비용을 표시합니다.</p>
+        <div id="usage-overview" aria-live="polite"></div>
+        <section class="paper" id="provider-panel"><h2>분석 모델 공급자</h2>
+          <p class="field-help">새 보고서와 비교 화면에서 사용할 기본 공급자를 고릅니다. 실행 중인 보고서는 시작할 때 선택한 모델을 유지합니다. ChatGPT 구독 사용량은 아래 Anthropic API 비용 원장과 별도입니다.</p>
+          <div id="provider-status" aria-live="polite"></div>
+          <form id="provider-form">
+            <fieldset class="provider-choices"><legend>공급자</legend>
+              <label class="check-label"><input type="radio" name="provider" id="provider-terra" value="terra">GPT-6.1 Terra (ChatGPT 구독)</label>
+              <label class="check-label"><input type="radio" name="provider" id="provider-anthropic" value="anthropic">Anthropic (Claude Sonnet 5.5, 유료)</label>
+              <label class="check-label"><input type="radio" name="provider" id="provider-local" value="local">로컬 LLM (무료, 내부망 서버)</label>
+            </fieldset>
+            <label for="provider-operator">변경자</label><input id="provider-operator" required maxlength="100" value="로컬 운영자">
+            <label for="provider-reason">변경 이유</label><input id="provider-reason" required minlength="3" maxlength="1000" placeholder="공급자를 바꾸는 이유">
+            <button id="provider-save" class="primary" type="submit">공급자 저장</button>
+          </form>
+        </section>
+        <div class="usage-columns">
+          <section class="paper"><h2>호출 한도 설정</h2><p id="usage-admin" class="field-help"></p>
+            <form id="usage-settings">
+              <label for="usage-limit">운영 누적 한도 (USD)</label><input id="usage-limit" type="number" min="0" step="0.000000001" placeholder="비우면 .env 관리자 상한 사용">
+              <label for="usage-per-call">회당 최대 예약 비용 (USD)</label><input id="usage-per-call" type="number" min="0" step="0.000000001" placeholder="비우면 별도 회당 제한 없음">
+              <label for="usage-output">회당 최대 출력 토큰</label><input id="usage-output" type="number" min="128" step="1" placeholder="비우면 .env 출력 상한 사용">
+              <p class="field-help">출력 한도가 보고서에 필요한 양보다 작으면 생성이 중단될 수 있으며, 그때까지 사용한 토큰도 집계됩니다.</p>
+              <label class="check-label"><input id="usage-pause" type="checkbox">새 유료 호출 일시중지</label>
+              <p class="field-help">새 설정은 새 예약부터 적용됩니다. 이미 전송한 요청은 취소할 수 없으며 비용 예약을 유지합니다.</p>
+              <label for="usage-operator">변경자</label><input id="usage-operator" required maxlength="100" value="로컬 운영자">
+              <label for="usage-reason">변경 이유</label><input id="usage-reason" required minlength="3" maxlength="1000" placeholder="한도 변경 또는 일시중지 이유">
+              <button id="usage-save" class="primary" type="submit">한도 설정 저장</button>
+            </form>
+          </section>
+          <section class="paper"><h2>토큰 구성</h2><div id="usage-token-breakdown"></div><h2 class="usage-subheading">일별 사용량</h2><p class="field-help">한국시간 기준 최근 기록 14일. 누적 한도는 일자 변경 시 초기화되지 않습니다.</p><div id="usage-daily" class="table-wrap"></div></section>
+        </div>
+        <section class="paper usage-history"><h2>호출별 기록</h2><form id="usage-filter-form" class="document-filters"><input id="usage-run-filter" placeholder="실행 ID로 필터 (비우면 전체)" aria-label="사용량 실행 ID 필터"><button type="submit">조회</button></form><p id="usage-filter-summary" class="field-help"></p><div id="usage-calls" class="table-wrap"></div><div class="usage-pagination"><button id="usage-prev" class="quiet">이전</button><span id="usage-page"></span><button id="usage-next" class="quiet">다음</button></div></section>
+        <details class="paper usage-history"><summary>최근 한도 변경 기록</summary><div id="usage-policy-history"></div></details>
+        <p class="field-help">비용은 호출 당시 설정 단가로 계산한 앱 기준 금액입니다. 공급자 청구서, 다른 앱의 같은 키 사용, 세금·환율은 포함하지 않습니다. 예약 상한보다 큰 응답이나 미확인 요금은 신규 호출을 안전 중지합니다.</p>
+      </div>
+    </section>
+    <aside id="evidence-pane" class="evidence-pane" aria-label="선택한 원문 근거">
+      <div class="evidence-heading"><h2>원문 근거</h2><span class="badge quiet-badge">추적 가능</span></div>
+      <div id="evidence-content"><div class="evidence-empty"><span class="reference-symbol">[ ]</span><h3>근거를 선택하세요</h3><p>보고서의 근거 버튼이나 자료 목록의 문단을 선택하면 이곳에서 원문을 확인할 수 있습니다.</p></div></div>
+    </aside>
+  </main>
+</body>
+</html>

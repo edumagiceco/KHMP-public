@@ -1,0 +1,4110 @@
+{
+ "companies": [
+  {
+   "id": "P01",
+   "name": "노스라인",
+   "en": "Northline Energy",
+   "alias": "NLD",
+   "region": "북미",
+   "country": "캐나다",
+   "point": [
+    -116,
+    54
+   ]
+  },
+  {
+   "id": "P02",
+   "name": "웨스트포트",
+   "en": "Westport Office",
+   "alias": "WPO",
+   "region": "북미",
+   "country": "미국",
+   "point": [
+    -83,
+    48
+   ]
+  },
+  {
+   "id": "P03",
+   "name": "솔라리스",
+   "en": "Solaris Norte",
+   "alias": "SOL",
+   "region": "남미",
+   "country": "브라질",
+   "point": [
+    -54,
+    -12
+   ]
+  },
+  {
+   "id": "P04",
+   "name": "안데스",
+   "en": "Andes Pacific",
+   "alias": "APC",
+   "region": "남미",
+   "country": "칠레",
+   "point": [
+    -70,
+    -28
+   ]
+  },
+  {
+   "id": "P05",
+   "name": "노르딕",
+   "en": "Nordic Bridge",
+   "alias": "NBR",
+   "region": "유럽",
+   "country": "스웨덴",
+   "point": [
+    16,
+    62
+   ]
+  },
+  {
+   "id": "P06",
+   "name": "블루헤이븐",
+   "en": "Bluehaven Europe",
+   "alias": "BHV",
+   "region": "유럽",
+   "country": "프랑스",
+   "point": [
+    -1,
+    46
+   ]
+  },
+  {
+   "id": "P07",
+   "name": "아틀라스",
+   "en": "Atlas South",
+   "alias": "ATS",
+   "region": "아프리카",
+   "country": "남아프리카공화국",
+   "point": [
+    20,
+    -32
+   ]
+  },
+  {
+   "id": "P08",
+   "name": "사바나",
+   "en": "Savanna Hub",
+   "alias": "SVH",
+   "region": "아프리카",
+   "country": "케냐",
+   "point": [
+    36,
+    2
+   ]
+  },
+  {
+   "id": "P09",
+   "name": "오리온",
+   "en": "Orion Central",
+   "alias": "ORC",
+   "region": "아시아",
+   "country": "카자흐스탄",
+   "point": [
+    57,
+    49
+   ]
+  },
+  {
+   "id": "P10",
+   "name": "사쿠라",
+   "en": "Sakura Link",
+   "alias": "SKL",
+   "region": "아시아",
+   "country": "일본",
+   "point": [
+    136,
+    35
+   ]
+  },
+  {
+   "id": "P11",
+   "name": "서던크로스",
+   "en": "Southern Cross",
+   "alias": "SCX",
+   "region": "오세아니아",
+   "country": "호주",
+   "point": [
+    120,
+    -25
+   ]
+  },
+  {
+   "id": "P12",
+   "name": "블루헤이븐",
+   "en": "Bluehaven Pacific",
+   "alias": "BHV",
+   "region": "오세아니아",
+   "country": "뉴질랜드",
+   "point": [
+    172,
+    -42
+   ]
+  },
+  {
+   "id": "P13",
+   "name": "메리디언",
+   "en": "Meridian Outlook",
+   "country": "영국",
+   "point": [
+    -1,
+    52
+   ],
+   "alias": "Meridian"
+  },
+  {
+   "id": "P14",
+   "name": "코발트",
+   "en": "Cobalt Insights",
+   "country": "프랑스",
+   "point": [
+    2,
+    47
+   ],
+   "alias": "Cobalt"
+  },
+  {
+   "id": "P15",
+   "name": "리버게이트",
+   "en": "Rivergate Forum",
+   "country": "독일",
+   "point": [
+    10,
+    50
+   ],
+   "alias": "Rivergate"
+  },
+  {
+   "id": "P16",
+   "name": "베이뷰",
+   "en": "Bayview Advisory",
+   "country": "미국",
+   "point": [
+    -78,
+    38
+   ],
+   "alias": "Bayview"
+  },
+  {
+   "id": "P17",
+   "name": "세토",
+   "en": "Seto Research",
+   "country": "일본",
+   "point": [
+    134,
+    34
+   ],
+   "alias": "Seto"
+  },
+  {
+   "id": "P18",
+   "name": "펜브룩",
+   "en": "Penbrook Markets",
+   "country": "호주",
+   "point": [
+    150,
+    -32
+   ],
+   "alias": "Penbrook"
+  },
+  {
+   "id": "P19",
+   "name": "오로라",
+   "en": "Aurora Insight",
+   "country": "핀란드",
+   "point": [
+    25,
+    62
+   ],
+   "alias": "Aurora"
+  },
+  {
+   "id": "P20",
+   "name": "하버",
+   "en": "Harbor Review",
+   "country": "싱가포르",
+   "point": [
+    104,
+    1
+   ],
+   "alias": "Harbor"
+  }
+ ],
+ "people": [
+  {
+   "id": 0,
+   "name": "Michael Anderson",
+   "ko": "마이클 앤더슨",
+   "company": 0,
+   "title": "VP, Commercial",
+   "mail": "michael.anderson@firm1.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Sarah Williams",
+   "ko": "사라 윌리엄스",
+   "company": 12,
+   "title": "Market Analyst",
+   "mail": "sarah.williams@firm13.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2,
+   "name": "David Miller",
+   "ko": "데이비드 밀러",
+   "company": 1,
+   "title": "Partnerships Director",
+   "mail": "david.miller@firm2.example",
+   "attends": [
+    0
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Elena Martin",
+   "ko": "엘레나 마틴",
+   "company": 3,
+   "title": "Account Manager",
+   "mail": "elena.martin@firm4.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Victor Taylor",
+   "ko": "빅터 테일러",
+   "company": 4,
+   "title": "VP, Commercial",
+   "mail": "victor.taylor@firm5.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Alice Clark",
+   "ko": "앨리스 클라크",
+   "company": 5,
+   "title": "Market Analyst",
+   "mail": "alice.clark@firm6.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 6,
+   "name": "James Hall",
+   "ko": "제임스 홀",
+   "company": 6,
+   "title": "Partnerships Director",
+   "mail": "james.hall@firm7.example",
+   "attends": [
+    0,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Anna Kim",
+   "ko": "안나 김",
+   "company": 7,
+   "title": "Account Manager",
+   "mail": "anna.kim@firm8.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Luca Rossi",
+   "ko": "루카 로시",
+   "company": 8,
+   "title": "VP, Commercial",
+   "mail": "luca.rossi@firm9.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Emma Lewis",
+   "ko": "엠마 루이스",
+   "company": 9,
+   "title": "Market Analyst",
+   "mail": "emma.lewis@firm10.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Daniel White",
+   "ko": "대니얼 화이트",
+   "company": 10,
+   "title": "Partnerships Director",
+   "mail": "daniel.white@firm11.example",
+   "attends": [
+    0,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Claire Park",
+   "ko": "클레어 박",
+   "company": 11,
+   "title": "Account Manager",
+   "mail": "claire.park@firm12.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Sofia Singh",
+   "ko": "소피아 싱",
+   "company": 2,
+   "title": "VP, Commercial",
+   "mail": "sofia.singh@firm3.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Oliver Allen",
+   "ko": "올리버 앨런",
+   "company": 13,
+   "title": "Market Analyst",
+   "mail": "oliver.allen@firm14.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Maya Green",
+   "ko": "마야 그린",
+   "company": 14,
+   "title": "Partnerships Director",
+   "mail": "maya.green@firm15.example",
+   "attends": [
+    0,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Liam Scott",
+   "ko": "리암 스콧",
+   "company": 15,
+   "title": "Account Manager",
+   "mail": "liam.scott@firm16.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Grace Brown",
+   "ko": "그레이스 브라운",
+   "company": 16,
+   "title": "VP, Commercial",
+   "mail": "grace.brown@firm17.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Thomas Walker",
+   "ko": "토마스 워커",
+   "company": 17,
+   "title": "Market Analyst",
+   "mail": "thomas.walker@firm18.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Nina Silva",
+   "ko": "니나 실바",
+   "company": 18,
+   "title": "Partnerships Director",
+   "mail": "nina.silva@firm19.example",
+   "attends": [
+    0,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Ethan Wood",
+   "ko": "이선 우드",
+   "company": 19,
+   "title": "Account Manager",
+   "mail": "ethan.wood@firm20.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Michael Kim",
+   "ko": "마이클 김",
+   "company": 3,
+   "title": "Market Analyst",
+   "mail": "michael.kim@firm4.example",
+   "attends": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Sarah Rossi",
+   "ko": "사라 로시",
+   "company": 4,
+   "title": "Partnerships Director",
+   "mail": "sarah.rossi@firm5.example",
+   "attends": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 22,
+   "name": "David Lewis",
+   "ko": "데이비드 루이스",
+   "company": 5,
+   "title": "Account Manager",
+   "mail": "david.lewis@firm6.example",
+   "attends": [
+    0,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Elena White",
+   "ko": "엘레나 화이트",
+   "company": 6,
+   "title": "VP, Commercial",
+   "mail": "elena.white@firm7.example",
+   "attends": [
+    0,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Victor Park",
+   "ko": "빅터 박",
+   "company": 7,
+   "title": "Market Analyst",
+   "mail": "victor.park@firm8.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Alice Singh",
+   "ko": "앨리스 싱",
+   "company": 8,
+   "title": "Partnerships Director",
+   "mail": "alice.singh@firm9.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 26,
+   "name": "James Allen",
+   "ko": "제임스 앨런",
+   "company": 9,
+   "title": "Account Manager",
+   "mail": "james.allen@firm10.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Anna Green",
+   "ko": "안나 그린",
+   "company": 10,
+   "title": "VP, Commercial",
+   "mail": "anna.green@firm11.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Luca Scott",
+   "ko": "루카 스콧",
+   "company": 11,
+   "title": "Market Analyst",
+   "mail": "luca.scott@firm12.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Emma Brown",
+   "ko": "엠마 브라운",
+   "company": 12,
+   "title": "Partnerships Director",
+   "mail": "emma.brown@firm13.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Daniel Walker",
+   "ko": "대니얼 워커",
+   "company": 13,
+   "title": "Account Manager",
+   "mail": "daniel.walker@firm14.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Claire Silva",
+   "ko": "클레어 실바",
+   "company": 14,
+   "title": "VP, Commercial",
+   "mail": "claire.silva@firm15.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Sofia Wood",
+   "ko": "소피아 우드",
+   "company": 15,
+   "title": "Market Analyst",
+   "mail": "sofia.wood@firm16.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Oliver Anderson",
+   "ko": "올리버 앤더슨",
+   "company": 16,
+   "title": "Partnerships Director",
+   "mail": "oliver.anderson@firm17.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Maya Williams",
+   "ko": "마야 윌리엄스",
+   "company": 17,
+   "title": "Account Manager",
+   "mail": "maya.williams@firm18.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Liam Miller",
+   "ko": "리암 밀러",
+   "company": 18,
+   "title": "VP, Commercial",
+   "mail": "liam.miller@firm19.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Grace Martin",
+   "ko": "그레이스 마틴",
+   "company": 19,
+   "title": "Market Analyst",
+   "mail": "grace.martin@firm20.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Thomas Taylor",
+   "ko": "토마스 테일러",
+   "company": 0,
+   "title": "Partnerships Director",
+   "mail": "thomas.taylor@firm1.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Nina Clark",
+   "ko": "니나 클라크",
+   "company": 1,
+   "title": "Account Manager",
+   "mail": "nina.clark@firm2.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Ethan Hall",
+   "ko": "이선 홀",
+   "company": 2,
+   "title": "VP, Commercial",
+   "mail": "ethan.hall@firm3.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Michael Green",
+   "ko": "마이클 그린",
+   "company": 6,
+   "title": "Partnerships Director",
+   "mail": "michael.green@firm7.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Sarah Scott",
+   "ko": "사라 스콧",
+   "company": 7,
+   "title": "Account Manager",
+   "mail": "sarah.scott@firm8.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 42,
+   "name": "David Brown",
+   "ko": "데이비드 브라운",
+   "company": 8,
+   "title": "VP, Commercial",
+   "mail": "david.brown@firm9.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Elena Walker",
+   "ko": "엘레나 워커",
+   "company": 9,
+   "title": "Market Analyst",
+   "mail": "elena.walker@firm10.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Victor Silva",
+   "ko": "빅터 실바",
+   "company": 10,
+   "title": "Partnerships Director",
+   "mail": "victor.silva@firm11.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Alice Wood",
+   "ko": "앨리스 우드",
+   "company": 11,
+   "title": "Account Manager",
+   "mail": "alice.wood@firm12.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 46,
+   "name": "James Anderson",
+   "ko": "제임스 앤더슨",
+   "company": 12,
+   "title": "VP, Commercial",
+   "mail": "james.anderson@firm13.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Anna Williams",
+   "ko": "안나 윌리엄스",
+   "company": 13,
+   "title": "Market Analyst",
+   "mail": "anna.williams@firm14.example",
+   "attends": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Luca Miller",
+   "ko": "루카 밀러",
+   "company": 14,
+   "title": "Partnerships Director",
+   "mail": "luca.miller@firm15.example",
+   "attends": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Emma Martin",
+   "ko": "엠마 마틴",
+   "company": 15,
+   "title": "Account Manager",
+   "mail": "emma.martin@firm16.example",
+   "attends": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Daniel Taylor",
+   "ko": "대니얼 테일러",
+   "company": 16,
+   "title": "VP, Commercial",
+   "mail": "daniel.taylor@firm17.example",
+   "attends": [
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Claire Clark",
+   "ko": "클레어 클라크",
+   "company": 17,
+   "title": "Market Analyst",
+   "mail": "claire.clark@firm18.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Sofia Hall",
+   "ko": "소피아 홀",
+   "company": 18,
+   "title": "Partnerships Director",
+   "mail": "sofia.hall@firm19.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Oliver Kim",
+   "ko": "올리버 김",
+   "company": 19,
+   "title": "Account Manager",
+   "mail": "oliver.kim@firm20.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Maya Rossi",
+   "ko": "마야 로시",
+   "company": 0,
+   "title": "VP, Commercial",
+   "mail": "maya.rossi@firm1.example",
+   "attends": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Liam Lewis",
+   "ko": "리암 루이스",
+   "company": 1,
+   "title": "Market Analyst",
+   "mail": "liam.lewis@firm2.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Grace White",
+   "ko": "그레이스 화이트",
+   "company": 2,
+   "title": "Partnerships Director",
+   "mail": "grace.white@firm3.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Thomas Park",
+   "ko": "토마스 박",
+   "company": 3,
+   "title": "Account Manager",
+   "mail": "thomas.park@firm4.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Nina Singh",
+   "ko": "니나 싱",
+   "company": 4,
+   "title": "VP, Commercial",
+   "mail": "nina.singh@firm5.example",
+   "attends": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Ethan Allen",
+   "ko": "이선 앨런",
+   "company": 5,
+   "title": "Market Analyst",
+   "mail": "ethan.allen@firm6.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Michael Williams",
+   "ko": "마이클 윌리엄스",
+   "company": 9,
+   "title": "Account Manager",
+   "mail": "michael.williams@firm10.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Sarah Miller",
+   "ko": "사라 밀러",
+   "company": 10,
+   "title": "VP, Commercial",
+   "mail": "sarah.miller@firm11.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 62,
+   "name": "David Martin",
+   "ko": "데이비드 마틴",
+   "company": 11,
+   "title": "Market Analyst",
+   "mail": "david.martin@firm12.example",
+   "attends": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Elena Taylor",
+   "ko": "엘레나 테일러",
+   "company": 12,
+   "title": "Partnerships Director",
+   "mail": "elena.taylor@firm13.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Victor Clark",
+   "ko": "빅터 클라크",
+   "company": 13,
+   "title": "Account Manager",
+   "mail": "victor.clark@firm14.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Alice Hall",
+   "ko": "앨리스 홀",
+   "company": 14,
+   "title": "VP, Commercial",
+   "mail": "alice.hall@firm15.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 66,
+   "name": "James Kim",
+   "ko": "제임스 김",
+   "company": 15,
+   "title": "Market Analyst",
+   "mail": "james.kim@firm16.example",
+   "attends": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Anna Rossi",
+   "ko": "안나 로시",
+   "company": 16,
+   "title": "Partnerships Director",
+   "mail": "anna.rossi@firm17.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Luca Lewis",
+   "ko": "루카 루이스",
+   "company": 17,
+   "title": "Account Manager",
+   "mail": "luca.lewis@firm18.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Emma White",
+   "ko": "엠마 화이트",
+   "company": 18,
+   "title": "VP, Commercial",
+   "mail": "emma.white@firm19.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Daniel Park",
+   "ko": "대니얼 박",
+   "company": 19,
+   "title": "Market Analyst",
+   "mail": "daniel.park@firm20.example",
+   "attends": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Claire Singh",
+   "ko": "클레어 싱",
+   "company": 0,
+   "title": "Partnerships Director",
+   "mail": "claire.singh@firm1.example",
+   "attends": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Sofia Allen",
+   "ko": "소피아 앨런",
+   "company": 1,
+   "title": "Account Manager",
+   "mail": "sofia.allen@firm2.example",
+   "attends": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Oliver Green",
+   "ko": "올리버 그린",
+   "company": 2,
+   "title": "VP, Commercial",
+   "mail": "oliver.green@firm3.example",
+   "attends": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Maya Scott",
+   "ko": "마야 스콧",
+   "company": 3,
+   "title": "Market Analyst",
+   "mail": "maya.scott@firm4.example",
+   "attends": [
+    3
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Liam Brown",
+   "ko": "리암 브라운",
+   "company": 4,
+   "title": "Partnerships Director",
+   "mail": "liam.brown@firm5.example",
+   "attends": [
+    4
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Grace Walker",
+   "ko": "그레이스 워커",
+   "company": 5,
+   "title": "Account Manager",
+   "mail": "grace.walker@firm6.example",
+   "attends": [
+    1
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Thomas Silva",
+   "ko": "토마스 실바",
+   "company": 6,
+   "title": "VP, Commercial",
+   "mail": "thomas.silva@firm7.example",
+   "attends": [
+    2
+   ]
+  },
+  {
+   "id": 78,
+   "name": "Nina Wood",
+   "ko": "니나 우드",
+   "company": 7,
+   "title": "Market Analyst",
+   "mail": "nina.wood@firm8.example",
+   "attends": [
+    3
+   ]
+  },
+  {
+   "id": 79,
+   "name": "Michael Anderson",
+   "ko": "마이클 앤더슨",
+   "company": 8,
+   "title": "Partnerships Director",
+   "mail": "michael.anderson@firm9.example",
+   "attends": [
+    4
+   ]
+  }
+ ],
+ "events": [
+  {
+   "city": "비엔나",
+   "name": "글로벌 원자력 포럼",
+   "day": "2026-12-13"
+  },
+  {
+   "city": "토론토",
+   "name": "공급망 라운드테이블",
+   "day": "2026-09-15"
+  },
+  {
+   "city": "파리",
+   "name": "에너지 시장 워크숍",
+   "day": "2026-06-11"
+  },
+  {
+   "city": "런던",
+   "name": "연료시장 컨퍼런스",
+   "day": "2025-10-07"
+  },
+  {
+   "city": "서울",
+   "name": "글로벌 파트너 간담회",
+   "day": "2025-04-22"
+  }
+ ],
+ "staff": [
+  "이서준·과장",
+  "김민서·차장",
+  "박준호·부장",
+  "정수빈·대리",
+  "최윤호·과장",
+  "유정민·차장",
+  "오민재·과장",
+  "한지연·대리",
+  "권지훈·차장",
+  "임하늘·과장",
+  "신태호·팀장",
+  "장은서·대리"
+ ],
+ "news": [
+  {
+   "company": 0,
+   "source": "S01-R1",
+   "title": "서류 발급일이 12월 9일에서 12일로 변경",
+   "body": "출하 서류 발급이 3일 늦어집니다.",
+   "check": "계약상 납기 변경 여부는 회신 대기 중입니다.",
+   "ko": "서류 발급이 늦어져도 기존 납기일을 지킬 수 있습니까?",
+   "en": "Can you meet the agreed delivery date despite the paperwork delay?",
+   "date": "2026-12-06",
+   "kind": "상충",
+   "prior": "12월 2일 공지에는 9일로 기재. 12월 6일 정정 공지로 대체됨."
+  },
+  {
+   "company": 0,
+   "source": "S01-1",
+   "title": "설명회 날짜 정정 공지가 도착했습니다.",
+   "body": "기존 초청장과 새 공지의 날짜가 다릅니다. 변경된 일정표를 요청했습니다.",
+   "check": "원문 대조 필요",
+   "ko": "최종 일정표를 언제 받을 수 있습니까?",
+   "en": "When can we receive the revised schedule?",
+   "date": "2026-12-05",
+   "kind": "공식 발표",
+   "prior": "2026-12-01 · 최초 공지에서는 변경 전 일정으로 안내했습니다."
+  },
+  {
+   "company": 1,
+   "source": "S03-R1",
+   "title": "검사 성적서 양식 개정",
+   "body": "신규 서식에 발행 기관 확인란이 추가됐습니다.",
+   "check": "기접수 문서에 새 서식이 필요한지 확인해야 합니다.",
+   "ko": "이미 제출한 성적서도 새 양식으로 다시 내야 합니까?",
+   "en": "Must previously submitted certificates be reissued?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 1,
+   "source": "S02-1",
+   "title": "품질 증빙의 갱신본을 요청했습니다.",
+   "body": "기존 증빙의 발급일만 확인됐습니다. 갱신본 제출일은 회신 대기 중입니다.",
+   "check": "원문 대조 필요",
+   "ko": "갱신본의 발급 예정일을 확인해 주시겠습니까?",
+   "en": "Could you confirm when the renewed certificate will be issued?",
+   "date": "2026-12-04",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 2,
+   "source": "S05-R1",
+   "title": "인도 확인서의 수신 부서 변경",
+   "body": "새 확인 창구가 공지됐습니다.",
+   "check": "이전 창구에 접수된 건의 인계 여부가 남았습니다.",
+   "ko": "기접수 건의 인계 내역을 받을 수 있습니까?",
+   "en": "Can you confirm the handover of existing requests?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 2,
+   "source": "S05-1",
+   "title": "분기 자료의 번역본이 접수됐습니다.",
+   "body": "원문과 번역본의 판본 날짜가 다릅니다. 동일한 기준인지 검토가 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "원문과 번역본의 기준일이 같습니까?",
+   "en": "Do both versions share the same reference date?",
+   "date": "2026-12-01",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 3,
+   "source": "S07-R1",
+   "title": "분기별 공급 확인서 발행 보류",
+   "body": "최종 서명 전 사본만 접수했습니다.",
+   "check": "확정본 수령일이 필요합니다.",
+   "ko": "서명본은 언제 제공됩니까?",
+   "en": "When can you provide the signed copy?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 3,
+   "source": "S07-1",
+   "title": "설명회 날짜 정정 공지가 도착했습니다.",
+   "body": "기존 초청장과 새 공지의 날짜가 다릅니다. 변경된 일정표를 요청했습니다.",
+   "check": "원문 대조 필요",
+   "ko": "최종 일정표를 언제 받을 수 있습니까?",
+   "en": "When can we receive the revised schedule?",
+   "date": "2026-11-29",
+   "kind": "공식 발표",
+   "prior": "2026-11-25 · 최초 공지에서는 변경 전 일정으로 안내했습니다."
+  },
+  {
+   "company": 4,
+   "source": "S09-R1",
+   "title": "연말 업무 휴무 공지",
+   "body": "서류 접수 마감이 앞당겨졌습니다.",
+   "check": "기존 접수분 처리 기한은 공지에 없습니다.",
+   "ko": "휴무 전에 접수한 서류의 처리일을 알려주시겠습니까?",
+   "en": "When will pending documents be processed?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 4,
+   "source": "S10-1",
+   "title": "계약 문의 창구가 변경됐습니다.",
+   "body": "안내문에 새 담당 부서가 기재됐습니다. 진행 중인 문의의 인계 여부를 확인해야 합니다.",
+   "check": "원문 대조 필요",
+   "ko": "미결 문의도 새 담당 부서로 인계됐습니까?",
+   "en": "Have the outstanding inquiries been handed over?",
+   "date": "2026-12-05",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 5,
+   "source": "S11-R1",
+   "title": "포장 명세서의 단위 표기 정정",
+   "body": "공급사가 수정된 문서 번호를 발행했습니다.",
+   "check": "정정 범위와 기존 문서의 유효성을 확인해야 합니다.",
+   "ko": "어느 판본을 최종 검토에 사용해야 합니까?",
+   "en": "Which packing list revision should we use?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 5,
+   "source": "S11-1",
+   "title": "분기 자료의 번역본이 접수됐습니다.",
+   "body": "원문과 번역본의 판본 날짜가 다릅니다. 동일한 기준인지 검토가 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "원문과 번역본의 기준일이 같습니까?",
+   "en": "Do both versions share the same reference date?",
+   "date": "2026-12-04",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 6,
+   "source": "S13-R1",
+   "title": "원산지 확인 자료 추가 요청",
+   "body": "검토 목록에 증빙 한 항목이 추가됐습니다.",
+   "check": "제출 대상 계약 범위가 미확인입니다.",
+   "ko": "추가 증빙이 필요한 계약 범위를 알려주시겠습니까?",
+   "en": "Which contracts require additional evidence?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 6,
+   "source": "S13-1",
+   "title": "설명회 날짜 정정 공지가 도착했습니다.",
+   "body": "기존 초청장과 새 공지의 날짜가 다릅니다. 변경된 일정표를 요청했습니다.",
+   "check": "원문 대조 필요",
+   "ko": "최종 일정표를 언제 받을 수 있습니까?",
+   "en": "When can we receive the revised schedule?",
+   "date": "2026-12-02",
+   "kind": "공식 발표",
+   "prior": "2026-11-28 · 최초 공지에서는 변경 전 일정으로 안내했습니다."
+  },
+  {
+   "company": 7,
+   "source": "S15-R1",
+   "title": "정기 보고서의 집계 기간 불일치",
+   "body": "표지와 본문의 기준 기간이 다릅니다.",
+   "check": "수정 자료 발행 전 수치 사용을 보류합니다.",
+   "ko": "어떤 기간을 기준으로 집계했습니까?",
+   "en": "Which period do the figures cover?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 7,
+   "source": "S15-1",
+   "title": "제출 서식 개정 안내가 등록됐습니다.",
+   "body": "기존 양식의 서명란이 변경됐습니다. 적용되는 문서 범위는 확인이 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "새 서식의 적용 범위는 어디까지입니까?",
+   "en": "Which documents require the new form?",
+   "date": "2026-11-30",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 8,
+   "source": "S17-R1",
+   "title": "인수 확인 절차 변경",
+   "body": "인수 확인에 서명본이 필요하다고 안내됐습니다.",
+   "check": "전자 서명을 인정하는지 미확인입니다.",
+   "ko": "전자 서명도 인정됩니까?",
+   "en": "Are digital signatures accepted?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 8,
+   "source": "S17-1",
+   "title": "분기 자료의 번역본이 접수됐습니다.",
+   "body": "원문과 번역본의 판본 날짜가 다릅니다. 동일한 기준인지 검토가 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "원문과 번역본의 기준일이 같습니까?",
+   "en": "Do both versions share the same reference date?",
+   "date": "2026-11-28",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 9,
+   "source": "S19-R1",
+   "title": "품질 인증 갱신 심사 중",
+   "body": "갱신 신청이 접수됐습니다.",
+   "check": "새 인증서 발급 시점은 미확정입니다.",
+   "ko": "갱신 결과를 언제 공유할 수 있습니까?",
+   "en": "When can you share the renewal decision?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 9,
+   "source": "S19-1",
+   "title": "설명회 날짜 정정 공지가 도착했습니다.",
+   "body": "기존 초청장과 새 공지의 날짜가 다릅니다. 변경된 일정표를 요청했습니다.",
+   "check": "원문 대조 필요",
+   "ko": "최종 일정표를 언제 받을 수 있습니까?",
+   "en": "When can we receive the revised schedule?",
+   "date": "2026-12-05",
+   "kind": "공식 발표",
+   "prior": "2026-12-01 · 최초 공지에서는 변경 전 일정으로 안내했습니다."
+  },
+  {
+   "company": 10,
+   "source": "S21-R1",
+   "title": "연말 납품 확인표 수정",
+   "body": "담당자가 변경된 양식을 보냈습니다.",
+   "check": "확정된 일정과 임시 일정을 구별해야 합니다.",
+   "ko": "이번 수정으로 확정된 기한이 바뀌었습니까?",
+   "en": "Does this revision affect any confirmed dates?",
+   "date": "2026-12-06",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 10,
+   "source": "S21-1",
+   "title": "제출 서식 개정 안내가 등록됐습니다.",
+   "body": "기존 양식의 서명란이 변경됐습니다. 적용되는 문서 범위는 확인이 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "새 서식의 적용 범위는 어디까지입니까?",
+   "en": "Which documents require the new form?",
+   "date": "2026-12-03",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 11,
+   "source": "S23-R1",
+   "title": "공급 확인 공지 두 건의 내용 상충",
+   "body": "회신 기한을 다르게 안내한 공지가 두 건 있습니다.",
+   "check": "최종 공지 판본이 필요합니다.",
+   "ko": "어느 공지의 회신 기한이 유효합니까?",
+   "en": "Which notice gives the correct reply deadline?",
+   "date": "2026-12-06",
+   "kind": "상충",
+   "prior": ""
+  },
+  {
+   "company": 11,
+   "source": "S23-1",
+   "title": "분기 자료의 번역본이 접수됐습니다.",
+   "body": "원문과 번역본의 판본 날짜가 다릅니다. 동일한 기준인지 검토가 필요합니다.",
+   "check": "원문 대조 필요",
+   "ko": "원문과 번역본의 기준일이 같습니까?",
+   "en": "Do both versions share the same reference date?",
+   "date": "2026-12-01",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 12,
+   "source": "B25",
+   "title": "공급망 조사 결과 정정",
+   "body": "기존 집계에 중복 응답이 포함됐다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "수정본을 받을 수 있습니까?",
+   "en": "Could you share the corrected version?",
+   "date": "2026-11-24",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 13,
+   "source": "B26",
+   "title": "시장 동향 설명회",
+   "body": "업계 의견 수렴을 위한 간담회가 예정돼 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참석 기관의 범위가 정해졌습니까?",
+   "en": "Which organizations will attend?",
+   "date": "2026-11-23",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 14,
+   "source": "B27",
+   "title": "자료 공유 범위 검토",
+   "body": "공동 워크숍 발표 자료를 정리 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "공유 가능한 자료가 있습니까?",
+   "en": "Which materials can be shared?",
+   "date": "2026-11-22",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 15,
+   "source": "B28",
+   "title": "시장 설문 표본 변경",
+   "body": "지난 분기와 조사 대상 기업 수가 다르다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "동일 표본으로 비교할 수 있습니까?",
+   "en": "Can we compare the same set of respondents?",
+   "date": "2026-11-21",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 16,
+   "source": "B29",
+   "title": "연간 전망 발표 예정",
+   "body": "연간 수급 동향 자료가 편집 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "전망 자료의 공개일을 알려 주시겠습니까?",
+   "en": "When will the outlook be published?",
+   "date": "2026-11-20",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 17,
+   "source": "B30",
+   "title": "전문가 세미나 일정",
+   "body": "내년 상반기 세미나 일정을 조율 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참가 신청 방법을 공유해 주시겠습니까?",
+   "en": "How can we register for the seminar?",
+   "date": "2026-11-19",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 18,
+   "source": "B31",
+   "title": "분기 보고서 발간 일정 조정",
+   "body": "다음 분기의 발간 주기를 논의 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "발간 일정이 확정됐습니까?",
+   "en": "Has the publication schedule been confirmed?",
+   "date": "2026-11-18",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 19,
+   "source": "B32",
+   "title": "해외 지사 연락처 갱신",
+   "body": "지역별 문의 창구를 재정비하고 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "최신 담당자를 소개해 주시겠습니까?",
+   "en": "Could you introduce the current contact?",
+   "date": "2026-11-17",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 12,
+   "source": "B33",
+   "title": "시장 설문 표본 변경",
+   "body": "지난 분기와 조사 대상 기업 수가 다르다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "동일 표본으로 비교할 수 있습니까?",
+   "en": "Can we compare the same set of respondents?",
+   "date": "2026-11-16",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 13,
+   "source": "B34",
+   "title": "연간 전망 발표 예정",
+   "body": "연간 수급 동향 자료가 편집 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "전망 자료의 공개일을 알려 주시겠습니까?",
+   "en": "When will the outlook be published?",
+   "date": "2026-11-15",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 14,
+   "source": "B35",
+   "title": "전문가 세미나 일정",
+   "body": "내년 상반기 세미나 일정을 조율 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참가 신청 방법을 공유해 주시겠습니까?",
+   "en": "How can we register for the seminar?",
+   "date": "2026-11-14",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 15,
+   "source": "B36",
+   "title": "분기 보고서 발간 일정 조정",
+   "body": "다음 분기의 발간 주기를 논의 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "발간 일정이 확정됐습니까?",
+   "en": "Has the publication schedule been confirmed?",
+   "date": "2026-11-13",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 16,
+   "source": "B37",
+   "title": "해외 지사 연락처 갱신",
+   "body": "지역별 문의 창구를 재정비하고 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "최신 담당자를 소개해 주시겠습니까?",
+   "en": "Could you introduce the current contact?",
+   "date": "2026-11-12",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 17,
+   "source": "B38",
+   "title": "공급망 조사 결과 정정",
+   "body": "기존 집계에 중복 응답이 포함됐다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "수정본을 받을 수 있습니까?",
+   "en": "Could you share the corrected version?",
+   "date": "2026-11-11",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 18,
+   "source": "B39",
+   "title": "시장 동향 설명회",
+   "body": "업계 의견 수렴을 위한 간담회가 예정돼 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참석 기관의 범위가 정해졌습니까?",
+   "en": "Which organizations will attend?",
+   "date": "2026-11-10",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 19,
+   "source": "B40",
+   "title": "자료 공유 범위 검토",
+   "body": "공동 워크숍 발표 자료를 정리 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "공유 가능한 자료가 있습니까?",
+   "en": "Which materials can be shared?",
+   "date": "2026-11-09",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 0,
+   "source": "B41",
+   "title": "자료 공유 범위 검토",
+   "body": "공동 워크숍 발표 자료를 정리 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "공유 가능한 자료가 있습니까?",
+   "en": "Which materials can be shared?",
+   "date": "2026-11-28",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 1,
+   "source": "B42",
+   "title": "시장 설문 표본 변경",
+   "body": "지난 분기와 조사 대상 기업 수가 다르다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "동일 표본으로 비교할 수 있습니까?",
+   "en": "Can we compare the same set of respondents?",
+   "date": "2026-11-27",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 2,
+   "source": "B43",
+   "title": "연간 전망 발표 예정",
+   "body": "연간 수급 동향 자료가 편집 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "전망 자료의 공개일을 알려 주시겠습니까?",
+   "en": "When will the outlook be published?",
+   "date": "2026-11-26",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 3,
+   "source": "B44",
+   "title": "전문가 세미나 일정",
+   "body": "내년 상반기 세미나 일정을 조율 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참가 신청 방법을 공유해 주시겠습니까?",
+   "en": "How can we register for the seminar?",
+   "date": "2026-11-25",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 4,
+   "source": "B45",
+   "title": "분기 보고서 발간 일정 조정",
+   "body": "다음 분기의 발간 주기를 논의 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "발간 일정이 확정됐습니까?",
+   "en": "Has the publication schedule been confirmed?",
+   "date": "2026-11-24",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 5,
+   "source": "B46",
+   "title": "해외 지사 연락처 갱신",
+   "body": "지역별 문의 창구를 재정비하고 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "최신 담당자를 소개해 주시겠습니까?",
+   "en": "Could you introduce the current contact?",
+   "date": "2026-11-23",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  },
+  {
+   "company": 6,
+   "source": "B47",
+   "title": "공급망 조사 결과 정정",
+   "body": "기존 집계에 중복 응답이 포함됐다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "수정본을 받을 수 있습니까?",
+   "en": "Could you share the corrected version?",
+   "date": "2026-11-22",
+   "kind": "공식 발표",
+   "prior": ""
+  },
+  {
+   "company": 7,
+   "source": "B48",
+   "title": "시장 동향 설명회",
+   "body": "업계 의견 수렴을 위한 간담회가 예정돼 있다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참석 기관의 범위가 정해졌습니까?",
+   "en": "Which organizations will attend?",
+   "date": "2026-11-21",
+   "kind": "확인 필요",
+   "prior": ""
+  },
+  {
+   "company": 8,
+   "source": "B49",
+   "title": "전문가 세미나 일정",
+   "body": "내년 상반기 세미나 일정을 조율 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "참가 신청 방법을 공유해 주시겠습니까?",
+   "en": "How can we register for the seminar?",
+   "date": "2026-11-20",
+   "kind": "개인 의견",
+   "prior": ""
+  },
+  {
+   "company": 9,
+   "source": "B50",
+   "title": "분기 보고서 발간 일정 조정",
+   "body": "다음 분기의 발간 주기를 논의 중이다.",
+   "check": "별도 공지와 대조 필요",
+   "ko": "발간 일정이 확정됐습니까?",
+   "en": "Has the publication schedule been confirmed?",
+   "date": "2026-11-19",
+   "kind": "복수 출처",
+   "prior": "공개 간담회 기록과 기관 소식지 양쪽에서 언급. 발간 담당자 확인 필요."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "M001",
+   "person": 0,
+   "staff": 1,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공급 일정 변경 시 공식 서면으로 공유하기로 했다. 납기 변경은 미확정이다.",
+   "task": "변경 일정에 대한 공식 답변 요청",
+   "due": "2026-12-16",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M002",
+   "person": 0,
+   "staff": 2,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "출장 후 담당자 명단을 교환하기로 했다.",
+   "task": "최신 담당자 명단 회신",
+   "due": "2026-12-18",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M003",
+   "person": 0,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 정보 교환을 위한 연락 창구를 협의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M004",
+   "person": 0,
+   "staff": 2,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "분기별 검토 회의 진행 방식을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M005",
+   "person": 0,
+   "staff": 0,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "장기계약의 유연성과 공급 일정 사전 통지 방식을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M006",
+   "person": 0,
+   "staff": 1,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "계약 변경 통보 기한에 대해 의견을 나눴다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M007",
+   "person": 0,
+   "staff": 2,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "신규 영업 담당자를 소개받았다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M008",
+   "person": 1,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-14",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M009",
+   "person": 3,
+   "staff": 8,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-15",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M010",
+   "person": 4,
+   "staff": 4,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-16",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M011",
+   "person": 5,
+   "staff": 11,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-17",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M012",
+   "person": 6,
+   "staff": 7,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-18",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M013",
+   "person": 7,
+   "staff": 3,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-19",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M014",
+   "person": 8,
+   "staff": 10,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-20",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M015",
+   "person": 9,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-21",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M016",
+   "person": 10,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-22",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M017",
+   "person": 11,
+   "staff": 9,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-23",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M018",
+   "person": 12,
+   "staff": 5,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-24",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M019",
+   "person": 13,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-25",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M020",
+   "person": 14,
+   "staff": 8,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-14",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M021",
+   "person": 15,
+   "staff": 4,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-15",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M022",
+   "person": 16,
+   "staff": 11,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-16",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M023",
+   "person": 17,
+   "staff": 7,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "발표 자료 요청",
+   "due": "2026-12-17",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M024",
+   "person": 18,
+   "staff": 3,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "일정 확정 여부 확인",
+   "due": "2026-12-18",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M025",
+   "person": 19,
+   "staff": 10,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "후속 면담 일정 조율",
+   "due": "2026-12-19",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M026",
+   "person": 20,
+   "staff": 6,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M027",
+   "person": 21,
+   "staff": 2,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M028",
+   "person": 22,
+   "staff": 9,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M029",
+   "person": 23,
+   "staff": 5,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M030",
+   "person": 24,
+   "staff": 1,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M031",
+   "person": 25,
+   "staff": 8,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M032",
+   "person": 26,
+   "staff": 4,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M033",
+   "person": 27,
+   "staff": 11,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M034",
+   "person": 28,
+   "staff": 7,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M035",
+   "person": 29,
+   "staff": 3,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M036",
+   "person": 30,
+   "staff": 10,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M037",
+   "person": 31,
+   "staff": 6,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M038",
+   "person": 32,
+   "staff": 2,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M039",
+   "person": 33,
+   "staff": 9,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M040",
+   "person": 34,
+   "staff": 5,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M041",
+   "person": 35,
+   "staff": 1,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M042",
+   "person": 36,
+   "staff": 8,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M043",
+   "person": 37,
+   "staff": 4,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M044",
+   "person": 38,
+   "staff": 11,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M045",
+   "person": 39,
+   "staff": 7,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M046",
+   "person": 40,
+   "staff": 3,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M047",
+   "person": 41,
+   "staff": 10,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M048",
+   "person": 42,
+   "staff": 6,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M049",
+   "person": 43,
+   "staff": 2,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M050",
+   "person": 44,
+   "staff": 9,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M051",
+   "person": 45,
+   "staff": 5,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M052",
+   "person": 46,
+   "staff": 1,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M053",
+   "person": 47,
+   "staff": 8,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M054",
+   "person": 48,
+   "staff": 4,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M055",
+   "person": 49,
+   "staff": 11,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M056",
+   "person": 50,
+   "staff": 7,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M057",
+   "person": 51,
+   "staff": 3,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M058",
+   "person": 52,
+   "staff": 10,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M059",
+   "person": 53,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M060",
+   "person": 54,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M061",
+   "person": 55,
+   "staff": 9,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M062",
+   "person": 56,
+   "staff": 5,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M063",
+   "person": 57,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M064",
+   "person": 58,
+   "staff": 8,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M065",
+   "person": 59,
+   "staff": 4,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M066",
+   "person": 60,
+   "staff": 11,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M067",
+   "person": 61,
+   "staff": 7,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M068",
+   "person": 62,
+   "staff": 3,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M069",
+   "person": 63,
+   "staff": 10,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M070",
+   "person": 64,
+   "staff": 6,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M071",
+   "person": 65,
+   "staff": 2,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M072",
+   "person": 66,
+   "staff": 9,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M073",
+   "person": 67,
+   "staff": 5,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M074",
+   "person": 68,
+   "staff": 1,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M075",
+   "person": 69,
+   "staff": 8,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M076",
+   "person": 70,
+   "staff": 4,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M077",
+   "person": 71,
+   "staff": 11,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M078",
+   "person": 72,
+   "staff": 7,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M079",
+   "person": 73,
+   "staff": 3,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "공개 자료 이용 범위에 대해 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M080",
+   "person": 1,
+   "staff": 11,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M081",
+   "person": 3,
+   "staff": 7,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M082",
+   "person": 4,
+   "staff": 3,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M083",
+   "person": 5,
+   "staff": 10,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M084",
+   "person": 6,
+   "staff": 6,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M085",
+   "person": 7,
+   "staff": 2,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M086",
+   "person": 8,
+   "staff": 9,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M087",
+   "person": 9,
+   "staff": 5,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M088",
+   "person": 10,
+   "staff": 1,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M089",
+   "person": 11,
+   "staff": 8,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M090",
+   "person": 12,
+   "staff": 4,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M091",
+   "person": 13,
+   "staff": 11,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M092",
+   "person": 14,
+   "staff": 7,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M093",
+   "person": 15,
+   "staff": 3,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M094",
+   "person": 16,
+   "staff": 10,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M095",
+   "person": 17,
+   "staff": 6,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M096",
+   "person": 18,
+   "staff": 2,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M097",
+   "person": 19,
+   "staff": 9,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M098",
+   "person": 20,
+   "staff": 5,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M099",
+   "person": 21,
+   "staff": 1,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M100",
+   "person": 22,
+   "staff": 8,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M101",
+   "person": 23,
+   "staff": 4,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M102",
+   "person": 24,
+   "staff": 11,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M103",
+   "person": 25,
+   "staff": 7,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M104",
+   "person": 26,
+   "staff": 3,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M105",
+   "person": 27,
+   "staff": 10,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M106",
+   "person": 28,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M107",
+   "person": 29,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M108",
+   "person": 30,
+   "staff": 9,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M109",
+   "person": 31,
+   "staff": 5,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M110",
+   "person": 32,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M111",
+   "person": 33,
+   "staff": 8,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M112",
+   "person": 34,
+   "staff": 4,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M113",
+   "person": 35,
+   "staff": 11,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M114",
+   "person": 36,
+   "staff": 7,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M115",
+   "person": 37,
+   "staff": 3,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M116",
+   "person": 38,
+   "staff": 10,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M117",
+   "person": 39,
+   "staff": 6,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M118",
+   "person": 40,
+   "staff": 2,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M119",
+   "person": 41,
+   "staff": 9,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M120",
+   "person": 42,
+   "staff": 5,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M121",
+   "person": 43,
+   "staff": 1,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M122",
+   "person": 44,
+   "staff": 8,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M123",
+   "person": 45,
+   "staff": 4,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M124",
+   "person": 46,
+   "staff": 11,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M125",
+   "person": 47,
+   "staff": 7,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M126",
+   "person": 48,
+   "staff": 3,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M127",
+   "person": 49,
+   "staff": 10,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M128",
+   "person": 50,
+   "staff": 6,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M129",
+   "person": 51,
+   "staff": 2,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M130",
+   "person": 52,
+   "staff": 9,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M131",
+   "person": 53,
+   "staff": 5,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M132",
+   "person": 54,
+   "staff": 1,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M133",
+   "person": 55,
+   "staff": 8,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M134",
+   "person": 56,
+   "staff": 4,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M135",
+   "person": 57,
+   "staff": 11,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M136",
+   "person": 58,
+   "staff": 7,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M137",
+   "person": 59,
+   "staff": 3,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M138",
+   "person": 60,
+   "staff": 10,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M139",
+   "person": 61,
+   "staff": 6,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M140",
+   "person": 62,
+   "staff": 2,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M141",
+   "person": 63,
+   "staff": 9,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M142",
+   "person": 64,
+   "staff": 5,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M143",
+   "person": 65,
+   "staff": 1,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M144",
+   "person": 66,
+   "staff": 8,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M145",
+   "person": 67,
+   "staff": 4,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M146",
+   "person": 68,
+   "staff": 11,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M147",
+   "person": 69,
+   "staff": 7,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M148",
+   "person": 70,
+   "staff": 3,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M149",
+   "person": 71,
+   "staff": 10,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M150",
+   "person": 72,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M151",
+   "person": 73,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "정기 간담회 및 후속 회의 개최를 제안했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M152",
+   "person": 1,
+   "staff": 10,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M153",
+   "person": 3,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M154",
+   "person": 4,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M155",
+   "person": 5,
+   "staff": 9,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M156",
+   "person": 6,
+   "staff": 5,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M157",
+   "person": 7,
+   "staff": 1,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M158",
+   "person": 8,
+   "staff": 8,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M159",
+   "person": 9,
+   "staff": 4,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M160",
+   "person": 10,
+   "staff": 11,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M161",
+   "person": 11,
+   "staff": 7,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M162",
+   "person": 12,
+   "staff": 3,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M163",
+   "person": 13,
+   "staff": 10,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M164",
+   "person": 14,
+   "staff": 6,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M165",
+   "person": 15,
+   "staff": 2,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M166",
+   "person": 16,
+   "staff": 9,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M167",
+   "person": 17,
+   "staff": 5,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M168",
+   "person": 18,
+   "staff": 1,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M169",
+   "person": 19,
+   "staff": 8,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M170",
+   "person": 20,
+   "staff": 4,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M171",
+   "person": 21,
+   "staff": 11,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M172",
+   "person": 22,
+   "staff": 7,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M173",
+   "person": 23,
+   "staff": 3,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M174",
+   "person": 24,
+   "staff": 10,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M175",
+   "person": 25,
+   "staff": 6,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M176",
+   "person": 26,
+   "staff": 2,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M177",
+   "person": 27,
+   "staff": 9,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M178",
+   "person": 28,
+   "staff": 5,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M179",
+   "person": 29,
+   "staff": 1,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M180",
+   "person": 30,
+   "staff": 8,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M181",
+   "person": 31,
+   "staff": 4,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M182",
+   "person": 32,
+   "staff": 11,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M183",
+   "person": 33,
+   "staff": 7,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M184",
+   "person": 34,
+   "staff": 3,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M185",
+   "person": 35,
+   "staff": 10,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M186",
+   "person": 36,
+   "staff": 6,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M187",
+   "person": 37,
+   "staff": 2,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M188",
+   "person": 38,
+   "staff": 9,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M189",
+   "person": 39,
+   "staff": 5,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M190",
+   "person": 40,
+   "staff": 1,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M191",
+   "person": 41,
+   "staff": 8,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M192",
+   "person": 42,
+   "staff": 4,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M193",
+   "person": 43,
+   "staff": 11,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M194",
+   "person": 44,
+   "staff": 7,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M195",
+   "person": 45,
+   "staff": 3,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M196",
+   "person": 46,
+   "staff": 10,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M197",
+   "person": 47,
+   "staff": 6,
+   "event": 2,
+   "day": "2026-06-11",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M198",
+   "person": 48,
+   "staff": 2,
+   "event": 3,
+   "day": "2025-10-07",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M199",
+   "person": 49,
+   "staff": 9,
+   "event": 4,
+   "day": "2025-04-22",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  },
+  {
+   "id": "M200",
+   "person": 50,
+   "staff": 5,
+   "event": 1,
+   "day": "2026-09-15",
+   "note": "해외 시장 설문의 표본과 기준일을 논의했다.",
+   "task": "",
+   "due": "",
+   "kind": "직접 면담"
+  }
+ ]
+}

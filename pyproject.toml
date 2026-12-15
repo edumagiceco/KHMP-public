@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khmp-fuel-pilot"
+version = "0.1.3"
+description = "Local, evidence-traceable fuel market report pilot"
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf==6.5.0",
+    "python-dotenv==1.2.1",
+    "jsonschema==4.26.0",
+    "openpyxl==3.1.5",
+    "defusedxml==0.7.1",
+]
+
+[project.optional-dependencies]
+docker = ["pyhwp==0.1b15", "lxml==6.0.2", "six==1.17.0"]
+dev = ["ruff==0.15.2"]
+
+[project.scripts]
+khmp-pilot = "pilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pilot*"]
+
+[tool.setuptools.package-data]
+"pilot.ui" = ["earth.json"]
+pilot = ["report_assets/*.json", "team1_assets/*.csv", "team1_assets/*.swift", "ui/*.html", "ui/*.css", "ui/*.js", "hwpx_template/mimetype", "hwpx_template/*.xml", "hwpx_template/META-INF/*", "hwpx_template/Contents/*"]
+
+[tool.ruff]
+# 2026-11-14 A-8: 동작 변경 없는 정리. 과거 검증 기록(specs/)은 손대지 않는다.
+line-length = 120
+target-version = "py311"
+include = ["pilot/**/*.py", "tests/**/*.py", "scripts/**/*.py", "docker/**/*.py"]
+
+[tool.ruff.format]
+quote-style = "preserve"
+
+[tool.ruff.lint]
+# pyflakes(미정의 이름·미사용 import 등)와 구문 오류만. 스타일은 포매터가 맡는다.
+select = ["F", "E9"]

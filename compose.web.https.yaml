@@ -1,0 +1,8 @@
+# Add only behind a TLS reverse proxy preserving Host, with AI4PM_WEB_ORIGIN set.
+services:
+  web:
+    secrets:
+      - visitor_password
+secrets:
+  visitor_password:
+    file: ${AI4PM_PASSWORD_FILE:-./.secrets/visitor_password}

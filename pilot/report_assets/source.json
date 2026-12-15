@@ -1,0 +1,529 @@
+{
+  "blocks": [
+    {
+      "block_id": "SRC-911-b1",
+      "page": 3,
+      "section": "Market Trends and Latest Developments",
+      "text": "The term SWU price has stayed flat this quarter while utilities waited for policy news and contract offers."
+    },
+    {
+      "block_id": "SRC-911-b2",
+      "page": 3,
+      "section": "Market Trends and Latest Developments",
+      "text": "In this simulated quarterly survey, spot prices held at 41 US$/SWU and long-term quotes were unchanged at 43 US$/SWU. Both figures are fictional."
+    },
+    {
+      "block_id": "SRC-911-b3",
+      "page": 3,
+      "section": "Market Trends and Latest Developments",
+      "text": "The synthetic demand survey expects stable annual demand. Buyers are reviewing delivery calendars and have reported no changes to their annual plans."
+    },
+    {
+      "block_id": "SRC-911-b4",
+      "page": 3,
+      "section": "Market Trends and Latest Developments",
+      "text": "The simulated supply survey indicates that sellers can meet the published delivery schedule. No supplier has confirmed any reduction in availability."
+    }
+  ],
+  "case_data": [
+    {
+      "hwp_id": "SRC-900",
+      "id": "ENR-19Q4",
+      "input_quality": "full",
+      "kind": "report",
+      "market": "농축",
+      "note": "",
+      "ordinal": 0,
+      "pdf_id": "SRC-912",
+      "period": "2019-Q4",
+      "prev_pdf_id": null,
+      "purpose": "guide",
+      "split": "TRAIN"
+    },
+    {
+      "hwp_id": "SRC-901",
+      "id": "ENR-20Q1",
+      "input_quality": "full",
+      "kind": "report",
+      "market": "농축",
+      "note": "",
+      "ordinal": 1,
+      "pdf_id": "SRC-912",
+      "period": "2020-Q1",
+      "prev_pdf_id": null,
+      "purpose": "guide",
+      "split": "TRAIN"
+    },
+    {
+      "hwp_id": "",
+      "id": "ENR-20Q2",
+      "input_quality": "full",
+      "kind": "report",
+      "market": "농축",
+      "note": "",
+      "ordinal": 2,
+      "pdf_id": "SRC-911",
+      "period": "2020-Q2",
+      "prev_pdf_id": "SRC-912",
+      "purpose": "tune",
+      "split": "TRAIN"
+    }
+  ],
+  "facts": {
+    "baseline": {
+      "2020": "45",
+      "2021": "47",
+      "2022": "47",
+      "2023": "47"
+    },
+    "demand_compare": null,
+    "facts": [
+      {
+        "id": "P1",
+        "issue": "input",
+        "kind": "projection",
+        "label": "UxC High (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$50.50",
+          "2021": "$55.49",
+          "2022": "$58.01",
+          "2023": "$61.50"
+        }
+      },
+      {
+        "id": "P2",
+        "issue": "input",
+        "kind": "projection",
+        "label": "UxC Mid (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$44.40",
+          "2021": "$45.50",
+          "2022": "$47.60",
+          "2023": "$48.49"
+        }
+      },
+      {
+        "id": "P3",
+        "issue": "input",
+        "kind": "projection",
+        "label": "UxC Low (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$40.20",
+          "2021": "$40.70",
+          "2022": "$41.30",
+          "2023": "$41.90"
+        }
+      },
+      {
+        "id": "P4",
+        "issue": "input",
+        "kind": "spot_total",
+        "label": "2019 Total SWU (현물 거래 목록 합계)",
+        "line": "2019 Total SWU Equivalent:           1,401,000",
+        "page": 25,
+        "source_id": "SRC-911",
+        "table": "Spot Market Transactions",
+        "units": "SWU",
+        "values": {
+          "2019": "1,401,000"
+        }
+      },
+      {
+        "id": "P5",
+        "issue": "input",
+        "kind": "spot_total",
+        "label": "2020 Total SWU (현물 거래 목록 합계)",
+        "line": "2020 Total SWU Equivalent:             512,000",
+        "page": 25,
+        "source_id": "SRC-911",
+        "table": "Spot Market Transactions",
+        "units": "SWU",
+        "values": {
+          "2020": "512,000"
+        }
+      },
+      {
+        "aligned": false,
+        "columns": [
+          "2019 1Q",
+          "2019 2Q",
+          "2019 3Q",
+          "2019 4Q",
+          "2019 Year",
+          "2019 1Q",
+          "2019 2Q",
+          "2020 3Q",
+          "2020 4Q",
+          "2020 Year"
+        ],
+        "id": "P6",
+        "issue": "input",
+        "kind": "spot_stats",
+        "label": "Total Volume",
+        "line": "Total Volume              201               302        303    594 1,400 210              302                        512",
+        "page": 25,
+        "source_id": "SRC-911",
+        "table": "Spot Market Summary Statistics, 2019-2020",
+        "units": "Thousand SWU",
+        "values": {
+          "원문 순서": "201 302 303 594 1,400 210 302 512"
+        }
+      },
+      {
+        "aligned": false,
+        "columns": [
+          "2019 1Q",
+          "2019 2Q",
+          "2019 3Q",
+          "2019 4Q",
+          "2019 Year",
+          "2019 1Q",
+          "2019 2Q",
+          "2020 3Q",
+          "2020 4Q",
+          "2020 Year"
+        ],
+        "id": "P7",
+        "issue": "input",
+        "kind": "spot_stats",
+        "label": "Number of Contracts",
+        "line": "Number of Contracts       2                 3          2      4   11    2                2                          4",
+        "page": 25,
+        "source_id": "SRC-911",
+        "table": "Spot Market Summary Statistics, 2019-2020",
+        "units": "Thousand SWU",
+        "values": {
+          "원문 순서": "2 3 2 4 11 2 2 4"
+        }
+      },
+      {
+        "id": "Q8",
+        "issue": "previous_issue",
+        "kind": "projection",
+        "label": "UxC High (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-912",
+        "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$50.50",
+          "2021": "$55.49",
+          "2022": "$58.01",
+          "2023": "$61.50"
+        }
+      },
+      {
+        "id": "Q9",
+        "issue": "previous_issue",
+        "kind": "projection",
+        "label": "UxC Mid (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-912",
+        "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$44.40",
+          "2021": "$45.50",
+          "2022": "$47.60",
+          "2023": "$48.49"
+        }
+      },
+      {
+        "id": "Q10",
+        "issue": "previous_issue",
+        "kind": "projection",
+        "label": "UxC Low (UxC 시나리오 중간값, 연도별)",
+        "page": 104,
+        "source_id": "SRC-912",
+        "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+        "units": "Then-Current US$",
+        "values": {
+          "2020": "$40.20",
+          "2021": "$40.70",
+          "2022": "$41.30",
+          "2023": "$41.90"
+        }
+      },
+      {
+        "id": "D1",
+        "issue": "computed",
+        "kind": "projection_change",
+        "label": "UxC High (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+        "units": "US$",
+        "values": {
+          "2020": "+0.00",
+          "2021": "+0.00",
+          "2022": "+0.00",
+          "2023": "+0.00"
+        }
+      },
+      {
+        "id": "D2",
+        "issue": "computed",
+        "kind": "projection_change",
+        "label": "UxC Mid (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+        "units": "US$",
+        "values": {
+          "2020": "+0.00",
+          "2021": "+0.00",
+          "2022": "+0.00",
+          "2023": "+0.00"
+        }
+      },
+      {
+        "id": "D3",
+        "issue": "computed",
+        "kind": "projection_change",
+        "label": "UxC Low (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)",
+        "page": 104,
+        "source_id": "SRC-911",
+        "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+        "units": "US$",
+        "values": {
+          "2020": "+0.00",
+          "2021": "+0.00",
+          "2022": "+0.00",
+          "2023": "+0.00"
+        }
+      },
+      {
+        "id": "B1",
+        "issue": "computed",
+        "kind": "manager_baseline",
+        "label": "담당자 전망 기준선 = UxC Mid × 기간별 중앙 비율(지침서 4절, 코드 계산)",
+        "page": null,
+        "source_id": "SRC-911",
+        "table": "pb-ENR-v1",
+        "units": "US$/SWU",
+        "values": {
+          "2020": "45",
+          "2021": "47",
+          "2022": "47",
+          "2023": "47"
+        }
+      }
+    ],
+    "projection": {
+      "UxC High": {
+        "2020": {
+          "line": "High Price Midpoint     $50.50   $55.49   $58.01   $61.50",
+          "page": 104,
+          "raw": "$50.50",
+          "rounded": "51",
+          "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+          "table_id": "p104-t26",
+          "value": "50.50"
+        },
+        "2021": {
+          "line": "High Price Midpoint     $50.50   $55.49   $58.01   $61.50",
+          "page": 104,
+          "raw": "$55.49",
+          "rounded": "55",
+          "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+          "table_id": "p104-t26",
+          "value": "55.49"
+        },
+        "2022": {
+          "line": "High Price Midpoint     $50.50   $55.49   $58.01   $61.50",
+          "page": 104,
+          "raw": "$58.01",
+          "rounded": "58",
+          "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+          "table_id": "p104-t26",
+          "value": "58.01"
+        },
+        "2023": {
+          "line": "High Price Midpoint     $50.50   $55.49   $58.01   $61.50",
+          "page": 104,
+          "raw": "$61.50",
+          "rounded": "62",
+          "table": "UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035",
+          "table_id": "p104-t26",
+          "value": "61.50"
+        }
+      },
+      "UxC Low": {
+        "2020": {
+          "line": "Low Price Midpoint      $40.20   $40.70   $41.30   $41.90",
+          "page": 104,
+          "raw": "$40.20",
+          "rounded": "40",
+          "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+          "table_id": "p104-t28",
+          "value": "40.20"
+        },
+        "2021": {
+          "line": "Low Price Midpoint      $40.20   $40.70   $41.30   $41.90",
+          "page": 104,
+          "raw": "$40.70",
+          "rounded": "41",
+          "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+          "table_id": "p104-t28",
+          "value": "40.70"
+        },
+        "2022": {
+          "line": "Low Price Midpoint      $40.20   $40.70   $41.30   $41.90",
+          "page": 104,
+          "raw": "$41.30",
+          "rounded": "41",
+          "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+          "table_id": "p104-t28",
+          "value": "41.30"
+        },
+        "2023": {
+          "line": "Low Price Midpoint      $40.20   $40.70   $41.30   $41.90",
+          "page": 104,
+          "raw": "$41.90",
+          "rounded": "42",
+          "table": "UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035",
+          "table_id": "p104-t28",
+          "value": "41.90"
+        }
+      },
+      "UxC Mid": {
+        "2020": {
+          "line": "Mid Price Midpoint      $44.40   $45.50   $47.60   $48.49",
+          "page": 104,
+          "raw": "$44.40",
+          "rounded": "44",
+          "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+          "table_id": "p104-t24",
+          "value": "44.40"
+        },
+        "2021": {
+          "line": "Mid Price Midpoint      $44.40   $45.50   $47.60   $48.49",
+          "page": 104,
+          "raw": "$45.50",
+          "rounded": "46",
+          "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+          "table_id": "p104-t24",
+          "value": "45.50"
+        },
+        "2022": {
+          "line": "Mid Price Midpoint      $44.40   $45.50   $47.60   $48.49",
+          "page": 104,
+          "raw": "$47.60",
+          "rounded": "48",
+          "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+          "table_id": "p104-t24",
+          "value": "47.60"
+        },
+        "2023": {
+          "line": "Mid Price Midpoint      $44.40   $45.50   $47.60   $48.49",
+          "page": 104,
+          "raw": "$48.49",
+          "rounded": "48",
+          "table": "UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035",
+          "table_id": "p104-t24",
+          "value": "48.49"
+        }
+      }
+    },
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ]
+  },
+  "materials": [
+    "작성 지침서:\n# 농축 시장분석 보고서 작성 지침서 v1\n\n- 재료(지침용 학습 보고서): ENR-19Q4, ENR-20Q1\n- 만든 방법: playbook-gen-2 / sourcemap-1 / gold-rules-7 (코드 분석. 사람이 이 문서를 고치면 새 버전이 된다)\n- 검증 쪽 보고서와 조정용 보고서는 재료가 아니다.\n\n## 1. 양식\n최신 학습 보고서(ENR-19Q4, ENR-20Q1) 기준. 개조식 한국어, 문장 끝은 '~함/~전망/~예상'.\n\n| 순서 | 항목 | 구분 | 문장 수(평균) | 자주 쓴 소제목 |\n|---|---|---|---|---|\n| 1 | 시장동향 | A | 2.0 | 가격동향, 거래동향 |\n| 2 | 수요·공급 전망 | A | 1.0 | 수요전망 |\n| 3 | 가격전망 | B | 0.0 |  |\n| 4 | 담당자 전망 판단근거 | B | 2.0 |  |\n| 5 | 시사점 | B | 1.0 |  |\n| 6 | 주요 업무계획 | C | 3.0 |  |\n\n업무 실적·계획(C)은 내부 정보라 쓰지 않고 \"담당자 입력\"으로 비운다. ERI 등 data/에 없는 기관 전망 행도 비운다.\n\n## 2. 출처 대응표\n항목·대상별로 학습 보고서 수치가 정보지 어디에서 나왔는지(자동 대응, 많이 나온 순).\n\nA영역 수치 14개 중 정보지에서 찾은 것 2개. 나머지는 정보지 밖(내부 정보·판단·추출 실패).\n\n| 항목:대상 | 주 출처 |\n|---|---|\n| market:거래동향 | 정보지 밖 (2) |\n| market:현물가 | 표: UxC Annual LT SWU Contract Price Projections – Low Price Scenario (2); 정보지 밖 (2) |\n| market:현물거래량 | 정보지 밖 (6) |\n| supply_demand:확보 필요량 | 정보지 밖 (2) |\n\n가격 전망표 UxC 행의 출처:\n\n- UxC Mid: Mid Price Midpoint ← UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 202 (2건)\n- UxC Low: Low Price Midpoint ← UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 202 (2건)\n\n## 3. 표기 관례\n- 자주 쓴 단위: US$(6), 천SWU(6), 건(4)\n- 날짜 표기 형태(숫자는 9로 표시): '99년(4), ’99(2)\n- 가격 전망표: 단위 US$/SWU, 연도 열 5개. 정보지 값을 반올림해 쓴다(코드가 채움).\n- 정보지의 million SWU·thousand SWU는 천SWU로, 파운드는 M lb(천톤U3O8 병기)로 옮긴 사례가 많다. 환산은 코드 수치표의 값을 쓴다.\n\n## 4. 전망 조정 방식\n- 분석 기준: UxC Mid 대비 비율(담당자 전망 ÷ UxC Mid)의 연차별 중앙값(곡선)\n- 단기: 중앙 비율 1.023 (범위 0.978~1.023, 3개 연도)\n- 중기: 중앙 비율 0.979 (범위 0.958~0.980, 7개 연도)\n- 연차별 중앙 비율: 0년 뒤 1.023, 1년 뒤 1.023, 2년 뒤 0.978, 3년 뒤 0.979, 4년 뒤 0.980, 5년 뒤 0.980\n- 방법: 기준선 = UxC Mid × 연차별 중앙 비율(작성 연도로부터 n년 뒤의 비율, 마지막 연차 뒤는 마지막 비율). 담당자 전망은 기준선을 출발점으로, 전분기 담당자 전망과의 연속성과 판단근거를 함께 본다.\n- 판단근거에 자주 쓴 요인: 생산원가(2)\n\n## 5. 예시\n작성 예시로 고정한 학습 보고서: ENR-19Q4, ENR-20Q1 (작성 대상보다 앞선 분기만 실제 입력에 들어간다)\n\n## 6. 작성 요령 (사람이 보완하는 칸)\n- 이 칸은 비어 있다. 담당자가 덧붙인 요령은 다음 버전부터 프롬프트에 들어간다.\n",
+    "examples (이전 분기 사람 보고서, 형식 참고용):\n[2020-Q1 농축 사람 보고서]\n시장동향\n  - (가격동향) 현물가는 41US$ 유지, 장기가는 43US$로 변동 없음\n  - (거래동향) 현물거래량은 약 512천SWU/4건 ('19년 전체 1,400천SWU/11건)\n수요·공급 전망\n  - (수요전망) COVID-19 영향은 제한적이며 '35년까지 총 확보 필요량은 210,300천SWU\n가격전망\n담당자 전망 판단근거\n  - (공통) 생산원가는 약 55US$ 수준으로 판단\n  - (단기 ’20) 거래 제한 전망\n시사점\n  - 공급 초과가 이어질 전망\n  가격 전망표: 구분 | 2020 | 2021 | 2022 | 2023 | 2024\n  UxC High | 51 | 55 | 58 | 62 | 2.0%\n  UxC Mid | 44 | 46 | 48 | 48 | 50\n  UxC Low | 40 | 41 | 41 | 42 | \n  ERI | 39 | 40 | 42 | 44 | 2.3%\n  담당자 전망 | 45 | 45 | 46 | 47 | 49\n\n[2019-Q4 농축 사람 보고서]\n시장동향\n  - (가격동향) 현물가는 41US$ 유지, 장기가는 43US$로 변동 없음\n  - (거래동향) 현물거래량은 약 512천SWU/4건 ('19년 전체 1,400천SWU/11건)\n수요·공급 전망\n  - (수요전망) COVID-19 영향은 제한적이며 '35년까지 총 확보 필요량은 210,300천SWU\n가격전망\n담당자 전망 판단근거\n  - (공통) 생산원가는 약 55US$ 수준으로 판단\n  - (단기 ’20) 거래 제한 전망\n시사점\n  - 공급 초과가 이어질 전망\n  가격 전망표: 구분 | 2020 | 2021 | 2022 | 2023 | 2024\n  UxC High | 51 | 55 | 58 | 62 | 2.0%\n  UxC Mid | 44 | 46 | 48 | 48 | 50\n  UxC Low | 40 | 41 | 41 | 42 | \n  ERI | 39 | 40 | 42 | 44 | 2.3%\n  담당자 전망 | 45 | 45 | 46 | 47 | 49",
+    "전분기 보고서(ENR-20Q1, 사람 작성):\n[2020-Q1 농축 사람 보고서]\n시장동향\n  - (가격동향) 현물가는 41US$ 유지, 장기가는 43US$로 변동 없음\n  - (거래동향) 현물거래량은 약 512천SWU/4건 ('19년 전체 1,400천SWU/11건)\n수요·공급 전망\n  - (수요전망) COVID-19 영향은 제한적이며 '35년까지 총 확보 필요량은 210,300천SWU\n가격전망\n담당자 전망 판단근거\n  - (공통) 생산원가는 약 55US$ 수준으로 판단\n  - (단기 ’20) 거래 제한 전망\n시사점\n  - 공급 초과가 이어질 전망\n  가격 전망표: 구분 | 2020 | 2021 | 2022 | 2023 | 2024\n  UxC High | 51 | 55 | 58 | 62 | 2.0%\n  UxC Mid | 44 | 46 | 48 | 48 | 50\n  UxC Low | 40 | 41 | 41 | 42 | \n  ERI | 39 | 40 | 42 | 44 | 2.3%\n  담당자 전망 | 45 | 45 | 46 | 47 | 49",
+    "facts (해당 호 합성 자료 SRC-911.pdf 표에서 코드가 추출·계산. previous_issue는 직전 호):\n[\n  {\n    \"id\": \"P1\",\n    \"issue\": \"input\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC High (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$50.50\",\n      \"2021\": \"$55.49\",\n      \"2022\": \"$58.01\",\n      \"2023\": \"$61.50\"\n    }\n  },\n  {\n    \"id\": \"P2\",\n    \"issue\": \"input\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC Mid (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$44.40\",\n      \"2021\": \"$45.50\",\n      \"2022\": \"$47.60\",\n      \"2023\": \"$48.49\"\n    }\n  },\n  {\n    \"id\": \"P3\",\n    \"issue\": \"input\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC Low (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$40.20\",\n      \"2021\": \"$40.70\",\n      \"2022\": \"$41.30\",\n      \"2023\": \"$41.90\"\n    }\n  },\n  {\n    \"id\": \"P4\",\n    \"issue\": \"input\",\n    \"kind\": \"spot_total\",\n    \"label\": \"2019 Total SWU (현물 거래 목록 합계)\",\n    \"line\": \"2019 Total SWU Equivalent:           1,401,000\",\n    \"page\": 25,\n    \"table\": \"Spot Market Transactions\",\n    \"units\": \"SWU\",\n    \"values\": {\n      \"2019\": \"1,401,000\"\n    }\n  },\n  {\n    \"id\": \"P5\",\n    \"issue\": \"input\",\n    \"kind\": \"spot_total\",\n    \"label\": \"2020 Total SWU (현물 거래 목록 합계)\",\n    \"line\": \"2020 Total SWU Equivalent:             512,000\",\n    \"page\": 25,\n    \"table\": \"Spot Market Transactions\",\n    \"units\": \"SWU\",\n    \"values\": {\n      \"2020\": \"512,000\"\n    }\n  },\n  {\n    \"aligned\": false,\n    \"columns\": [\n      \"2019 1Q\",\n      \"2019 2Q\",\n      \"2019 3Q\",\n      \"2019 4Q\",\n      \"2019 Year\",\n      \"2019 1Q\",\n      \"2019 2Q\",\n      \"2020 3Q\",\n      \"2020 4Q\",\n      \"2020 Year\"\n    ],\n    \"id\": \"P6\",\n    \"issue\": \"input\",\n    \"kind\": \"spot_stats\",\n    \"label\": \"Total Volume\",\n    \"line\": \"Total Volume              201               302        303    594 1,400 210              302                        512\",\n    \"page\": 25,\n    \"table\": \"Spot Market Summary Statistics, 2019-2020\",\n    \"units\": \"Thousand SWU\",\n    \"values\": {\n      \"원문 순서\": \"201 302 303 594 1,400 210 302 512\"\n    }\n  },\n  {\n    \"aligned\": false,\n    \"columns\": [\n      \"2019 1Q\",\n      \"2019 2Q\",\n      \"2019 3Q\",\n      \"2019 4Q\",\n      \"2019 Year\",\n      \"2019 1Q\",\n      \"2019 2Q\",\n      \"2020 3Q\",\n      \"2020 4Q\",\n      \"2020 Year\"\n    ],\n    \"id\": \"P7\",\n    \"issue\": \"input\",\n    \"kind\": \"spot_stats\",\n    \"label\": \"Number of Contracts\",\n    \"line\": \"Number of Contracts       2                 3          2      4   11    2                2                          4\",\n    \"page\": 25,\n    \"table\": \"Spot Market Summary Statistics, 2019-2020\",\n    \"units\": \"Thousand SWU\",\n    \"values\": {\n      \"원문 순서\": \"2 3 2 4 11 2 2 4\"\n    }\n  },\n  {\n    \"id\": \"Q8\",\n    \"issue\": \"previous_issue\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC High (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$50.50\",\n      \"2021\": \"$55.49\",\n      \"2022\": \"$58.01\",\n      \"2023\": \"$61.50\"\n    }\n  },\n  {\n    \"id\": \"Q9\",\n    \"issue\": \"previous_issue\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC Mid (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$44.40\",\n      \"2021\": \"$45.50\",\n      \"2022\": \"$47.60\",\n      \"2023\": \"$48.49\"\n    }\n  },\n  {\n    \"id\": \"Q10\",\n    \"issue\": \"previous_issue\",\n    \"kind\": \"projection\",\n    \"label\": \"UxC Low (UxC 시나리오 중간값, 연도별)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035\",\n    \"units\": \"Then-Current US$\",\n    \"values\": {\n      \"2020\": \"$40.20\",\n      \"2021\": \"$40.70\",\n      \"2022\": \"$41.30\",\n      \"2023\": \"$41.90\"\n    }\n  },\n  {\n    \"id\": \"D1\",\n    \"issue\": \"computed\",\n    \"kind\": \"projection_change\",\n    \"label\": \"UxC High (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035\",\n    \"units\": \"US$\",\n    \"values\": {\n      \"2020\": \"+0.00\",\n      \"2021\": \"+0.00\",\n      \"2022\": \"+0.00\",\n      \"2023\": \"+0.00\"\n    }\n  },\n  {\n    \"id\": \"D2\",\n    \"issue\": \"computed\",\n    \"kind\": \"projection_change\",\n    \"label\": \"UxC Mid (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035\",\n    \"units\": \"US$\",\n    \"values\": {\n      \"2020\": \"+0.00\",\n      \"2021\": \"+0.00\",\n      \"2022\": \"+0.00\",\n      \"2023\": \"+0.00\"\n    }\n  },\n  {\n    \"id\": \"D3\",\n    \"issue\": \"computed\",\n    \"kind\": \"projection_change\",\n    \"label\": \"UxC Low (UxC 시나리오 중간값, 연도별) 직전 호 대비 증감(코드 계산)\",\n    \"page\": 104,\n    \"table\": \"UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035\",\n    \"units\": \"US$\",\n    \"values\": {\n      \"2020\": \"+0.00\",\n      \"2021\": \"+0.00\",\n      \"2022\": \"+0.00\",\n      \"2023\": \"+0.00\"\n    }\n  },\n  {\n    \"id\": \"B1\",\n    \"issue\": \"computed\",\n    \"kind\": \"manager_baseline\",\n    \"label\": \"담당자 전망 기준선 = UxC Mid × 기간별 중앙 비율(지침서 4절, 코드 계산)\",\n    \"page\": null,\n    \"table\": \"pb-ENR-v1\",\n    \"units\": \"US$/SWU\",\n    \"values\": {\n      \"2020\": \"45\",\n      \"2021\": \"47\",\n      \"2022\": \"47\",\n      \"2023\": \"47\"\n    }\n  }\n]",
+    "blocks (합성 자료 SRC-911.pdf 문단):\n[\n  {\n    \"block_id\": \"SRC-911-b1\",\n    \"page\": 3,\n    \"section\": \"Market Trends and Latest Developments\",\n    \"text\": \"The term SWU price has stayed flat this quarter while utilities waited for policy news and contract offers.\"\n  },\n  {\n    \"block_id\": \"SRC-911-b2\",\n    \"page\": 3,\n    \"section\": \"Market Trends and Latest Developments\",\n    \"text\": \"In this simulated quarterly survey, spot prices held at 41 US$/SWU and long-term quotes were unchanged at 43 US$/SWU. Both figures are fictional.\"\n  },\n  {\n    \"block_id\": \"SRC-911-b3\",\n    \"page\": 3,\n    \"section\": \"Market Trends and Latest Developments\",\n    \"text\": \"The synthetic demand survey expects stable annual demand. Buyers are reviewing delivery calendars and have reported no changes to their annual plans.\"\n  },\n  {\n    \"block_id\": \"SRC-911-b4\",\n    \"page\": 3,\n    \"section\": \"Market Trends and Latest Developments\",\n    \"text\": \"The simulated supply survey indicates that sellers can meet the published delivery schedule. No supplier has confirmed any reduction in availability.\"\n  }\n]",
+    "작성 대상: 2020-Q2 농축 시장분석 보고서."
+  ],
+  "snapshots": {
+    "SRC-900": {
+      "blocks": [],
+      "extractor": "synthetic",
+      "pages": [
+        {
+          "page": null,
+          "text": "’19년 4분기 원전연료시장 분석(농축)\n1. 시장동향\n  □ 가격동향: 현물가는 41US$ 유지, 장기가는 43US$로 변동 없음\n  □ 거래동향\n    현물거래량은 약 512천SWU/4건 ('19년 전체 1,400천SWU/11건)\n2. 수요·공급 전망\n  □ 수요전망\n    COVID-19 영향은 제한적이며 '35년까지 총 확보 필요량은 210,300천SWU\n3. 가격전망\n  □ 시장정보지 및 담당자 전망\n구 분 | ’20 | ’21 | ’22 | ’23 | ’24 | Inflation\nUxC High | 51 | 55 | 58 | 62 | 2.0%\nUxC Mid | 44 | 46 | 48 | 48 | 50\nUxC Low | 40 | 41 | 41 | 42\nERI | 39 | 40 | 42 | 44 | 2.3%\n담당자 전망 | 45 | 45 | 46 | 47 | 49 | -\n  □ 담당자 전망 판단근거\n    (공통) 생산원가는 약 55US$ 수준으로 판단\n    (단기 ’20) 거래 제한 전망\n4. 시사점\n    공급 초과가 이어질 전망\n5. 주요 업무계획\n’19년 4분기 업무실적 | ’20년 3분기 업무계획\n⚪계약 협상 ⚪규제 대응 | ⚪계약 체결\n"
+        }
+      ],
+      "source_id": "SRC-900",
+      "text_hash": "ff4e0acbeb04e472fb2d06a5f0e21ec1c6c0e1c38d6fd4a9b7202c68c17901fe"
+    },
+    "SRC-901": {
+      "blocks": [],
+      "extractor": "synthetic",
+      "pages": [
+        {
+          "page": null,
+          "text": "’20년 1분기 원전연료시장 분석(농축)\n1. 시장동향\n  □ 가격동향: 현물가는 41US$ 유지, 장기가는 43US$로 변동 없음\n  □ 거래동향\n    현물거래량은 약 512천SWU/4건 ('19년 전체 1,400천SWU/11건)\n2. 수요·공급 전망\n  □ 수요전망\n    COVID-19 영향은 제한적이며 '35년까지 총 확보 필요량은 210,300천SWU\n3. 가격전망\n  □ 시장정보지 및 담당자 전망\n구 분 | ’20 | ’21 | ’22 | ’23 | ’24 | Inflation\nUxC High | 51 | 55 | 58 | 62 | 2.0%\nUxC Mid | 44 | 46 | 48 | 48 | 50\nUxC Low | 40 | 41 | 41 | 42\nERI | 39 | 40 | 42 | 44 | 2.3%\n담당자 전망 | 45 | 45 | 46 | 47 | 49 | -\n  □ 담당자 전망 판단근거\n    (공통) 생산원가는 약 55US$ 수준으로 판단\n    (단기 ’20) 거래 제한 전망\n4. 시사점\n    공급 초과가 이어질 전망\n5. 주요 업무계획\n’20년 1분기 업무실적 | ’20년 3분기 업무계획\n⚪계약 협상 ⚪규제 대응 | ⚪계약 체결\n"
+        }
+      ],
+      "source_id": "SRC-901",
+      "text_hash": "9da02669952547cc51e3d81f24e48ef47bc9ea6276d20fc36c74674b770c9d03"
+    },
+    "SRC-911": {
+      "blocks": [],
+      "extractor": "synthetic",
+      "pages": [
+        {
+          "page": 1,
+          "text": "cover"
+        },
+        {
+          "page": 3,
+          "text": "summary"
+        },
+        {
+          "page": 104,
+          "text": "Enrichment Market Outlook - Q2 2020\n\n         Table 24. UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nHigh 90% Band           $60.10   $61.20   $62.30   $63.40\nMid Price Midpoint      $44.40   $45.50   $47.60   $48.49\nLow 70% Band            $30.10   $31.20   $32.30   $33.40\n\n\n         Table 26. UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nHigh Price Midpoint     $50.50   $55.49   $58.01   $61.50\n\n\n         Table 28. UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nLow Price Midpoint      $40.20   $40.70   $41.30   $41.90\n"
+        },
+        {
+          "page": 25,
+          "text": "                                               Table 3. Spot Market Transactions, 2019-2020\n                                      Utility             Enricher         SWU                100,000       2/20\n                                                       2019 Total SWU Equivalent:           1,401,000\n                                                       2020 Total SWU Equivalent:             512,000\n\n                                                        Table 4. Spot Market Summary Statistics, 2019-2020\n                                                                                      (Thousand SWU)\n\n                                                                                       2019                                         2020\n                                                                          1Q    2Q         3Q     4Q       Year        1Q    2Q         3Q    4Q        Year\n                                    Total Volume              201               302        303    594 1,400 210              302                        512\n                                    Number of Contracts       2                 3          2      4   11    2                2                          4\n"
+        }
+      ],
+      "source_id": "SRC-911",
+      "text_hash": "5d9d761ebb779381883dbf6b677604e364b8f2b1b40663e6c330c290cf3f5b9f"
+    },
+    "SRC-912": {
+      "blocks": [],
+      "extractor": "synthetic",
+      "pages": [
+        {
+          "page": 1,
+          "text": "cover"
+        },
+        {
+          "page": 3,
+          "text": "summary"
+        },
+        {
+          "page": 104,
+          "text": "Enrichment Market Outlook - Q2 2020\n\n         Table 24. UxC Annual LT SWU Contract Price Projections – Mid Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nHigh 90% Band           $60.10   $61.20   $62.30   $63.40\nMid Price Midpoint      $44.40   $45.50   $47.60   $48.49\nLow 70% Band            $30.10   $31.20   $32.30   $33.40\n\n\n         Table 26. UxC Annual LT SWU Contract Price Projections – High Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nHigh Price Midpoint     $50.50   $55.49   $58.01   $61.50\n\n\n         Table 28. UxC Annual LT SWU Contract Price Projections – Low Price Scenario, 2020-2035\n                                                                (Then-Current US$/SWU)\nScenario               2020 2021 2022 2023\nLow Price Midpoint      $40.20   $40.70   $41.30   $41.90\n"
+        },
+        {
+          "page": 25,
+          "text": ""
+        }
+      ],
+      "source_id": "SRC-912",
+      "text_hash": "abe6ee4b9c71c6ec08820e49047fcf13c4091237f074b56695620771e3b97970"
+    }
+  }
+}

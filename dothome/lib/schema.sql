@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS ai4pm_runs (
+ id CHAR(24) CHARACTER SET ascii NOT NULL,
+ owner_id CHAR(64) CHARACTER SET ascii NOT NULL,
+ approved_version VARCHAR(9) CHARACTER SET ascii NULL,
+ state VARCHAR(16) CHARACTER SET ascii NOT NULL,
+ snapshot MEDIUMTEXT NOT NULL,
+ first_pdf MEDIUMBLOB NOT NULL,
+ second_pdf MEDIUMBLOB NOT NULL,
+ touched TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (id),
+ UNIQUE KEY version_once(owner_id,approved_version),
+ KEY expiry(touched)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS ai4pm_events (
+ event_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ owner_id CHAR(64) CHARACTER SET ascii NOT NULL,
+ role_name VARCHAR(16) NOT NULL,
+ title VARCHAR(160) NOT NULL,
+ detail TEXT NOT NULL,
+ recorded TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (event_id),
+ KEY history(owner_id,event_id),
+ KEY expiry(recorded)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS ai4pm_usage (
+ quota_day DATE NOT NULL,
+ bucket VARCHAR(80) CHARACTER SET ascii NOT NULL,
+ amount INT UNSIGNED NOT NULL DEFAULT 0,
+ PRIMARY KEY(quota_day,bucket)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

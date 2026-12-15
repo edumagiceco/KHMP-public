@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!pyproject.toml
+!pilot/
+!pilot/**
+!docker/
+!docker/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

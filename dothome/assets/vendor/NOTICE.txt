@@ -1,0 +1,45 @@
+AI4PM · Third-party browser components
+These runtime files are distributed locally. No external CDN is required.
+Versions correspond to the npm packages named below.
+
+pdfjs-dist 4.10.38 (Mozilla PDF.js contributors) — Apache-2.0
+https://github.com/mozilla/pdf.js
+The distribution's pdf.min.mjs and pdf.worker.min.mjs have been renamed
+to .js for shared hosting. See pdf/LICENSE.txt. The supplied standard fonts
+are accompanied by standard_fonts/LICENSE_FOXIT and LICENSE_LIBERATION.
+
+tesseract.js 6.0.1 (Tesseract.js contributors) — Apache-2.0
+https://github.com/naptha/tesseract.js
+See ocr/LICENSE.tesseract.txt and the corresponding *.LICENSE.txt notices.
+
+tesseract.js-core 6.1.2 (Tesseract.js contributors) — Apache-2.0
+https://github.com/naptha/tesseract.js-core
+See ocr/LICENSE.core.txt. Only the self-contained LSTM WebAssembly build
+is included.
+
+English Tesseract trained data (4.0.0_best_int).
+https://github.com/tesseract-ocr/tessdata_fast — Apache-2.0
+See ocr/LICENSE.core.txt for the Apache-2.0 text.
+Distributed via @tesseract.js-data/eng 1.0.0 — MIT
+https://github.com/naptha/tessdata
+Copyright (c) Balearica, jeromewu and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+jsQR 1.4.0 · Apache-2.0 · jsQR.LICENSE.txt · https://github.com/cozmo/jsQR
+fflate 0.8.2 · MIT · fflate.LICENSE.txt · https://github.com/101arrowz/fflate

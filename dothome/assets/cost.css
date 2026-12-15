@@ -1,0 +1,612 @@
+#costDesk {
+  font-variant-numeric: tabular-nums;
+  max-width: 1260px;
+  margin: auto;
+  color: #103149;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#costDesk .bc-login {
+  margin: 8vh auto 0;
+  max-width: 470px;
+  padding: 32px;
+  border: 1px solid #cfdee8;
+  background: white;
+  border-top: 5px solid #087b70;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px #1640540a;
+}
+#costDesk .bc-login input,
+#costDesk .bc-login button {
+  width: 100%;
+  display: block;
+  margin: 8px 0 16px;
+  min-height: 44px;
+}
+#costDesk .bc-login label {
+  display: block;
+  margin-top: 22px;
+}
+#costDesk h1 {
+  margin: 4px 0;
+  letter-spacing: -0.045em;
+}
+#costDesk h2 {
+  margin: 0;
+  font-size: 18px;
+}
+#costDesk small {
+  font-size: 13px;
+  color: #4c6778;
+}
+#costDesk [role='alert'] {
+  color: #9b391a;
+}
+#costDesk .bc-heading,
+#costDesk .bc-tools,
+#costDesk .bc-actions,
+#bcSearch,
+#bcFX {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#costDesk .bc-heading,
+#costDesk .bc-tools {
+  justify-content: space-between;
+}
+#costDesk .bc-tools {
+  margin: 19px 0 14px;
+}
+#costDesk input,
+#costDesk select {
+  min-width: 0;
+  width: auto;
+}
+#bcRate {
+  max-width: 109px;
+}
+#costDesk button[aria-pressed='true'] {
+  background: #e5f7f3;
+  color: #036356;
+  border-color: #4d9e91;
+}
+#costDesk .bc-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#costDesk .bc-kpis section {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+#costDesk .bc-kpis strong {
+  display: block;
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.35;
+  margin: 9px 0;
+  color: #134b54;
+  letter-spacing: -0.035em;
+}
+#costDesk .bc-kpis p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+#costDesk .bc-quota {
+  background: #11374b;
+  border-color: #11374b;
+  color: white;
+}
+#costDesk .bc-quota small,
+#costDesk .bc-quota p {
+  color: #cae5e7;
+}
+#costDesk .bc-quota strong {
+  color: #fff;
+}
+#costDesk .bc-quota span {
+  font-size: 17px;
+  font-weight: 500;
+  color: #accfd4;
+}
+#costDesk .bc-track {
+  height: 5px;
+  background: #e8eff1;
+  border-radius: 6px;
+  margin: 4px 0;
+  overflow: hidden;
+}
+#costDesk .bc-track i {
+  display: block;
+  height: 100%;
+  background: #109084;
+  border-radius: 6px;
+}
+#costDesk .bc-quota .bc-track {
+  background: #395a69;
+}
+#costDesk .bc-quota i {
+  background: #56dfc4;
+}
+#costDesk .bc-note {
+  background: #fff6e3;
+  color: #774608;
+  font-size: 14px;
+  margin: 14px 0;
+  padding: 12px 15px;
+  border-left: 3px solid #dda040;
+}
+#costDesk .bc-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  gap: 6px;
+  margin: 20px 0 33px;
+  height: 105px;
+  background: repeating-linear-gradient(0deg, #e6edef 0 1px, transparent 1px 35px);
+}
+#costDesk .bc-chart button {
+  border: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: transparent;
+  position: relative;
+  min-height: 0;
+  border-radius: 0;
+  min-width: 0;
+  opacity: 1;
+}
+#costDesk .bc-chart button i {
+  width: 75%;
+  max-width: 25px;
+  background: #89c8be;
+  border-radius: 4px 4px 0 0;
+}
+#costDesk .bc-chart button:disabled i {
+  background: #d4e2e6;
+}
+#costDesk .bc-chart button[aria-pressed='true'] i,
+#costDesk .bc-chart button:enabled:hover i {
+  background: #00796c;
+}
+#costDesk .bc-chart button small {
+  position: absolute;
+  top: 100%;
+  margin-top: 3px;
+  font-size: 12px;
+}
+#bcDaily {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+#costDesk .bc-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin-top: 12px;
+}
+#costDesk table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#costDesk th,
+#costDesk td {
+  text-align: right;
+  padding: 11px 13px;
+  border: 0;
+  border-bottom: 1px solid #e1ebef;
+}
+#costDesk th {
+  background: #f1f6f8;
+  color: #38556a;
+  font-size: 13px;
+}
+#costDesk th:first-child,
+#costDesk td:first-child {
+  text-align: left;
+}
+#costDesk td small,
+#costDesk summary small {
+  display: block;
+  font-weight: 400;
+}
+#costDesk [data-task] {
+  border: none;
+  color: #03675e;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+#costDesk [data-task]:hover {
+  text-decoration: underline;
+}
+#bcSearch {
+  margin: 14px 0 8px;
+}
+#bcSearch input {
+  flex: 1 1 150px;
+  min-width: 90px;
+}
+#costDesk .bc-run {
+  padding: 14px 0;
+  border-bottom: 1px solid #d5e3e8;
+}
+#costDesk .bc-run summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+#costDesk .bc-run summary span:last-child {
+  text-align: right;
+  color: #00695b;
+}
+#costDesk .bc-run summary span:first-child {
+  padding-left: 21px;
+  position: relative;
+}
+#costDesk .bc-run summary span:first-child:before {
+  position: absolute;
+  left: 0;
+  content: '›';
+  font-size: 21px;
+  color: #00695b;
+}
+#costDesk .bc-run[open] summary span:first-child:before {
+  transform: rotate(90deg);
+}
+#costDesk .bc-run[open] summary {
+  background: #edf7f6;
+  padding: 8px;
+}
+#costDesk .bc-pages {
+  justify-content: center;
+  margin-top: 13px;
+}
+#costDesk #bcInfo summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#costDesk #bcInfo p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+#costDesk[aria-busy='true'] {
+  opacity: 0.75;
+}
+@media (max-width: 1000px) {
+  #costDesk .bc-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #costDesk .bc-quota {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 660px) {
+  #costDesk .bc-kpis {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  #costDesk .bc-heading {
+    gap: 8px;
+  }
+  #costDesk section,
+  #costDesk .bc-login {
+    padding: 15px;
+  }
+  #costDesk .bc-chart {
+    gap: 1px;
+  }
+  #costDesk .bc-chart button small {
+    font-size: 10px;
+  }
+  #costDesk .bc-run summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    font-size: 14px;
+  }
+  #costDesk .bc-run summary span:first-child {
+    grid-column: 1/-1;
+  }
+  #costDesk .bc-run summary span:last-child {
+    overflow-wrap: anywhere;
+  }
+  #costDesk .bc-tools form {
+    font-size: 13px;
+  }
+  #costDesk #bcRate {
+    max-width: 90px;
+  }
+  #costDesk small {
+    font-size: 12px;
+  }
+  #costDesk .bc-login {
+    margin-top: 16px;
+  }
+  #costDesk #bcSearch input {
+    flex-basis: 100%;
+  }
+}
+
+#costDesk .bc-chart button small {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 660px) {
+  #costDesk .bc-chart button:not([aria-pressed='true']):nth-child(3n + 1):not(:first-child):not(:last-child) small {
+    visibility: hidden;
+  }
+  #bcTasks {
+    min-width: 0;
+    display: block;
+    white-space: normal;
+  }
+  #bcTasks tbody {
+    display: block;
+  }
+  #bcTasks thead {
+    display: none;
+  }
+  #bcTasks tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    border-top: 1px solid #d4e4e9;
+    padding: 12px 0;
+  }
+  #bcTasks td {
+    border: 0;
+    min-width: 0;
+    text-align: left;
+    padding: 0;
+    font-size: 14px;
+  }
+  #bcTasks td:not(:first-child)::before {
+    font-size: 12px;
+    color: #466477;
+    display: block;
+  }
+  #bcTasks td:first-child {
+    grid-column: 1/-1;
+  }
+  #bcTasks td:nth-child(2)::before {
+    content: '요청';
+  }
+  #bcTasks td:nth-child(3)::before {
+    content: '입력';
+  }
+  #bcTasks td:nth-child(4)::before {
+    content: '캐시 읽기';
+  }
+  #bcTasks td:nth-child(5)::before {
+    content: '출력';
+  }
+  #bcTasks td:nth-child(6)::before {
+    content: '합계 토큰';
+  }
+  #bcTasks td:nth-child(7)::before {
+    content: '원화 비용';
+  }
+}
+
+#rtPanel {
+  display: grid;
+  grid-template-columns: minmax(335px, 0.95fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#rtPanel section {
+  margin: 0;
+  align-self: stretch;
+}
+#rtPanel fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+#rtPanel p {
+  font-size: 13px;
+  color: #496478;
+  line-height: 1.55;
+  margin: 8px 0 14px;
+}
+.rt-row,
+.rt-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rt-row {
+  border-top: 1px solid #dce8ec;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.rt-row small,
+#rtHistory small {
+  display: block;
+}
+#rtPanel .rt-dirty small {
+  color: #965407;
+  font-weight: 700;
+}
+.rt-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #edf3f6;
+  align-items: center;
+}
+#rtPanel .rt-switch label {
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+#rtPanel .rt-switch input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.rt-switch span {
+  display: block;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-weight: 650;
+  color: #36556b;
+}
+.rt-switch input:checked + span {
+  color: white;
+  background: #086b63;
+}
+.rt-switch label:last-child input:checked + span {
+  background: #4357a2;
+}
+.rt-switch input:focus-visible + span {
+  outline: 3px solid #cf7700;
+}
+#rtPanel #rtNotice {
+  color: #07665f;
+  font-weight: 650;
+}
+#rtHistory {
+  margin-top: 14px;
+  font-size: 13px;
+}
+#rtHistory summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#rtHistory div {
+  border-top: 1px solid #e0e9ee;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+#rtHistory button {
+  padding: 4px 8px;
+  font-size: 12px;
+  margin: 5px 0;
+}
+#rtCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rt-card {
+  padding: 16px;
+  background: #f2f9f7;
+  border-radius: 12px;
+  min-width: 0;
+}
+.rt-card:last-child {
+  background: #f3f5fc;
+}
+.rt-card b {
+  font-size: 17px;
+  color: #086b63;
+}
+.rt-card:last-child b {
+  color: #4357a2;
+}
+.rt-title span {
+  font-size: 12px;
+  color: #425b6e;
+}
+.rt-card strong {
+  font-size: clamp(18px, 1.5vw, 24px);
+  display: block;
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+}
+.rt-bar {
+  height: 5px;
+  border-radius: 8px;
+  background: #dce7ea;
+}
+.rt-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: #08776b;
+}
+.rt-card:last-child .rt-bar i {
+  background: #5369b2;
+}
+.rt-card dl {
+  margin: 16px 0;
+}
+.rt-card dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #193b5216;
+}
+.rt-card dt {
+  color: #456379;
+}
+.rt-card dd {
+  margin: 0;
+  font-weight: 700;
+}
+.rt-card button {
+  width: 100%;
+}
+@media (max-width: 1170px) {
+  #rtPanel {
+    grid-template-columns: 1fr;
+  }
+  .rt-row {
+    gap: 10px;
+  }
+  .rt-switch span {
+    padding: 5px 17px;
+  }
+}
+@media (max-width: 620px) {
+  #rtCards {
+    gap: 7px;
+  }
+  .rt-card {
+    padding: 10px;
+  }
+  .rt-card dl div {
+    display: block;
+  }
+  .rt-card dd {
+    font-size: 14px;
+  }
+  #rtPanel .rt-card button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  #rtPanel .rt-row {
+    font-size: 14px;
+  }
+  .rt-switch span {
+    padding: 5px 8px;
+  }
+  #rtPanel .rt-switch label {
+    font-size: 13px;
+  }
+}
