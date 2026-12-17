@@ -1,7 +1,7 @@
 import { initTrace, observe } from './observation.js?v=p20';
 import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=p20';
-import { forecastDesk } from './forecast.js?v=q2';
-import { landing, mainNav, documents, learning, experience } from './experience.js?v=q1';
+import { forecastDesk } from './forecast.js?v=w1';
+import { landing, mainNav, documents, learning, experience } from './experience.js?v=t1a';
 import { previewFile } from './preview.js?v=1';
 import { createDesk } from './desk.js?v=recover1';
 import { protectWorkspace } from './sync.js?v=p20';
@@ -661,13 +661,14 @@ function render() {
   const reporting = health.reportEnabled && location.hash === '#report';
   if (reporting) page = 1;
   const workspace = ['#research', '#briefings'].includes(location.hash);
-  if (workspace || ['#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost', '#forecast'].includes(location.hash))
+  if (workspace || ['#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost', '#forecast', '#marketlab'].includes(location.hash))
     page = location.hash.slice(1);
   observe(
     {
       1: '시장',
       2: '구매',
       3: '취합',
+      marketlab: '시장',
       forecast: '시장',
       research: '시장',
       briefings: '시장',
@@ -686,6 +687,11 @@ function render() {
       `<a class="btn" href="#field">${esc(health.pilot)} · ${pilotRole} / 실증함·잠금</a>`;
     $('header .tag').textContent = '합성 실증 · 최종 판정은 실증함에서';
     if (pilotRole === '검토자') $('header [data-a=reset]').disabled = true;
+  }
+  if(page==='marketlab'){
+    $('article').innerHTML='<div id="team1">통합 자료를 불러옵니다…</div>';
+    const root=$('#team1');
+    return import('./team1.js?v=w1').then(m=>m.mount(root,esc,health)).catch(()=>root.textContent='분석 자료를 열지 못했습니다. 새로고침해 주세요.');
   }
   if(page==='forecast'){
     $('article').innerHTML='<div id="forecastDesk"></div>';
@@ -1083,7 +1089,7 @@ document.onclick = async (e) => {
     desk.clear();
     sessionStorage.removeItem(staffKey);
     for (const k of Object.keys(sessionStorage))
-      if (k.startsWith('field.clock.') || k.startsWith('priority.trace.')) sessionStorage.removeItem(k);
+      if (k.startsWith('market20.') || k.startsWith('flow.') || k.startsWith('field.clock.') || k.startsWith('priority.trace.')) sessionStorage.removeItem(k);
     await workspaceState.close();
     sessionStorage.removeItem('ai4pm.php.report.' + health.storageId);
     localStorage.setItem('p20.identity', crypto.randomUUID());
@@ -1105,6 +1111,7 @@ document.onclick = async (e) => {
     if(['zip','approveP'].includes(a)&&quote().forecastId){
       const ref=quote();
       const freshData=await request(endpoint('forecast/load'),{id:ref.forecastId});
+      if(freshData.job?.marketStale||freshData.job?.flow?.handoffs?.cmo?.state!=='검토 완료')throw Error('분기 근거의 수신과 검토를 다시 확인하세요.');
       const it=freshData.job.items.cmo;
       if(ref.forecastStale||it.decision?.adoptedRev!==ref.forecastRevision||!it.decision?.value||it.decision.wording!==ref.text){
         ref.forecastStale=true;save();render();throw Error('변경된 분기 전망을 다시 인계하세요.');
@@ -1165,6 +1172,7 @@ document.onclick = async (e) => {
         desk.clear();
         sessionStorage.removeItem(staffKey);
         await reports.clear();
+        for(const k of Object.keys(sessionStorage))if(k.startsWith('market20.'))sessionStorage.removeItem(k);
         d.close();
         location.hash = '0';
         break;

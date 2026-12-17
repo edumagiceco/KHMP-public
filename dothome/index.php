@@ -13,7 +13,8 @@
     <link rel="stylesheet" href="assets/desk.css?v=d1" />
     <link rel="stylesheet" href="assets/ux.css?v=p20" />
     <link rel="stylesheet" href="assets/cost.css?v=recover1" />
-    <link rel="stylesheet" href="assets/forecast.css?v=q1" />
+    <link rel="stylesheet" href="assets/forecast.css?v=m2" />
+    <link rel="stylesheet" href="assets/team1.css?v=w1" />
   </head>
   <body>
     <aside>
@@ -36,6 +37,6 @@
     </main>
     <dialog></dialog>
     <div id="toast" role="status"></div>
-    <script type="module" src="assets/app.js?v=q2"></script>
+    <script type="module" src="assets/app.js?v=w1"></script>
   </body>
 </html>

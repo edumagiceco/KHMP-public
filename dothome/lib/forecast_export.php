@@ -41,7 +41,13 @@ function fq_export(array $j,bool $archive):string {
         }
         if($d){
             $rows[]=['담당자 검토','결론',$d['result'].' · '.$d['direction'].' · '.$d['actor'].' · '.$d['at']];
-            if(!$blocked)$rows[]=['담당자 검토','채택 문안',$d['wording']];
+            if(!$blocked){
+                $rows[]=['담당자 검토','검토 문안',$d['wording']];
+                foreach(['decisionLine'=>'기준값','included'=>'채택 근거','excluded'=>'제외 근거','scale'=>'조정 폭'] as $field=>$title)
+                    if(!empty($d[$field]))$rows[]=['담당자 검토',$title,$d[$field]];
+                $ref=$j['flow']['references'][$k]??null;
+                if($ref)$rows[]=['담당자 검토','연결 조사',$ref['version'].' · '.$ref['cut']];
+            }
             foreach(['reason'=>'판단 사유','assumption'=>'주요 가정','risk'=>'불확실성','question'=>'재검토 조건'] as $f=>$label)$rows[]=['담당자 검토',$label,$d[$f]];
             $rows[]=['담당자 검토','후속 확인',$d['owner'].' · '.$d['next']];
         }
@@ -75,7 +81,7 @@ function fq_export(array $j,bool $archive):string {
     rewind($csv);$rows=stream_get_contents($csv);fclose($csv);
     return office_archive('',static function($z)use($bytes,$j,$rows){
         $manifest='';
-        foreach(['quarter.hwpx'=>$bytes,'versions.csv'=>"\xef\xbb\xbf".$rows,'evidence.json'=>json_encode($j,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)] as $name=>$data){
+        foreach(['quarter.hwpx'=>$bytes,'forecast.xlsx'=>flow_documents($j,'xlsx'),'versions.csv'=>"\xef\xbb\xbf".$rows,'evidence.json'=>json_encode($j,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)] as $name=>$data){
             office_add($z,$name,$data);$manifest.=hash('sha256',$data).'  '.$name."\n";
         }
         office_add($z,'SHA256SUMS.txt',$manifest);

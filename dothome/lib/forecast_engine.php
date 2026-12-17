@@ -117,10 +117,10 @@ function fq_build(string $cut):array {
 function fq_ai_payload(string $model,array $input):array {
     $schema=['type'=>'object','additionalProperties'=>false,'properties'=>[
         'method'=>['type'=>'string','enum'=>['none','carry','trend']],
-        'reason'=>['type'=>'string'],'risk'=>['type'=>'string'],'ask'=>['type'=>'string']
-    ],'required'=>['method','reason','risk','ask']];
+        'reason'=>['type'=>'string'],'risk'=>['type'=>'string'],'ask'=>['type'=>'string'],'counter'=>['type'=>'string']
+    ],'required'=>['method','reason','risk','ask','counter']];
     return ['model'=>$model,'store'=>false,'max_completion_tokens'=>550,'messages'=>[
-        ['role'=>'system','content'=>'교육용 시장분석 검토자다. 아래 가상 지표를 비교하고 전제, 반대 근거와 재검토 질문을 각 100자 이내 한국어로 쓴다. 수치와 날짜는 프로그램이 계산하므로 숫자를 출력하지 않는다. 거래 권고 금지. 독립 기준선은 관측이 충분하지 않으면 none, 직전값 유지 시 carry, 최근 두 관측값 차이를 한 번 반영할 때만 trend다. 외부 전망 변경을 실제값이나 원인으로 단정하지 않는다.'],
+        ['role'=>'system','content'=>'교육용 시장분석 검토자다. 아래 가상 지표를 비교하고 reason은 전제, risk는 누락되거나 불확실한 조건, counter는 기존 판단을 반박할 수 있는 근거 또는 확인할 반례, ask는 담당자의 채택·제외 근거와 조정 폭을 점검하는 질문으로 각 100자 이내 한국어로 쓴다. 수치와 날짜는 프로그램이 계산하므로 숫자를 출력하지 않는다. 거래 권고 금지. 독립 기준선은 관측이 충분하지 않으면 none, 직전값 유지 시 carry, 최근 두 관측값 차이를 한 번 반영할 때만 trend다. 외부 전망 변경을 실제값이나 원인으로 단정하지 않는다.'],
         ['role'=>'user','content'=>encode_data($input)]],
         'response_format'=>['type'=>'json_schema','json_schema'=>['name'=>'quarter_outlook','strict'=>true,'schema'=>$schema]]];
 }
@@ -129,7 +129,7 @@ function fq_read_ai(array $answer):array {
     require_demo(($choice['finish_reason']??'')==='stop'&&empty($choice['message']['refusal']),'분석 응답이 완전하지 않습니다.');
     $obj=json_decode($choice['message']['content']??'',true,8);
     $out=['method'=>fq_choice($obj['method']??'', ['none','carry','trend'])];
-    foreach(['reason','risk','ask'] as $tag){
+    foreach(['reason','risk','ask','counter'] as $tag){
         $s=fq_text($obj[$tag]??'',170,5);
         require_demo((bool)preg_match('/[가-힣]/u',$s)&&!preg_match('/\p{N}|확실히|보장한다/u',$s),'분석 문장의 수치 또는 단정 표현을 확인하세요.');
         $out[$tag]=$s;

@@ -74,3 +74,25 @@
 #forecastDesk .fq-scroll input{max-width:120px}
 #forecastDesk small+small{margin-left:6px}
 
+
+#forecastDesk .fl-nav,#forecastDesk .fl-intro{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#forecastDesk .fl-nav{margin:-4px 0 14px;border-bottom:1px solid #b8cfd6;padding-bottom:10px}
+#forecastDesk .fl-nav button{background:transparent;color:#245269;border-color:transparent}
+#forecastDesk .fl-nav button.selected{background:#153e56;color:white}
+#forecastDesk .fl-intro{margin:12px 0}
+.fl-intro b{margin-right:auto;font-size:15px;color:#20485d}
+.fl-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+#forecastDesk .fl-path button{font-size:14px;text-align:left;padding:11px}
+.fl-ex{border-top:2px solid #b5d2d6;margin:18px 0;padding:12px 0}
+#forecastDesk .fl-flag{border-left:3px solid #dc9a32;background:#fff8e9;padding:8px 13px;color:#654100}
+.fl-pdf{position:relative;line-height:0;max-width:720px;margin:10px auto;background:white;box-shadow:0 3px 12px #153e561a}
+#forecastDesk .fl-pdf img{margin:0;display:block;width:100%;height:auto}
+.fl-pdf i{position:absolute;background:#ffc20055;outline:2px solid #d97c00;box-shadow:0 0 0 4px #fff6;pointer-events:none}
+#forecastDesk .fq-pdf button{margin-top:10px}
+#forecastDesk #flDiff td{white-space:normal;overflow-wrap:anywhere;max-width:320px}
+#forecastDesk #flDiff th{min-width:80px}
+#forecastDesk #flGround{padding:12px 15px;background:#eff7f4;border:1px solid #c2dfd6;border-radius:8px;margin:12px 0}
+#forecastDesk small{overflow-wrap:anywhere}
+#forecastDesk #fqNotice{scroll-margin:90px}
+@media(max-width:760px){.fl-path{grid-template-columns:repeat(2,minmax(0,1fr))}#forecastDesk .fl-nav{gap:3px}#forecastDesk .fl-nav button{padding:6px;font-size:13px}.fl-intro b{width:100%}#forecastDesk .fq-card{max-width:100%}}
+

@@ -1,3 +1,4 @@
+import {gradeFields,scoring} from './flow.js?v=m1';
 export function experimentViews(ui,page){
  const {j,k,x,dom,go,button,select,input,pick,form,grid,area,card,table,msg,tag,money,stats,plusMonths,e,test,writer,review,taken}=ui;
  const sum=(arr,f=n=>n)=>arr.reduce((s,v)=>s+Number(f(v)||0),0);
@@ -16,14 +17,14 @@ export function experimentViews(ui,page){
      return `<div class="fq-series"><b>${label}</b><strong>${pct(right,pairs)}</strong><progress value="${right}" max="${pairs}"></progress><small>${ok.length}/${all.length}건 비교 · ${right}/${pairs}쌍 일치</small>
      <details><summary>보고서별 분모 보기</summary>${table(['익명 번호','일치 / 비교','제외·차이'],all.map(r=>[r.id,r.pairs?r.same+' / '+r.pairs:'—',r.pairs?(r.pairs-r.same)+'쌍':'비교 제외']))}</details></div>`
    }).join('');
-   return card('담당자 전망 방향 재현',`<p>컨설팅 본편 44~48쪽 · 11월 선행 작성기의 평가입니다. 이번 조사의 성과와 구분합니다.</p>
+   return card('담당자 전망 방향 재현',`<p>실행전략 보고서 부록 69~70쪽 · 11월 선행 작성기의 평가입니다. 이번 조사의 성과와 구분합니다.</p>
    ${stats([['비교 가능',t.eligible+' / '+t.reports+'건'],['연도 쌍 일치',pct(t.same,t.pairs)],['보고서별 평균',t.mean+'%'],['전부 일치',t.perfect+' / '+t.eligible+'건']])}
    ${msg('146/181은 담당자와 도구가 연속 연도의 등락 방향에 동의한 횟수입니다. 실제 미래 가격의 적중 여부는 아직 평가하지 않았습니다.')}
    ${grid(panels,3)}
    <details><summary>별도 재채점 지표와 해석</summary>
    ${table(['문장 속 수치','계산표 셀','정보지 전망표'],[['275/561 · 49.0%','161/228 · 70.6%','대응 행 평균 86.3%']])}
    <p>같은 숫자의 중복 배정과 연도·위치를 함께 검사한 별도 결과입니다. 평가 단위가 달라 합산하지 않습니다.</p></details>`,tag('선행 평가 집계'))+
-   card('불일치 35쌍 · 비교 제외 5건',`<p>비식별 집계에서 보고서별 건수로 만든 검토 번호입니다. 원래 문서의 연도와 실제 원인은 제공되지 않습니다. 가설과 확인할 자료를 기록하세요.</p>
+   scoring(ui)+card('불일치 35쌍 · 비교 제외 5건',`<p>비식별 집계에서 보고서별 건수로 만든 검토 번호입니다. 원래 문서의 연도와 실제 원인은 제공되지 않습니다. 가설과 확인할 자료를 기록하세요.</p>
    ${form('cause',grid(select('no','검토 대상',diffs)+pick('class','원인 후보',['기타·확인 중','단위·연도','자료 누락','원문 전사','가정 차이','담당자 해석']))+area('reason','검토 의견과 다음 확인 자료'),'원인 가설 저장',writer)}
    ${Object.entries(j.reasons).map(([no,v])=>`<p><b>${e(diffs[no])} · ${e(v.class)}</b>　${e(v.reason)} · ${e(v.by)}</p>`).join('')}`,tag(Object.keys(j.reasons).length+' / 40 기록'));
  }
@@ -36,8 +37,8 @@ export function experimentViews(ui,page){
    <div class="fq-cases">${Object.values(dom.tests).map(t=>button('notice',t.id+' '+(j.tests[t.id]?(j.tests[t.id].pass?'✓':'!'):''),t.id,t.id===test?'selected':j.tests[t.id]?.pass?'done':'')).join('')}</div>
    ${select('testNumber','선택한 사본',labels,test)}
    ${table(['발행호','발행일','비교 조건','연도·행','표','지수'],[line(z.a),line(z.b)])}
-   ${form('check',`<input type="hidden" name="no" value="${test}">`+grid(pick('judgment','판단',['비교','보류'])+input('diff','차이 · 보류 시 공란','','text'))+input('reason','채택·제외 이유','','text','required'),'독립 정답과 채점',writer)}
-   ${v?msg(`<b>${v.pass?'정답 일치':'다시 검토'} · 내 답 ${e(String(v.answer??'보류'))} / 기준 ${z.answer==null?'보류':money(z.answer)}</b><br>규칙 판정 ${z.calc.delta==null?'보류':money(z.calc.delta)} · ${e(explain)}<br>${v.tries.length}회 응시 · 첫 판단 ${v.tries[0].pass?'일치':'불일치'} · 검토 의견 ${e(v.reason)}`):''}`)+
+   ${form('check',`<input type="hidden" name="no" value="${test}">`+gradeFields(ui),'독립 정답과 채점',writer)}
+   ${v?msg(`<b>${v.pass?'정답 일치':'다시 검토'} · 내 답 ${e(String(v.answer??'보류'))} / 기준 ${z.answer==null?'보류':money(z.answer)}</b><br>규칙 판정 ${z.calc.delta==null?'보류':money(z.calc.delta)} · ${e(explain)}<br>${v.score??'—'}점 · ${e(Object.entries(v.parts||{}).map(([n,s])=>n+' '+s).join(' / '))}<br>${v.tries.length}회 응시 · 첫 판단 ${v.tries[0].pass?'일치':'불일치'} · 검토 의견 ${e(v.reason)}`):''}`)+
    card('기존 방식과 도구 병행 측정',`<p>기록지 16 · 시간은 분, 건수는 횟수입니다. 미측정은 공란으로 남기세요.</p>`+
    form('measure',grid(select('no','사례',labels,test)+pick('kind','자료 조건',['동일 사례','유사 사본'])+pick('order','수행 순서',['기존 먼저','도구 먼저'])+pick('outcome','결과',['완료','중단','재시험']))+
     table(['구간','기존 분','도구 분','측정 대상','기존 건','도구 건'],dom.phases.map((s,i)=>{
@@ -58,6 +59,9 @@ export function experimentViews(ui,page){
     Object.keys(options).map(i=>{
         const r=j.rules[i];return `<details><summary>${e(options[i])} · ${e(r.tests.at(-1)?.status||'검토 전')} · ${e(r.valid)}까지</summary>
         <p>${e(r.condition)} / ${e(r.normal)}</p><p>예외 · ${e(r.exception)} / 중단 · ${e(r.stop)}</p>
+        ${r.retired?msg('폐기 · '+e(r.retired.memo)):`${form('applyRule','<input name="number" type="hidden" value="'+i+'">'+select('target','재사용 사본',Object.fromEntries(Object.entries(labels).filter(([id])=>dom.tests[id].key===k)))+input('memo','근거와 판정 비교'),'응답한 사본에 적용 기록',writer)}
+        ${form('retire','<input name="number" type="hidden" value="'+i+'">'+input('memo','기준 중단 사유'),'기준 폐기',review)}`}
+        ${(r.applied||[]).map(v=>`<p>${e(v.target+' · '+v.memo+' · '+(v.correct?'일치':'추가 확인'))}</p>`).join('')}
         ${r.tests.map(t=>`<p>${e([t.at,t.name,t.reviewer,t.status,t.normal,t.missing,t.revision].join(' / '))}</p>`).join('')}</details>`;
     }).join(''):'<p>기준 후보를 먼저 등록하세요. 이 화면의 판정은 다른 업무에 자동 적용되지 않습니다.</p>');
  }

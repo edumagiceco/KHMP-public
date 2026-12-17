@@ -1,0 +1,55 @@
+#team1{min-width:0;max-width:1280px;margin:auto;color:#15334a}
+#team1 .tmHero{padding:25px 30px;border-radius:17px;background:linear-gradient(115deg,#133249,#075657);color:white;position:relative}
+#team1 .tmHero :is(h1,p,small,a){color:white;margin:6px 0}
+#team1 .tmHero :is(small,a){color:#99f5dc;font-weight:700}
+#team1 :is(.tmFilters,.tmTabs,.tmCards){display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#team1 :is(.tmFilters label,.tmTabs button,.tmCards>div){flex:1;min-width:130px}
+#team1 :is(section,.tmCards>div){background:white;border:1px solid #d8e5eb;padding:20px;border-radius:14px;margin:12px 0}
+#team1 .tmCards>div{margin:0;color:#4a6878;font-weight:600}
+#team1 strong{display:block;font-size:24px;color:#006b63;margin-top:9px}
+#team1 h2{font-size:19px;margin:0 0 13px}
+#team1 h2 span,#team1 p{font-size:14px;color:#4d6576;line-height:1.65}
+#team1 .tmScroll{overflow:auto;max-height:520px}
+#team1 svg{width:100%;min-width:750px;max-height:295px}
+#team1 text{font-size:16px;fill:#193c50;text-anchor:middle;font-weight:600}
+#team1 table{width:100%;min-width:490px;border-collapse:collapse}
+#team1 :is(th,td){text-align:left;padding:12px;border-bottom:1px solid #e2eced;white-space:normal}
+#team1 th{position:sticky;top:0;background:#edf5f7}
+#team1 td:first-child{min-width:116px}
+#team1 .tmRef{padding:16px;background:#e6f7f4;border-left:4px solid #007769;margin:15px 0}
+#team1 :is(select,textarea,input:not([type=checkbox])){display:block;padding:11px;width:100%;background:white;border:1px solid #b5cad1;border-radius:8px;margin:6px 0;font:inherit}
+#team1 button{padding:10px 14px;font-weight:700;border-radius:9px;border:1px solid #c9dade;background:white;color:#13364b;cursor:pointer}
+#team1 button.primary,#team1 button:hover{color:white;background:#006e64}
+#team1 form{margin:16px 0}
+#team1 #tmFind{display:flex;gap:10px;align-items:center}
+#team1 #tmFind button{white-space:nowrap}
+#team1 #tmStatus:not(:empty){padding:14px;background:#fff1cf;color:#654110;border-radius:8px}
+@media(max-width:650px){#team1 :is(section,.tmCards>div,.tmHero){padding:13px}#team1 .tmTabs button{font-size:13px}#team1 .tmFilters label{min-width:90px;font-size:13px}#team1 .tmFilters select{padding:7px}}
+
+#team1 .tmMap{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:655px;padding:25px;margin:auto;background:radial-gradient(#c4e1e7 1px,transparent 1px) 0 0 /15px 15px,#edf7fa;border-radius:22px}
+#team1 .tmMap button{clip-path:polygon(15% 0,85% 0,100% 45%,85% 100%,15% 100%,0 50%);min-height:98px;background:#b9e4db;border:0}
+#team1 .tmMap button.primary{background:#006c64}
+#team1 .tmMap button:nth-child(4),#team1 .tmMap button:nth-child(5){transform:translateX(50%)}
+#team1 .tmTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:6px}
+#team1 .tmTabs button{min-height:43px;font-size:14px}
+#team1 td .tmRef{margin:3px 0;padding:8px;font-size:13px;min-width:185px}
+#team1 td .tmRef b,#team1 td .tmRef p:not([lang]){display:none}
+#team1 .tmRef summary{cursor:pointer;color:#00685e;font-weight:700}
+#team1 #metric{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#team1 button{margin:2px}
+#team1 .tmFilters select{min-width:0}
+@media(max-width:650px){#team1 .tmTabs{grid-template-columns:1fr 1fr}#team1 .tmMap{padding:4px}#team1 .tmMap button{min-width:0;padding:2px;font-size:12px;min-height:74px}}
+
+
+#team1 .tmSteps{display:grid;grid-template-columns:repeat(6,1fr);margin:18px 0 0;border-bottom:1px solid #cbdce2;padding-bottom:10px}
+#team1 .tmSteps button{padding:14px 6px}
+#team1 .tmTabs{display:flex;margin:10px 0}
+#team1 .tmTabs button{min-width:100px;flex:0 1 auto;padding:8px 16px;border:0;background:transparent;font-size:14px}
+#team1 .tmTabs .primary,#team1 .tmTabs button:hover{background:#cfede7;color:#065e53}
+#team1 .pxGo{background:#e9f0f5;padding:12px 18px;border-radius:10px;font-weight:700}
+#team1 td{overflow-wrap:anywhere}
+#team1 table{font-variant-numeric:tabular-nums}
+#team1 .tmScroll th{min-width:80px}
+#team1 .tmHero{background:linear-gradient(120deg,#103048,#00655d)}
+@media(max-width:820px){#team1 .tmSteps{grid-template-columns:repeat(3,1fr)}#team1 .tmSteps button{font-size:13px;padding:10px 2px}#team1 .tmTabs button{flex:1;padding:8px}#team1 .tmFilters label{min-width:112px}}
+

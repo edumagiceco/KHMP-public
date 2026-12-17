@@ -39,6 +39,14 @@ python3 scripts/package_dothome.py /tmp/ai4pm-demo.zip
 - **선행 실증**의 방향 일치율은 과거 담당자의 판단을 재현한 비율입니다. 미래 가격 적중 여부는 별도 모의 사후평가에서 확인합니다. **병행 시험**에서는 합성 사본 24개를 채점할 수 있습니다.
 - **시장동향 조사**에서는 연결이 끊겼을 때 저장된 단계를 확인해 재개합니다. 검증 보류 시에는 허용되는 항목에 한해 미승인 경고본을 별도로 제공합니다. 비용 관리 화면은 응답이 없는 요청을 구분합니다.
 
+### 시장정보 통합 분석과 분기 인계
+
+PHP 데모 홈에서 **시장정보 통합 분석**을 선택하세요. 지표와 기준월을 고르고 뉴스·사건에서 근거를 선택한 뒤 작성·인계에서 예시 초안을 만들 수 있습니다. 검토를 완료하면 한글, Excel, 검색 가능한 PDF, 증빙 ZIP을 내려받을 수 있습니다. 실시간 분석은 별도 설정과 동의가 필요하며 작성과 검증에 각각 비용이 발생합니다.
+
+- 분석 화면은 [team1.js](dothome/assets/team1.js), 판본과 통계는 [practice.js](dothome/assets/practice.js), 보고서와 검토는 [team1.php](dothome/lib/team1.php)에서 시작합니다.
+- 두 합성 데이터 파일이 포함되어 PHP 데모 실행에 Python 재처리가 필요하지 않습니다. 분석값은 교육용입니다. 실제 시장 예측이나 거래 판단에 사용하지 마세요.
+- [합성본 변환](scripts/team1_market.py)과 [통계 추출](scripts/team1_extend.py)은 별도의 1조 합성 원본 프로젝트와 해당 Python 의존성이 있을 때만 실행할 수 있습니다. 원본 프로젝트와 구독 자료는 공개 저장소에서 제외했습니다.
+
 ### 연구 모듈과 정적 화면
 
 - `pilot/`, `tests/`, `scripts/`에 분석 파이프라인과 합성 시험, 패키징 코드를 담았습니다. 전체 연구 환경이 사용하는 비공개 원본 문서와 데이터 목록은 제외했습니다. 루트 `compose.yaml`의 내부 자료 자동 수집은 꺼져 있습니다.
@@ -54,6 +62,8 @@ python3 -m pip install -e .
 python3 -m unittest discover -s tests
 php dothome/tests/bulletins.php
 php dothome/tests/forecast.php
+php dothome/tests/flow.php
+php dothome/tests/market.php
 ```
 
 비공개 데이터가 필요한 시험과 일부 환경 의존 시험은 생략될 수 있습니다. 현재 `dothome/tests/briefing_export.php`의 고정 쪽수 검사와 `dothome/tests/office.php`의 분기 엑셀 반환 형식 검사는 현행 출력과 맞지 않아 실패합니다.

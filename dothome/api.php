@@ -27,7 +27,7 @@ try {
     $pilot=pilot_uid();
     if($pilot!==null){
         $view=$pilot[1]==='R';
-        if($view&&!in_array($action,['health','events','logout','field/list','field/leave','field/review','forecast/load','forecast/decide','forecast/observe','forecast/reuse','forecast/gate','forecast/export','forecast/archive','connect/load','connect/summary','research/list','research/status','research/compare','research/export','report/status','report/sample','report/page','report/export'],true))
+        if($view&&!in_array($action,['health','events','logout','field/list','field/leave','field/review','t1/deactivate','t1/approve','t1/reject','t1/load','t1/review','t1/export','t1/print','t1/bundle','t1/xlsx','forecast/load','forecast/regress','forecast/document','forecast/meter','forecast/releaseExam','forecast/cancelExam','forecast/receipt','forecast/retire','forecast/previous','forecast/policy','forecast/costPlan','forecast/decide','forecast/observe','forecast/reuse','forecast/gate','forecast/export','forecast/archive','connect/load','connect/summary','research/list','research/status','research/compare','research/export','report/status','report/sample','report/page','report/export'],true))
             throw new DemoProblem('검토자는 실증함에서 제출본만 판정할 수 있습니다.',403);
         if(!$view&&in_array($action,['field/review','research/approve','report/approve'],true))
             throw new DemoProblem('작성자는 자신의 검토본을 판정할 수 없습니다.',403);
@@ -41,6 +41,9 @@ try {
             'reportMode'=>$cfg['mode'],'models'=>$models,'reportModel'=>$cfg['mode']==='api'?$models['pdf']:'합성 보고서 예시',
             'sessionLimit'=>(int)($cfg['runs_session']??3)]);
     }
+    if(!$pilot&&in_array($action,['logout','report/clear'],true)){
+        require_once __DIR__.'/lib/practice.php';px_clear();
+    }
     if ($action==='logout') {
         clean_session_data();
         $_SESSION=[];
@@ -48,7 +51,7 @@ try {
         response_json(['ok'=>true]);
     }
     if ($action==='report/clear') {
-        clean_session_data();unset($_SESSION['outlooks']);
+        clean_session_data();unset($_SESSION['outlooks'],$_SESSION['t1']);
         response_json(['ok'=>true]);
     }
     if ($action==='events') {
@@ -89,6 +92,10 @@ try {
         require_once __DIR__.'/lib/field.php';
         if(in_array($action,['field/enter','field/leave'],true))unset($_SESSION['cost_key'],$_SESSION['cost_until']);
         response_json(field_action(substr($action,6),$data));
+    }
+    if(str_starts_with($action,'t1/')){
+        require_once __DIR__.'/lib/team1.php';
+        response_json(t1_action(substr($action,3),$data,$pilot));
     }
     if(str_starts_with($action,'forecast/')){
         require_once __DIR__.'/lib/forecast.php';
