@@ -35,7 +35,7 @@ function field_action(string $op,array $d):array {
     if($op==='submit'){
         require_demo(!$review,'작성자만 제출할 수 있습니다.',403);
         $r=$d['record']??[];
-        require_demo(is_array($r)&&in_array($r['kind']??'', ['시장','구매','면담','취합','3조','4조','5조'],true),'업무를 선택하세요.');
+        require_demo(is_array($r)&&in_array($r['kind']??'', ['시장','구매','면담','취합','3조','4조','5조','후행주기'],true),'업무를 선택하세요.');
         foreach(['case','note','evidence'] as $k){
             require_demo(is_string($r[$k]??null)&&mb_strlen(trim($r[$k]))>=($k==='case'?2:4)
                 &&mb_strlen($r[$k])<=(['case'=>40,'note'=>500,'evidence'=>8000][$k]),'사례명, 근거와 의견 길이를 확인하세요.');

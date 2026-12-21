@@ -1168,3 +1168,21 @@ body.guided [data-cn='parse'] {
     margin: 6px 0;
   }
 }
+
+/* 메뉴 구분 · 홈 도구 접기 · 기록/접속 메뉴 */
+nav .ux-navsep{margin:14px 6px 4px;padding-top:12px;border-top:1px solid #2c5067;font-size:11.5px;letter-spacing:.3px;color:#8fb3c4}
+.ux-tools{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 18px}
+.ux-tools>summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;padding:16px 0;list-style:none}
+.ux-tools>summary::-webkit-details-marker{display:none}
+.ux-tools>summary b{font-size:17px}.ux-tools>summary span{color:#56707f;font-size:14px}
+.ux-tools>summary i{font-style:normal;margin-left:auto;color:#006a63;font-weight:700;font-size:14px}
+.ux-tools>summary i:after{content:' ⌄'}
+.ux-tools[open]>summary i{font-size:0}.ux-tools[open]>summary i:after{content:'접기 ⌃';font-size:14px}
+.ux-tools[open]{padding-bottom:18px}.ux-tools .ux-title{margin:0 0 12px}
+.ux-acct{position:relative}
+.ux-acct>summary{list-style:none;cursor:pointer}.ux-acct>summary::-webkit-details-marker{display:none}
+.ux-acct>summary:after{content:' ⌄'}
+.ux-acct>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;gap:8px;width:230px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 8px 24px #123b4a26}
+.ux-acct>div small{color:#7a4b06;line-height:1.45}
+.ux-acct>div button{width:100%}
+@media (max-width:750px){.ux-tools{padding:0 13px}.ux-tools>summary span{display:none}.ux-acct>summary{padding:5px;font-size:12px;min-height:40px;display:flex;align-items:center}}

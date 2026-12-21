@@ -135,6 +135,8 @@ function purge_expired(): void {
 }
 function clean_session_data(): void {
     research_clean(true);
+    try {query_db("DELETE FROM ai4pm_t3v WHERE owner=? AND team='-'",[owner_id()]);}
+    catch(PDOException $e){if($e->getCode()!=='42S02')throw $e;}
     foreach (['ai4pm_events','ai4pm_runs'] as $table) query_db("DELETE FROM $table WHERE owner_id=?",[owner_id()]);
 }
 function add_event(string $role,string $title,string $detail): void {
@@ -153,6 +155,12 @@ function page_start(): void {
     try {
         demo_session();
         $c=cfg();
+        if (!secure_request() && !loopback_request() && ($c['visitor_password']??'')!==''
+            && in_array($_SERVER['REQUEST_METHOD']??'',['GET','HEAD'],true)
+            && preg_match('/^[a-z0-9.-]{1,120}$/iD',$host=(string)($_SERVER['HTTP_HOST']??''))) {
+            header('Location: https://'.$host.strtok((string)($_SERVER['REQUEST_URI']??'/'),'#'),true,302);
+            exit;
+        }
         if (!secure_request() && !loopback_request() && ($c['visitor_password']??'')!=='')
             throw new DemoProblem('방문 암호를 사용하려면 HTTPS 주소로 접속하세요.');
         db();
@@ -178,7 +186,7 @@ function page_start(): void {
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>연료실 AI4PM · 방문자 접속</title>
 <style>body{background:#eff4f7;color:#15354a;margin:0;display:grid;place-items:center;font:16px/1.6 system-ui;min-height:100vh}main{background:white;padding:2rem;border-radius:14px;width:min(79vw,400px);border-top:5px solid #00776d}label{display:block}b,a{color:#00685e}h1{font-size:1.55rem}input,button{font:inherit;padding:.7rem;width:100%;box-sizing:border-box;border:1px solid #bacdd7;border-radius:6px;margin-top:10px}button{background:#00685e;color:white;cursor:pointer}p{color:#9a4719}</style>
-<main><b>연료실 · AI4PM</b><h1><?= $setup?'웹 체험판 설정이 필요합니다':'시장분석 업무 체험' ?></h1>
+<main><b>연료실 · AI4PM</b><h1><?= $setup?'웹 체험판 설정이 필요합니다':'연료실 AI 통합 업무 체험' ?></h1>
 <p><?=h($error)?></p>
 <?php if ($setup): ?><a href="check.php">설치 환경 확인</a>
 <?php else: ?><form method="post"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><label>방문 암호<input name="password" type="password" required autocomplete="current-password"></label><button>체험 시작</button></form><?php endif ?>

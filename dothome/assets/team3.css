@@ -1,0 +1,81 @@
+#t3{min-width:0}
+#t3.expanded{position:fixed;inset:0;z-index:5000;background:#f3f7fa;padding:10px;overflow:auto}
+#t3 iframe{display:block;width:100%;height:78vh;min-height:590px;border:1px solid #ccdade;background:white;border-radius:12px}
+#t3 .t3bar,.t3home{border:1px solid #c8dedd;background:white;border-radius:14px;margin:0 0 12px;padding:14px 18px}
+#t3 .t3line,.t3home{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#t3 h1{font-size:21px;margin:0}
+#t3 b,.t3home b{color:#006962;margin-right:auto}
+#t3 p,#t3state,.t3home span{color:#475e70;font-size:13px;margin:6px 0}
+#t3steps{color:#53697a;font-size:13px;margin:9px 0}
+#t3steps span{background:#eff3f9;padding:5px 10px;border-radius:6px}
+#t3steps .done{color:#006655;background:#dcf6ed}
+#t3 a,.t3home a{font-size:13px;color:#075ca7;text-decoration:underline}
+@media(max-width:700px){#t3 .t3bar{padding:10px}#t3 h1{font-size:17px}#t3steps span{padding:3px}}
+#t3 .t3tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #c5d8df;margin:8px 0 12px;padding-bottom:6px}
+#t3 .t3tabs button{border:0;background:#f1f5f8;color:#425a6f;font-weight:600}
+#t3 .t3tabs [aria-pressed=true],#t3 .primary{background:#00675f;color:white}
+#t3 .t3cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#t3 .t3cards div{padding:10px 14px;background:#eef6f6;color:#476971;font-size:13px;border-radius:8px}
+#t3 .t3cards strong{display:block;font-size:20px;color:#113e46}
+#t3 :is(select,input,textarea){max-width:100%;min-width:0;border:1px solid #c4d6df;padding:8px;border-radius:6px}
+#t3 textarea{display:block;width:100%;margin:8px 0}
+#t3 #t3period,#t3 #t3base{width:100px}
+#t3 fieldset{min-width:0;margin:12px 0;border:1px solid #c6d7df;border-radius:8px}
+#t3 legend{font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+#t3 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;background:#f6f8fa;padding:12px;font:14px/1.65 system-ui}
+#t3 pre:empty{display:none}
+#t3 #t3state{color:#00665d;font-weight:600}
+#t3 button:disabled{opacity:.5}
+#t3 #t3pane{overflow-wrap:anywhere}
+#t3[aria-busy] button{pointer-events:none}
+@media(max-width:720px){#t3 .t3cards{grid-template-columns:repeat(2,minmax(0,1fr))}#t3 .t3tabs button{flex:1 1 29%;padding:8px 2px;font-size:12px}#t3 #t3jobs{width:100%}}
+#t3 #t3quality{margin:14px 0;border:1px solid #bcdbd5;border-left:4px solid #087965;background:#f9fdfc;border-radius:10px;padding:14px}
+#t3 #t3quality.hold,#t3 .t3selected{border-color:#ca761a;background:#fffbf3}
+#t3 #t3quality.hold b{color:#8e480b}
+#t3 #t3quality details{padding:9px 0;border-bottom:1px solid #dbe7eb}
+#t3 #t3quality summary{cursor:pointer;color:#123e59;font-size:14px;font-weight:650}
+#t3 #t3quality p{line-height:1.65}
+#t3 #t3quality button{font-size:12px}
+#t3 .t3audit,#t3 .t3proof{margin:12px 0;padding:12px 14px;background:#f5f8fb;border:1px solid #d5e2ec;border-radius:10px}
+#t3 .t3audit .warn{color:#954803}
+#t3 .t3audit .t3line{margin:4px 0}
+#t3 .t3audit span,#t3 label{font-size:13px;color:#2a4d63}
+#t3 [data-meta]:not(select){width:min(100%,480px);margin:4px 0}
+#t3 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #d4dfe6;padding:8px}
+#t3 .pair p:last-child{color:#075552}
+#t3 summary{cursor:pointer;font-size:14px;font-weight:650}
+#t3 .t3tabs button{min-height:37px}
+@media(max-width:720px){#t3 .pair{grid-template-columns:1fr;gap:2px}#t3 .t3audit{padding:8px}#t3 .t3tabs button{flex-basis:23%}#t3 input:not([type=checkbox]){width:100%}#t3 .t3tabs{position:sticky;top:0;z-index:2;background:white}}
+#t3 .t3entry,#t3 .t3flow {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#t3 .t3entry button{display:grid;gap:4px;text-align:left;background:#f4f8fb;padding:14px;border:1px solid #cbdce4;color:#153d55;white-space:normal}
+#t3 .t3entry small{color:#087c70;font-size:12px}
+#t3 .t3entry span{font-size:12px;font-weight:400;color:#405c6f}
+#t3 .t3entry strong{font-size:16px}
+#t3 .t3entry button:hover,#t3 .t3flow .here{background:#005c56;color:white}
+#t3 .t3entry button:hover :is(span,small){color:white}
+#t3 .t3flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+#t3 .t3flow button{background:#eef2f5;border:none;color:#51677c;padding:8px}
+#t3 .t3flow .past{color:#006655;background:#dcf6ed}
+#t3library{margin:10px 0;padding:10px;background:#f6f8fa}
+#t3library input,#t3library button{margin:6px 0}
+#t3 [data-archive][hidden]{display:none}
+@media(max-width:720px){#t3 .t3entry{grid-template-columns:repeat(2,minmax(0,1fr))}#t3 .t3entry button{padding:8px}#t3 .t3flow{gap:3px}#t3 .t3flow button{font-size:12px;padding:6px 1px}}
+#t3 .nxbox{border:1px solid #cddde6;border-radius:12px;padding:12px 16px;margin:14px 0}
+#t3 .nxrow{border-bottom:1px solid #dbe7ee;padding:12px 0;line-height:1.65;font-size:14px}
+#t3 .nxalert{color:#a34208}
+#t3 .nxrow[hidden]{display:none}
+#t3 .nxrow button{margin-right:8px}
+#t3 #t3pane .nxrow input{width:min(370px,100%)}
+#t3 h3{font-size:16px}
+#t3 #t3pane .t3line{margin:8px 0}
+
+/* 첫 화면 밀도 완화: 보조 탭 접기 · 저장 업무가 없을 때 업무 선택 줄 숨김 */
+#t3 #t3more{position:relative;margin-left:auto}
+#t3 #t3more>summary{list-style:none;min-height:37px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:#f1f5f8;color:#425a6f;font-weight:600}
+#t3 #t3more>summary::-webkit-details-marker{display:none}
+#t3 #t3more>summary:after{content:' ⌄'}
+#t3 #t3more[open]>summary{background:#dfe9ee}
+#t3 #t3more[open]{display:flex;flex-wrap:wrap;gap:4px;margin-left:0;flex-basis:100%}
+#t3 .t3fresh #t3top{display:none}
+#t3 .t3fresh .t3cards{display:none}
+@media(max-width:720px){#t3 #t3more{flex:1 1 23%}#t3 #t3more>summary{justify-content:center;font-size:12px;padding:0 2px}}

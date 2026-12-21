@@ -1,14 +1,21 @@
+import {compareBody,bodyKey,bodyReady,reportBody} from './control.js?v=df1'
+import {relay,measureWork} from './relay.js?v=df1';
+import {five,checkLink,clauses} from './five.js?v=df1';
+import * as up from './uxplus.js?v=u4';
+import {team3} from './team3.js?v=df1';
+import {quarterHome, mount as quarterMount} from './quarterdesk.js?v=df1';
+import { actual, library, ribbon } from './actual.js?v=u3';
 import { initTrace, observe } from './observation.js?v=p20';
-import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=p20';
+import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=df1';
 import { forecastDesk } from './forecast.js?v=w1';
-import { landing, mainNav, documents, learning, experience } from './experience.js?v=t1a';
+import { landing, mainNav, documents, learning, experience } from './experience.js?v=df1';
 import { previewFile } from './preview.js?v=1';
 import { createDesk } from './desk.js?v=recover1';
-import { protectWorkspace } from './sync.js?v=p20';
+import { protectWorkspace } from './sync.js?v=df1';
 import { changesDesk, changeSign, outdated } from './changes.js?v=p20';
-import { createConnect } from './connect.js?v=recover1';
+import { createConnect } from './connect.js?v=df1';
 import { createResearch } from './research.js?v=recover1';
-import { fieldDesk } from './field.js?v=recover1';
+import { fieldDesk } from './field.js?v=t32';
 import { costDesk } from './cost.js?v=recover1';
 import { columnPicker, selectedColumns } from './columns.js?v=p20';
 import { connect, endpoint, request } from './client.js?v=recover1';
@@ -166,10 +173,11 @@ const sum = () => Object.values(s.q).reduce((a, r) => a + r[0], 0);
 const valid = () => units().every((k) => !!s.q[k]) && !Object.keys(s.pending).length && !warnings().length;
 const warnings = () => Object.keys(s.q).filter((k) => limits().some((v) => s.q[k][1] > v));
 const quote = () =>
-  top('market') || { id: 'M00', text: '교육용 선승인 문장. 5월호 표 31과 12월호 표 33의 장기 전망을 대조했다.' };
-const fresh = () =>
-  !top('market')?.forecastStale &&
-  (!top('market')?.marketSignature || signedMarket()) &&
+  s.receipt || top('market') || { id: 'M00', text: '교육용 선승인 문장. 5월호 표 31과 12월호 표 33의 장기 전망을 대조했다.' };
+const fresh = () => bodyReady(s) && (top('buy')?.passage??null)===(s.passage??null) &&
+  !s.receipt?.forecastStale &&
+  (!s.receipt ? !top('market')?.forecastStale : true) &&
+  (s.receipt || !top('market')?.marketSignature || signedMarket()) &&
   goodP() &&
   (!health.pilot || (quote().id !== 'M00' && s.reason.trim() !== '추진안 원본과 대조')) &&
   JSON.stringify(top('buy')?.sections) === JSON.stringify(sections(s, health.pilot)) &&
@@ -242,6 +250,9 @@ const research = createResearch(marketHooks);
 const network = createConnect(
   {
     ...marketHooks,
+    meetingSources:()=>{
+      return {share:x=>{s.shareNote=x;save()},saved:s.meetLinks||{},set:(k,x)=>{if(edit()){s.meetLinks={...s.meetLinks,[k]:x};save()}}}
+    },
     goCompany: (k) => {
       s.firm = k;
       save();
@@ -283,14 +294,18 @@ function reportLink() {
     <span aria-hidden="true">↗</span></a>`;
 }
 function home() {
-  return `${landing()}<section class="p-brief" id="pToday"><div class="spread"><b>${health.pilot ? esc(health.pilot) + ' · 개인 실증' : '연습'} / 오늘의 우선 업무</b><a href="#field" id="pReviews">실증함 열기 ↗</a></div>
-<div id="pFollow"></div><a href="#changes">변경 재확인 ${Object.entries(s.desks || {}).filter(([i, m]) => m.records.length && (outdated(s, m, +i, fresh, qOK) || m.records.at(-1).signature !== changeSign(m) || m.records.at(-1).gap)).length}건</a> · <a href="#3">취합 ${esc(qOverview().text)}</a> · <a href="#2">구매 ${esc(purchaseState())}</a></section><section class="fd-today"><div class="spread"><h2>오늘 확인할 업무</h2><small>실습 자료 기준</small></div>
- <div class="fd-short">
- <a href="#2"><small>구매 조건</small><b>${diff().length ? '불일치 ' + diff().length + '곳' : !goodP() ? '형식 확인' : top('buy') && !fresh() ? '재승인 필요' : fresh() ? '승인 완료' : '검토 가능'}</b>수량 · 마감 · 통화 · 인도일</a>
- <a href="#3"><small>부서 자료</small><b>${qOverview().text}</b>검토 완료 ${qOverview().ok} / ${units().length}개 부서</a>
- <a href="#changes"><small>일정·수급</small><b>변경 영향 검토</b>일정 · 수급 · 주기계획</a>
- <a href="#connect" id="fdQueue"><small>해외 면담</small><b>후속 업무 확인</b>기한과 담당자 대조</a>
- </div></section>
+  const recheck=Object.entries(s.desks || {}).filter(([i,m])=>m.records.length&&(outdated(s,m,+i,fresh,qOK)||m.records.at(-1).signature!==changeSign(m)||m.records.at(-1).gap)).length;
+  return `${quarterHome()}<section class="fd-today" id="pToday">
+  <div class="spread"><h2>오늘 확인할 업무</h2><a href="#common">연료실 통합 업무함 →</a></div>
+  <p id="upClock"></p><div id="pFollow">개인 일정 확인 중…</div>
+  <div class="fd-short">
+    <a href="#2"><small>구매 조건</small><b>${diff().length?'불일치 '+diff().length+'곳':esc(purchaseState())}</b>수량 · 마감 · 통화 · 인도일</a>
+    <a href="#3"><small>부서 자료</small><b>${esc(qOverview().text)}</b>검토 완료 ${qOverview().ok} / ${units().length}개 부서</a>
+    <a href="#changes"><small>일정·수급</small><b>변경 재확인 ${recheck}건</b>일정 · 수급 · 주기계획</a>
+    <a href="#connect" id="fdQueue"><small>해외 면담 · 부서</small><b>후속 업무 확인</b></a>
+  </div><div class="spread"><span id="upQuarter"></span><a href="#field" id="pReviews">실증함 열기 ↗</a></div></section>
+  <div class="t3home"><b>3조 · 후행주기 종합관리</b><span id="upTeam">합성 회신 12건부터 본부별 보고서까지</span><a href="#team3">포화도 관리 열기 →</a></div>
+  <div id="upPersonal"></div>${landing()}
  <div class="ux-cont"><a href="#docs">내 결과물 보기 · ${pilotRole ? '검토본' : '승인'} ${s.market.length + s.buy.length + s.quarter.length}건 ↗</a>
  <a href="#1">공급망 지도와 분기 전망 ↗</a><a href="assets/samples/samples.zip" download>합성 실습 파일 ZIP ↓</a></div>
  ${s.events.length ? `<details class="ux-recent"><summary>최근 작업 ${s.events.length}건</summary>${timeline(4)}${link(4, '전체 이력')}</details>` : ''}`;
@@ -420,8 +435,8 @@ function purchase() {
   let dif = diff(),
     q = quote(),
     last = top('buy'),
-    blocked = q.forecastStale || dif.length || !goodP() || (health.pilot && q.id === 'M00');
-  const conclusion = dif.length
+    blocked = !bodyReady(s) || sections(s,health.pilot).some(x=>x.trim().length<4) || q.forecastStale || dif.length || !goodP() || (health.pilot && q.id === 'M00');
+  const conclusion = !bodyReady(s)?'본문 조건 대조 필요':dif.length
     ? '구매계획과 다른 조건이 ' + dif.length + '곳 있습니다.'
     : !goodP()
       ? '기준값 확인이 필요합니다.'
@@ -430,7 +445,7 @@ function purchase() {
         : last
           ? '기준이나 사유가 바뀌어 재승인이 필요합니다.'
           : '검사한 조건이 모두 일치합니다.';
-  return `${verdict(conclusion, dif.length ? '기준값을 먼저 확인한 뒤 바꿀 항목만 선택하세요.' : fresh() ? '승인한 조건을 확인하고 한글 4종과 엑셀 대조표를 보관하세요.' : '구매계획 원문과 시장 근거, 검토 사유를 확인하세요.', blocked || (last && !fresh()))}<div class="grid ux-purchase"><section>${row('<h2>공통 조건 대조</h2>', tag(dif.length + '개 불일치', !!dif.length))}
+  return `${clauses(s,sections(s,health.pilot),esc)}${verdict(conclusion, dif.length ? '기준값을 먼저 확인한 뒤 바꿀 항목만 선택하세요.' : fresh() ? '승인한 조건을 확인하고 한글 4종과 엑셀 대조표를 보관하세요.' : '구매계획 원문과 시장 근거, 검토 사유를 확인하세요.', blocked || (last && !fresh()))}<div class="grid ux-purchase"><section>${row('<h2>공통 조건 대조</h2>', tag(dif.length + '개 불일치', !!dif.length))}
 <div class="f-columns"><label>일정 검토 방식<select id="pMode" ${edit() ? '' : 'disabled'}><option value="new">신규 구매 · 오늘 이후 제출</option><option value="old" ${s.replay ? 'selected' : ''}>과거 재현 · 실습 전용</option></select></label>
 ${s.replay ? `<label>재현 사유 (5자 이상)<input id="pReplay" maxlength="120" value="${esc(s.replayWhy || '')}" ${edit() ? '' : 'readonly'}></label>` : ''}
 ${pastPurchase() && !s.replay ? note('제출기한이 한국시간 기준 과거입니다. 신규 일정은 승인할 수 없습니다. 과거 사례는 재현 모드에서 사유를 기록하세요.', true) : s.replay ? note('과거 재현용입니다. 사유 입력 후 다른 곳을 클릭해 조건을 확인하세요.', true) : ''}</div>
@@ -452,7 +467,7 @@ ${fullP() ? `<details><summary>허용 통화 ${currencies.size}종 · 시연 기
 ${act(btn('fix', '선택한 값으로 수정', 'primary', edit() && dif.length && goodP()), btn('fault', '오류 예제', '', edit()), btn('normal', '정상 예제', '', edit()), btn('extended', '통화·인도일 오류 예제', '', edit()))}<hr>
 ${upload('p')}<a href="assets/samples/samples.zip" download>실습 파일 내려받기 ↓</a>　<a href="assets/samples/field-buy.xlsx" download>4개 조건 한글 양식 ↓</a></section>
 <section><h2>${q.id === 'M00' ? '실습용 기본 근거' : '승인한 시장 근거'} ${q.id}</h2><div class=line>${esc(q.text)}</div>
-${q.forecastStale?'<p class="alert" id="fqStale">분기 전망 근거가 변경되었습니다. <a href="#forecast">변환 전망을 검토하고 다시 인계하세요.</a></p>':''}
+${q.forecastStale&&s.receipt?'<p class="alert" id="fqStale"><a href="#handover">분기 수신본을 다시 확인하세요.</a></p>':q.forecastStale?'<p class="alert" id="fqStale">분기 전망 근거가 변경되었습니다. <a href="#quarterpractice">변환 전망을 검토하고 다시 인계하세요.</a></p>':''}
 ${health.pilot ? note('실증용 구매문서에는 직접 작성한 시장 근거와 검토 사유가 필요합니다.', true) : ''}<div id="uxStale" class="alert" ${last && !fresh() ? '' : 'hidden'}>시장 근거, 검토 사유 또는 원본이 바뀌었습니다. 이전 구매안은 보존하고 재승인 전에는 출력을 보류합니다.</div>
 ${purchaseForm(s, esc, edit(), health.pilot)}${field('reason', '검토 및 수정 사유', s.reason, true)}<small>${blocked ? '기준값과 불일치를 먼저 해결하세요.' : !review() ? '검토 권한으로 전환하면 승인할 수 있습니다.' : '승인 후 문서를 미리 보고 각각 내려받을 수 있습니다.'}</small>
 ${act(btn('approveP', fresh() ? '✓ ' + last.id + ' 승인 완료' : last ? '변경 내용 재승인' : '구매안 승인', fresh() ? '' : 'primary', !blocked && review() && !fresh() && !!s.reason.trim()), btn('zip', '구매 문서 5개 미리보기', '', fresh()))}
@@ -652,7 +667,7 @@ function perf() {
 <div class="ux-assumed"><b>예상 효과 시뮬레이션</b><p>입력한 가정으로 계산한 예상치입니다. 연료실의 실제 성과가 아닙니다.</p>
  <div class="grid even"><section><h2>계산 가정</h2>
 ${['월 처리 건수', '건당 작업시간 (분)', '적용 비중 (%)', '대상 작업 단축률 (%)', '월 추가 검토시간 (분)'].map((l, i) => `<label>${row(l, '<b id=num' + i + '>' + s.sim[i] + '</b>')}<input data-sim=${i} type=range min=0 max=${[150, 600, 100, 100, 1200][i]} value=${s.sim[i]}></label>`).join('')}
-${act(btn('preset:0', '보수적'), btn('preset:1', '기준'), btn('preset:2', '적극적'), btn('preset:3', '초깃값'))}<small>세 시나리오는 월 50건 × 120분, 기존 월 100시간으로 계산합니다.</small></section>
+${act(btn('preset:0', '보수적'), btn('preset:1', '기준'), btn('preset:2', '적극적'), btn('preset:3', '초깃값'))}<small>보수적·기준·적극적 세 시나리오는 월 50건 × 120분(기존 월 100시간) 기준입니다. 초깃값은 월 20건 × 120분(기존 월 40시간)입니다.</small></section>
 ${box('월간·연간 예상 효과', '<div id=calc>' + calc() + '</div><h3>조직 역량으로 연결하는 방법</h3><p>확보 가능 시간을 근거 재검토와 후임자 훈련에 배정하고, 다음 회의에서는 실제 마친 검토 건수와 독립 재현 사례를 확인하세요.</p>' + act(btn('results', '실측·가정 구분 엑셀 미리보기')))}</div></div>`;
 }
 const pages = [home, market, purchase, quarter, knowledge, perf];
@@ -661,14 +676,14 @@ function render() {
   const reporting = health.reportEnabled && location.hash === '#report';
   if (reporting) page = 1;
   const workspace = ['#research', '#briefings'].includes(location.hash);
-  if (workspace || ['#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost', '#forecast', '#marketlab'].includes(location.hash))
+  if (workspace || ['#relay','#ledger','#scan','#results','#common','#showroom','#tour3','#helpdesk','#team3', '#connect', '#changes', '#desk', '#learn', '#docs', '#field', '#cost', '#forecast', '#marketlab', '#reportdesk', '#handover', '#labpractice', '#quarterpractice', '#actual', '#library'].includes(location.hash))
     page = location.hash.slice(1);
   observe(
     {
       1: '시장',
       2: '구매',
       3: '취합',
-      marketlab: '시장',
+      team3: '후행주기',marketlab: '시장',
       forecast: '시장',
       research: '시장',
       briefings: '시장',
@@ -677,23 +692,72 @@ function render() {
     }[page],
   );
   document.body.classList.toggle('cn-view', page === 'connect');
+  if(['changes',2].includes(page)&&s.receipt)checkLink(s,save).then(ok=>{if(!ok&&page===2){for(const el of all('[data-a=approveP],[data-a=zip]'))el.disabled=true;$('#uxApproved')?.setAttribute('hidden','')}
+    if(!ok&&[2,'changes'].includes(page)&&!document.querySelector('#fvWarn'))$('article').insertAdjacentHTML('afterbegin','<p id="fvWarn" class="alert">상위 판본 확인 불가 · 구매·장부 재검토 필요</p>')});
+  measureWork(page,health);up.remember(page,health);
   $('nav').innerHTML = mainNav(reporting ? 'report' : String(page));
   document.body.classList.toggle('ux-home', page === 0);
   document.body.classList.remove('ux-menu-open');
+  const integrated=['marketlab','forecast','reportdesk','handover'].includes(page);
   $('header').innerHTML =
-    `<div class=row>${tag('합성 자료 체험판')} ${page === 'desk' ? '개인 업무비서' : page === 'changes' ? '변경 영향 검토' : page === 'connect' ? '해외 면담 지원' : workspace ? '시장정보 조사·검증' : reporting ? '<a href="#1">← 시장정보 분석</a>' : health.model ? '면담 모델 ' + esc(health.model) : health.reportMode === 'api' ? '유료 AI는 별도 동의 후 실행' : health.reportMode === 'examples' ? '보고서 · 예시 문안' : '기본 실습 · 규칙과 예시 문안'}</div><div class=row><label class="ux-role">시연 권한 <select aria-label="역할" id=role>${['통합 시연', '작성자', '검토자'].map((v) => '<option value="' + v + '" ' + (v === s.role ? 'selected' : '') + '>' + (v === '통합 시연' ? '작성과 검토 모두' : v) + '</option>').join('')}</select></label>${btn('tour', '사용 안내')}${btn('reset', '기록 삭제')}${health.protected ? '<button class="btn" id="logout">로그아웃</button>' : ''}</div>`;
+    `<div class=row>${tag(integrated?'분기 업무':page==='actual'?'공개 실적':page==='library'?'기기 전용':page===0?'연료실 업무지원':workspace?'시장정보':'합성 실습')} ${integrated?'공개 통계 · 교육용 판단':page==='team3'?'3조 · 후행주기 종합관리':page===0?'시장정보 · 분기 전망 · AI 보고서':page==='actual'?'미국 EIA 인도 기준':page==='library'?'외부 전송 차단':page === 'desk' ? '개인 업무비서' : page === 'changes' ? '변경 영향 검토' : page === 'connect' ? '해외 면담 지원' : workspace ? '시장정보 조사·검증' : reporting ? '<a href="#1">← 공급망·분기 전망</a>' : health.model ? '면담 모델 ' + esc(health.model) : health.reportMode === 'api' ? '유료 AI는 별도 동의 후 실행' : health.reportMode === 'examples' ? '보고서 · 예시 문안' : '기본 실습 · 규칙과 예시 문안'}</div><div class=row><label class="ux-role">시연 권한 <select aria-label="역할" id=role>${['통합 시연', '작성자', '검토자'].map((v) => '<option value="' + v + '" ' + (v === s.role ? 'selected' : '') + '>' + (v === '통합 시연' ? '작성과 검토 모두' : v) + '</option>').join('')}</select></label>${btn('tour', '사용 안내')}<details class="ux-acct"><summary class="btn">기록·접속</summary><div><small>기록 삭제는 이 세션의 업무를 지웁니다. 로그아웃 시 방문자 자료도 삭제되므로 먼저 내려받으세요.</small>${btn('reset', '기록 삭제')}${health.protected ? '<button class="btn" id="logout">로그아웃</button>' : ''}</div></details></div>`;
+  $('header .row:last-child')?.insertAdjacentHTML('afterbegin','<a class="upHelp" href="#helpdesk">도움말</a>');
+  if(page===0||page==='common'){
+    const bar=$('header .row:last-child')
+    request(endpoint('relay/list'),{}).then(({rows})=>{
+      const n=rows.filter(r=>r.unread).length
+      if(n&&bar?.isConnected)bar.insertAdjacentHTML('afterbegin','<a class="upHelp" href="#relay">미확인 '+n+'건</a>')
+    }).catch(()=>{})
+  }
   if (pilotRole) {
     $('header .ux-role').innerHTML =
       `<a class="btn" href="#field">${esc(health.pilot)} · ${pilotRole} / 실증함·잠금</a>`;
-    $('header .tag').textContent = '합성 실증 · 최종 판정은 실증함에서';
+    if(!integrated&&![0,'actual','library'].includes(page))$('header .tag').textContent = '실증 · 최종 판정은 실증함에서';
     if (pilotRole === '검토자') $('header [data-a=reset]').disabled = true;
   }
-  if(page==='marketlab'){
+  document.querySelector('#eaNotice')?.remove();
+  if(ribbon(page))$('header').insertAdjacentHTML('afterend','<div id="eaNotice">'+ribbon(page)+'</div>');
+  const tools={s,save,health,esc,edit,review,fresh,top,sections,toast,diff,request,endpoint,log};
+  if(page==='relay'){
+    $('article').innerHTML='<div id="five" class="fv">인계 기록 조회 중…</div>'
+    return relay($('#five'),tools).catch(err=>{if($('#five'))$('#five').textContent=err.message})
+  }
+  if(['ledger','scan','results','common'].includes(page)){
+    const article=$('article');
+    if(page==='common')up.mount(article,page,health,s.role,{staff:selectedStaff(),purchase:purchaseState(),depart:qOverview().text});
+    else article.innerHTML='';
+    const panel=document.createElement('div');panel.id='five';article.prepend(panel);
+    return five(panel,page,tools).catch(err=>panel.textContent=err.message);
+  }
+  if(['showroom','tour3','helpdesk'].includes(page)){
+    return up.mount($('article'),page,health,s.role,{staff:selectedStaff(),purchase:purchaseState(),depart:qOverview().text});
+  }
+  if(page==='team3'){
+    $('article').innerHTML='<div id="t3"></div>';
+    return team3($('#t3'),s,log,s.role,esc,health);
+  }
+  if(page==='actual'||page==='library'){
+    $('article').innerHTML='<div id="eaMain"></div>';
+    const target=$('#eaMain');
+    if(page==='library')return library(target);
+    return actual(target).catch(()=>target.textContent='공개 통계를 열 수 없습니다. 로그인 상태를 확인하세요.');
+  }
+  if(integrated){
+    $('article').innerHTML='<div id="qdRoot">분기 검토 자료를 불러옵니다…</div>';
+    const root=$('#qdRoot');
+    return quarterMount(root,esc,health,page,s.role,job=>{
+      if(!edit()||job.state!=='수신 완료')throw Error('수신 완료한 업무를 작성자가 연결하세요.');
+      if(!confirm('구매 문서의 시장 근거로 연결하고 기존 구매 승인을 재확인합니다. 계약 조건은 바꾸지 않습니다.'))return;
+      s.receipt={id:job.ref+'-V'+job.rev,ref:job.ref,rev:job.rev,text:[job.draft.text[0],job.draft.text[1],'근거 '+Object.keys(job.sources).join(', '),...(job.clips||[]).map(x=>x.label)].join(' / ')};
+      save();location.hash='2';
+    }).catch(err=>root.textContent=err.message);
+  }
+  if(page==='labpractice'){
     $('article').innerHTML='<div id="team1">통합 자료를 불러옵니다…</div>';
     const root=$('#team1');
-    return import('./team1.js?v=w1').then(m=>m.mount(root,esc,health)).catch(()=>root.textContent='분석 자료를 열지 못했습니다. 새로고침해 주세요.');
+    return import('./team1.js?v=qd1').then(m=>m.mount(root,esc,health)).catch(()=>root.textContent='분석 자료를 열지 못했습니다. 새로고침해 주세요.');
   }
-  if(page==='forecast'){
+  if(page==='quarterpractice'){
     $('article').innerHTML='<div id="forecastDesk"></div>';
     return forecastDesk($('#forecastDesk'),{...marketHooks,save});
   }
@@ -709,6 +773,7 @@ function render() {
       esc,
       (kind) => {
         const v = top('market');
+        if(kind==='후행주기')return '후행주기 종합관리의 업무별 제출·검토 메뉴를 이용하세요.';
         const m = s.desks?.[parseInt(kind) - 3];
         const current =
           kind === '구매'
@@ -759,7 +824,7 @@ function render() {
     (page === 0
       ? ''
       : row(
-          '<h1>' + names[page] + '</h1>',
+          '<h1>' + (page === 1 ? '공급망·분기 전망' : names[page]) + '</h1>',
           '<small>' +
             [
               '12월 실습 · 5개 조의 업무 검토',
@@ -790,6 +855,7 @@ function render() {
       desk.query($('#uxTerm').value.trim());
       location.hash = 'desk';
     };
+    up.home($('article'),health,s.role);
     const follow = $('#pFollow'),
       reviews = $('#pReviews');
     if (health.pilot)
@@ -808,12 +874,12 @@ function render() {
     request(endpoint('connect/summary'), { staff: selectedStaff() })
       .then((d) => {
         if (follow.isConnected && d.mine)
-          follow.innerHTML = `<p><a href="#desk">${esc(d.staff)} · 오늘까지 ${d.today}건 / 미결 ${d.mine.length}건 ↗</a>　${esc(d.mine[0] || '기한이 있는 약속 없음')}</p>`;
+          follow.innerHTML = `<p><a href="#desk">${esc(d.staff)} · 기한 경과 ${d.overdue}건 · 오늘 마감 ${d.today}건 · 예정 ${d.upcoming}건 · 미결 ${d.mine.length}건 ↗</a>　${esc(d.mine[0] || '기한이 있는 약속 없음')}</p>`;
         if (target.isConnected)
           target.innerHTML = `<small>해외 면담 · 부서</small><b>${d.open}건 미결</b>기한 경과 ${d.late}건 · 기한 미정 ${d.unscheduled}건`;
       })
       .catch(() => {
-        target.querySelector('small').textContent = '해외 면담 · 조회 필요';
+        follow.textContent='개인 일정 조회 실패 · 업무비서에서 확인하세요.';target.querySelector('small').textContent = '해외 면담 · 조회 필요';
       });
   }
   if (page === 1 && !edit()) all('article input:not(#search),article textarea').forEach((v) => (v.readOnly = true));
@@ -830,6 +896,11 @@ function render() {
 }
 const tour = experience({ read: () => s, render, desk, network, research, toast, health });
 window.onhashchange = () => {
+  if(!up.canLeave()){window.history.replaceState(null,'',up.previous());return;}
+  if(document.querySelector('#t3')?.hasUncommitted?.()){
+    window.history.replaceState(null,'','#team3');
+    toast('저장되지 않은 작업이 있습니다. 저장 후 다시 이동하세요.');return;
+  }
   if (page === 'connect') network.leave();
   $('#toast').textContent = '';
   $('dialog').close();
@@ -890,7 +961,7 @@ function changeP(k, j, v) {
   log('구매 조건 변경', s.changes.at(-1).join(' / '));
 }
 document.oninput = (e) => {
-  if (e.target.closest('#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
+  if (e.target.closest('#five,#t3,#qdRoot,#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
   let t = e.target,
     idx = t.dataset.sim;
   if (idx != null) {
@@ -898,11 +969,15 @@ document.oninput = (e) => {
     $('#num' + idx).textContent = t.value;
     $('#calc').innerHTML = calc();
   }
+  if(t.id==='bodyCheck'){
+    s.passage=t.value;delete s.passageKey;$('#bodyResult').innerHTML=reportBody(s,esc)
+    $('#reason').dispatchEvent(new Event('input',{bubbles:true}));return
+  }
   if (t.id === 'search') $('#company').innerHTML = companies(t.value);
   if (t.id === 'find') all('#events .item').forEach((x) => (x.hidden = !x.textContent.includes(t.value)));
   if (t.dataset.section != null && edit()) {
     s.sections = [...sections(s, health.pilot)];
-    s.sections[+t.dataset.section] = t.value;
+    s.sections[+t.dataset.section] = t.value; if($('#fvClauses')){const body=$('#bodyCheck')?.value||'';const open=$('#fvClauses details:not(#crosswalk)').open;$('#fvClauses').outerHTML=clauses(s,s.sections,esc);$('#fvClauses details:not(#crosswalk)').open=open;$('#bodyCheck').value=body;}
     $('#reason').dispatchEvent(new Event('input', { bubbles: true }));
     return;
   }
@@ -923,7 +998,7 @@ document.oninput = (e) => {
       const approvedNow = fresh(),
         b = $('[data-a=approveP]');
       b.disabled =
-        !!quote().forecastStale || (pilotRole &&
+        sections(s,health.pilot).some(x=>x.trim().length<4) || !bodyReady(s) || !!quote().forecastStale || (pilotRole &&
           (quote().id === 'M00' || s.reason.trim().length < 6 || sections(s, true).some((v) => v.trim().length < 4))) ||
         approvedNow ||
         !review() ||
@@ -960,7 +1035,7 @@ document.oninput = (e) => {
   save();
 };
 document.onchange = async (e) => {
-  if (e.target.closest('#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
+  if (e.target.closest('#five,#t3,#qdRoot,#forecastDesk,#costDesk,#fieldDesk,#uxSearch,#dk,#fd,#cn,#report,#marketWorkspace,#uxc,.uxc-dialog')) return;
   let t = e.target;
   try {
     if (t.dataset.verify) {
@@ -985,7 +1060,10 @@ document.onchange = async (e) => {
       s.replay = t.value === 'old';
       s.replayWhy = '';
     } else if (t.id === 'pReplay' && edit()) s.replayWhy = t.value.trim();
-    else if (t.id === 'role' && !pilotRole) s.role = t.value;
+    else if (t.id === 'role' && !pilotRole) {
+      if($('#t3')?.hasUncommitted?.()||!up.canLeave()){t.value=s.role;return}
+      s.role=t.value;
+    }
     else if (t.id === 'company') s.firm = t.value;
     else if (t.id === 'table') {
       s.table = +t.value;
@@ -1108,6 +1186,8 @@ document.onclick = async (e) => {
     d = $('dialog');
   try {
     if (['zip', 'acceptQ', 'approveP', 'acceptM', 'excel', 'exportM'].includes(a)) await workspaceState.flush();
+    if(['zip','approveP'].includes(a)&&!bodyReady(s))throw Error('본문과 표를 다시 대조하세요.')
+    if(['zip','approveP'].includes(a)&&s.receipt&&!await checkLink(s,save)){render();throw Error('수신한 분기 보고서가 변경됐거나 확인할 수 없습니다. 재인계하세요.')}
     if(['zip','approveP'].includes(a)&&quote().forecastId){
       const ref=quote();
       const freshData=await request(endpoint('forecast/load'),{id:ref.forecastId});
@@ -1293,9 +1373,17 @@ document.onclick = async (e) => {
         $('#reason').select();
         toast('검토 사유나 조건을 수정하면 새 판본을 승인할 수 있습니다.');
         return;
+      case 'inspectBody': {
+        s.passage=$('#bodyCheck').value;s.passageKey=bodyKey(s)
+        $('#bodyResult').innerHTML=reportBody(s,esc);$('#reason').dispatchEvent(new Event('input',{bubbles:true}));return
+      }
+      case 'detach': {
+        if(!edit()||!s.receipt||!confirm('연결을 해제하고 기존 시장 근거로 돌아갈까요? 재승인이 필요합니다.'))return;
+        delete s.receipt;save();render();return;
+      }
       case 'approveP': {
         if(quote().forecastStale)throw Error('변경된 분기 전망을 다시 인계하세요.');
-        if (top('market')?.marketSignature && !signedMarket())
+        if (!s.receipt && top('market')?.marketSignature && !signedMarket())
           throw Error('시장 근거가 변경됐습니다. 시장 검토본을 다시 작성하세요.');
         if (
           health.pilot &&
@@ -1323,7 +1411,7 @@ document.onclick = async (e) => {
             ...(s.changes || []).map((r) => r.join(' / ')),
           ],
           {
-            volume: s.p.PLAN[0],
+            passage:s.passage??null,volume:s.p.PLAN[0],delivery:s.p.PLAN[3]||'',unit:'개',
             sections: [...sections(s, health.pilot)],
             replay: replay(),
             source: quote().id,

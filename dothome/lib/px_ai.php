@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 // Both requests are limited to the published synthetic snapshot. Exclude human corrections and comments.
-function px_ai_call(string $id,string $model,array $props,string $prompt,array $input,string $step):array{
+function px_ai_call(string $id,string $model,array $props,string $prompt,array $input,string $step,string $task='research'):array{
     $payload=['model'=>$model,'store'=>false,'max_completion_tokens'=>950,'messages'=>[
-        ['role'=>'system','content'=>$prompt.' 한국어로 필드마다 한 문장, 백 자 이내. 기사 번호는 전용 필드만 사용. 문장에 숫자, 영문 약어, 가격 예측, 성능 비교와 구매 권고를 쓰지 마세요.'],
+        ['role'=>'system','content'=>$task==='team3'?$prompt:$prompt.' 한국어로 필드마다 한 문장, 백 자 이내. 기사 번호는 전용 필드만 사용. 문장에 숫자, 영문 약어, 가격 예측, 성능 비교와 구매 권고를 쓰지 마세요.'],
         ['role'=>'user','content'=>encode_data($input)]],
-        'response_format'=>['type'=>'json_schema','json_schema'=>['name'=>'market_brief','strict'=>true,'schema'=>[
+        'response_format'=>['type'=>'json_schema','json_schema'=>['name'=>$task==='team3'?'team3_admin':'market_brief','strict'=>true,'schema'=>[
         'type'=>'object','additionalProperties'=>false,'properties'=>$props,'required'=>array_keys($props)]]]];
-    $receipt=reserve_usage('all',cfg()['calls_day'],['research',$id,$step,$model]);
+    $receipt=reserve_usage('all',cfg()['calls_day'],[$task,$id,$step,$model]);
     ignore_user_abort(true);
     try{
         $res=research_transport('chat/completions',$payload,$receipt,$model);
@@ -17,6 +17,11 @@ function px_ai_call(string $id,string $model,array $props,string $prompt,array $
         require_demo(is_array($v)&&count($v)===count($props),'AI 응답 형식 오류');
         foreach($props as $key=>$spec){
             $x=$v[$key]??null;
+            if(($spec['type']??'')==='array'){
+                require_demo(is_array($x)&&array_is_list($x)&&($task==='team3'||count($x)>0)&&count($x)<=($task==='team3'?200:8),'근거 목록 형식을 확인하세요.');
+                foreach($x as $ref)require_demo(is_string($ref)&&in_array($ref,$spec['items']['enum'],true),'근거 밖의 출처입니다.');
+                continue;
+            }
             require_demo(is_string($x)&&(!isset($spec['enum'])||in_array($x,$spec['enum'],true)),'출처 또는 판정 오류');
         }
         [,,,,,,, $upper]=cost_units($res['model']??$model,$res['usage']??[]);

@@ -35,6 +35,7 @@ export function pdfImage(file, page) {
 }
 
 export function fields(text) {
+  text=text.replace(/(부서(?:코드)?[\s:：=|]+)([가나다라])팀/g,(_,label,team)=>label+'ABCD'['가나다라'.indexOf(team)])
   const defs = [
     ['UNIT|DEPARTMENT|부서(?:코드)?', '[A-Z]'],
     ['PERIOD|QUARTER|분기|기간', '20[0-9]{2}(?:년)?\\s*[- ]?\\s*(?:Q[1-4]|[1-4]분기)'],
@@ -53,17 +54,17 @@ export function fields(text) {
   });
   return values.every(Boolean) ? values : null;
 }
-async function ocr(canvas, progress) {
-  progress('영문 OCR을 준비하고 있습니다.');
+async function ocr(canvas, progress,lang) {
+  progress('문자 판독을 준비하고 있습니다.');
   const { default: engine } = await import('./vendor/ocr/tesseract.esm.min.js');
-  const worker = await engine.createWorker('eng', engine.OEM.LSTM_ONLY, {
+  const worker = await engine.createWorker(lang, engine.OEM.LSTM_ONLY, {
     workerPath: asset('ocr/worker.min.js'),
     workerBlobURL: false,
     corePath: asset('ocr/tesseract-core-lstm.wasm.js'),
     langPath: asset('ocr/'),
     cacheMethod: 'none',
     logger: ({ status, progress: p }) => {
-      if (status === 'recognizing text') progress('영문 판독 중 ' + Math.round(p * 100) + '%');
+      if (status === 'recognizing text') progress('문자 판독 중 ' + Math.round(p * 100) + '%');
     },
   });
   try {
@@ -101,7 +102,7 @@ async function readImage(file) {
   }
 }
 
-export async function readQuarter(file, progress, pageNumber = 1) {
+export async function readQuarter(file, progress, pageNumber = 1,lang='eng') {
   progress('원본을 브라우저에서 읽고 있습니다.');
   let canvas, row;
   try {
@@ -139,7 +140,7 @@ export async function readQuarter(file, progress, pageNumber = 1) {
   const mode = row ? 'PDF' : 'OCR';
   if (!row) {
     try {
-      row = fields(await ocr(canvas, progress));
+      row = fields(await ocr(canvas, progress,lang));
     } catch {
       throw Error('영문 OCR을 실행하지 못했습니다. 브라우저와 배포 파일을 확인하세요.');
     }

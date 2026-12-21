@@ -333,7 +333,7 @@ function office_hwpx(string $template, array $fields, array $blocks, string $pre
     });
 }
 
-function office_document(string $title, array $lines): string
+function office_document(string $title, array $lines, bool|string $publicData=false): string
 {
     office_require(trim($title) !== '' && strlen($title) <= 600 && $lines && count($lines) <= 500);
     $seq = 1010000000;
@@ -358,7 +358,7 @@ function office_document(string $title, array $lines): string
         }
     }
     $date = (new DateTimeImmutable('now', new DateTimeZone('Asia/Seoul')))->format('Y. n. j.');
-    $body .= office_para($seq,63,[[120,'합성 자료   /   행정 검토용   /   '.$date]]);
+    $body .= office_para($seq,63,[[120,($publicData==='quarter'?'공개 통계 · 교육용 판단   /   ':($publicData?'미국 EIA 공개 통계   /   검토용   /   ':'합성 자료   /   행정 검토용   /   ')).$date]]);
     return office_hwpx('briefing.hwpx', [
         'META_TITLE' => $title, 'IDENTITY' => '연료실    /    AI4PM    ·    업무 검토 자료    /    '.$date,
     ], ['<!--BODY-->' => $body], $preview);

@@ -11,10 +11,14 @@
     <link rel="stylesheet" href="assets/research.css?v=recover1" />
     <link rel="stylesheet" href="assets/connect.css?v=f1" />
     <link rel="stylesheet" href="assets/desk.css?v=d1" />
-    <link rel="stylesheet" href="assets/ux.css?v=p20" />
+    <link rel="stylesheet" href="assets/ux.css?v=ux1" />
     <link rel="stylesheet" href="assets/cost.css?v=recover1" />
     <link rel="stylesheet" href="assets/forecast.css?v=m2" />
     <link rel="stylesheet" href="assets/team1.css?v=w1" />
+    <link rel="stylesheet" href="assets/actual.css?v=u3" />
+    <link rel="stylesheet" href="assets/quarterdesk.css?v=u3" />
+  <link rel="stylesheet" href="assets/team3.css?v=u3" />
+  <link rel="stylesheet" href="assets/uxplus.css?v=pass1" />
   </head>
   <body>
     <aside>
@@ -37,6 +41,6 @@
     </main>
     <dialog></dialog>
     <div id="toast" role="status"></div>
-    <script type="module" src="assets/app.js?v=w1"></script>
+    <script type="module" src="assets/app.js?v=df1"></script>
   </body>
 </html>

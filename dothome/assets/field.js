@@ -12,7 +12,7 @@ export function fieldDesk(root, s, e, blocked, flush) {
   function show() {
     ticket = crypto.randomUUID().replaceAll('-', '');
     const { uid, review, rows } = data;
-    root.innerHTML = `<div class="row"><h1>현업 실증함</h1><a href="#0">업무 홈으로 ↗</a></div>
+    root.innerHTML = `<div class="row"><h1>현업 실증함</h1><a href="#team3">3조 판본 제출·검토 ↗</a><a href="#0">업무 홈으로 ↗</a></div>
  <p>합성 사례 전용 · 개인키 접속 시 전체 업무 화면에 작성·검토 역할이 적용됩니다. 연습과 실증 자료는 별도입니다. 제출본은 수정·삭제할 수 없고 재검토 요청 시 새 판본을 연결합니다. 30일 후 조회가 종료됩니다. 만료분은 다음 실증함 접속 시 정리합니다.</p>
  <div role="status" id="fStatus"></div>
  ${
@@ -89,7 +89,7 @@ export function fieldDesk(root, s, e, blocked, flush) {
       const authors = new Set(rows.map((r) => r.author));
       const pct = (x, n) => (n ? ((100 * x) / n).toFixed(1) + '%' : '—');
       const sum = (items, f) => items.reduce((a, r) => a + f(r), 0);
-      const kinds = ['시장', '구매', '면담', '취합', '3조', '4조', '5조'];
+      const kinds = ['시장', '구매', '면담', '취합', '3조', '4조', '5조','후행주기'];
       dashboard.innerHTML = `<div class="spread"><h2>실증 관리 · 최근 30일</h2><a class="btn" href="#cost">API 사용량과 비용 ↗</a></div><p>제출 참여 ${authors.size}명 / ${uid.startsWith('T') ? 2 : 12}명 · 미판정 ${rows.filter((r) => !r.decision).length}건 · 예외 승인 ${rows.filter((r) => r.decision === '예외 승인').length}건</p>
      <div class="table"><table><thead><tr>${['업무', '제출자', '판본', '판정 중 재검토', '도구 오류율', '누적 단축(초)', '평균 체류(초)'].map((t) => '<th>' + t + '</th>').join('')}</tr></thead><tbody>
      ${kinds

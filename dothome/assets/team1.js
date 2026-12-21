@@ -89,7 +89,7 @@ export async function mount(root,e,health){
  }
  function paint(){
   const group=px.groups.findIndex(g=>g.includes(tab));
-  root.innerHTML=`<div class="tmHero"><small>1조　/　합성 데이터 전용 · V${state.edition}</small><h1>시장정보 통합 분석</h1><p>뉴스 ${n(news.length)}건 · 이력 대상 ${codes.length}개 · 검산 ${d.validation[0]}건 중 불일치 ${d.validation[1]}건</p><a href="#forecast">분기 가격전망 열기 ↗</a></div>
+  root.innerHTML=`<div class="tmHero"><small>1조　/　합성 데이터 전용 · V${state.edition}</small><h1>시장정보 통합 분석</h1><p>뉴스 ${n(news.length)}건 · 이력 대상 ${codes.length}개 · 검산 ${d.validation[0]}건 중 불일치 ${d.validation[1]}건</p><a href="#quarterpractice">분기 가격전망 열기 ↗</a></div>
   <div class="tmFilters"><label>지표<select id="tmTarget">${opt(targets.map(t=>[t,t]),k)}</select></label><label>기준월<select id="tmMonth">${opt(d.months[k].slice(1).reverse().map(r=>[r[0],r[0]]),month)}</select></label><label>예측 기간<select id="tmH">${opt([3,6,12].map(t=>[t,t+'개월']),h)}</select></label></div>
   <div class="tmSteps">${px.sections.map((t,i)=>btn('group',(i+1)+'  '+t,i,i===group?'primary':'')).join('')}</div>
   <div class="tmTabs">${px.groups[group].map(i=>btn('tab',tabs[i],i,i===tab?'primary':'')).join('')}</div>
@@ -110,7 +110,7 @@ export async function mount(root,e,health){
     if(res.practice)Object.assign(state,res.practice);
     if(op==='handoff'){
       sessionStorage.setItem('fq-current-'+health.storageId,res.case);
-      location.hash='forecast';return;
+      location.hash='quarterpractice';return;
     }
     if(['bundle','print','xlsx'].includes(op)){
       const a=document.createElement('a');a.href=URL.createObjectURL(op==='print'?await reportPdf(res.lines):res);

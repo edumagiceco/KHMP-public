@@ -18,7 +18,7 @@ function routes_schema():void {
     $ready=true;
 }
 function checked_routes(mixed $choices):array {
-    require_demo(is_array($choices)&&count($choices)===count(COST_TASKS),'다섯 업무의 모델을 모두 지정하세요.');
+    require_demo(is_array($choices)&&count($choices)===count(COST_TASKS),'전체 업무의 모델을 모두 지정하세요.');
     $ordered=[];
     foreach(COST_TASKS as $task=>$label){
         $id=$choices[$task]??null;
@@ -34,8 +34,10 @@ function routes_state(bool $history=false):array {
     $initial=array_fill_keys(array_keys(COST_TASKS),isset(AI_OPTIONS[$default])?$default:'gpt-6.1-terra');
     $recent=[];
     foreach($rows as $r){
-        $recent[]=['revision'=>(int)$r['revision'],'applied'=>$r['applied'],
-            'models'=>checked_routes(json_decode($r['models'],true,4,JSON_THROW_ON_ERROR))];
+        $models=json_decode($r['models'],true,4,JSON_THROW_ON_ERROR);
+        // Pre-team3 policies used the research assignment for administrative writing.
+        $models['team3']??=$models['research'];
+        $recent[]=['revision'=>(int)$r['revision'],'applied'=>$r['applied'],'models'=>checked_routes($models)];
     }
     $recent[]=['revision'=>0,'applied'=>null,'models'=>$initial];
     $current=array_shift($recent);

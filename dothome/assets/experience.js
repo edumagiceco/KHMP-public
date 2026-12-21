@@ -17,56 +17,55 @@ const shapes = {
 };
 export const icon = (k) => `<svg class="ux-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${shapes[k]}"/></svg>`;
 const tasks = [
-  ['marketlab','graph','시장정보 통합 분석','1조의 가격·뉴스 분석과 공급망·원전 이력을 대조합니다.','모형 성능 비교와 한글 검토본'],
-  ['forecast','graph','분기 가격전망','내 업무함에서 분기별 근거 대조부터 구매팀 회신까지 이어갑니다.','전망 검토본과 사후평가'],
+  ['actual','graph','미국 원전 구매 실적','1조가 공유한 미국 EIA 통계의 구매량과 평균가를 확인합니다.','공개 원표와 대조한 보고서'],
   ['research', 'web', '시장동향 조사', '공개 발표와 UxC 발췌문을 검토합니다.', '출처가 연결된 한글 보고서'],
   ['report', 'paper', '정보지 두 호 비교', '교육용 PDF의 지수와 정정 내용을 비교합니다.', '분기 시장분석 보고서'],
   ['connect', 'person', '해외 출장·명함 찾기', '명함을 읽고 면담 이력과 약속을 확인합니다.', '출장보고서와 후속 일정'],
   ['2', 'buy', '구매 문서 대조', '세 문서의 수량과 일정, 통화를 맞춥니다.', '한글 4종과 엑셀 대조표'],
   ['3', 'data', '부서 자료 취합', '엑셀·PDF·이미지의 수치를 원문과 대조합니다.', '분기 집계표와 한글 보고서'],
+  ['ledger','data','4조 통합 관리대장','구매 판본을 연결하고 계획과 실적을 대조합니다.','판본별 장부 이력'],
+  ['scan','paper','5조 문서 판독','합성 문서를 대조하고 변경된 항목만 선택합니다.','검토본 엑셀'],
+  ['results','data','업무성과·판단 검색','사후 오차와 업무시간을 대조하고 이전 판단을 찾습니다.','조별 성과와 비용'],
   ['changes', 'change', '변경 영향 확인', '인수 일정, 장부 잔액과 주기계획을 비교합니다.', '변경 검토서'],
+  ['library','paper','사전 자료 대조','기기 내에서 과거 분기 보고서와 1조 시장자료를 조회합니다.','기기 전용 대조표'],
+  ['labpractice','graph','시장정보 통합 분석 · 합성','가상 지표로 1조의 통계 분석과 승인 절차를 연습합니다.','모형 성능 비교와 한글 검토본'],
+  ['quarterpractice','graph','분기 전망 심화 실습','내 업무함에서 분기별 근거 대조부터 구매팀 회신까지 이어갑니다.','전망 검토본과 사후평가'],
 ];
 export function landing() {
   return `<div class="ux-welcome">
- <div class="ux-intro"><div class="ux-kicker">연료실 업무지원　/　가상 자료로 연습하기</div>
- <h1>어떤 업무를 시작할까요?</h1>
+ <div class="ux-intro"><div class="ux-kicker">업무별 도구　/　공개·기기 전용·합성 구분</div>
+ <h1>관련 업무 찾기</h1>
  <form id="uxSearch"><label>${icon('search')}<input type="search" id="uxTerm" aria-label="개인 업무비서 통합 검색" maxlength="180" placeholder="기업, 인물, 보고서 검색"></label><button class="primary" type="submit">검색</button></form>
  <a href="#desk" class="desk-intro">내 후속 업무와 정정 공지 보기 ${icon('next')}</a></div>
- <div class="ux-first"><b>처음이신가요?</b><p>예제로 한 단계씩 따라 해 보세요.<br>연습 과정에는 AI 비용이 들지 않습니다.</p><a class="btn" href="#learn">${icon('play')}체험 코스 선택</a></div></div>
- <div class="ux-title"><h2>업무 선택</h2><a class="btn" href="#field">현업 실증함 · 측정과 인계 ↗</a><small>입력할 자료와 결과물을 확인하세요.</small></div>
- <div class="ux-start">${tasks.map(([path, i, title, body, output]) => `<a href="#${path}" class="ux-task ${i === 'person' ? 'cn-invite' : ''} ${i === 'paper' ? 'report-link' : ''}"><div><i>${icon(i)}</i><strong>${title}</strong>${icon('next')}</div><p>${body}</p><small>결과　${output}</small></a>`).join('')}</div>`;
+ <div class="ux-first"><b>처음이신가요?</b><p>예제로 한 단계씩 따라 해 보세요.<br>연습 과정에는 AI 비용이 들지 않습니다.</p><a class="btn" href="#tour3">${icon('play')}3분 무료 체험</a></div></div>
+ <details class="ux-tools" id="uxTools"><summary><b>다른 업무 도구 ${tasks.length}개</b><span>구매·취합·면담·시장자료·심화 실습</span><i>펼치기</i></summary>
+ <div class="ux-title"><small>입력할 자료와 결과물을 확인하세요. 분기 검토 4단계는 위쪽 ‘이번 분기 검토 순서’에서 시작합니다.</small><a class="btn" href="#field">현업 실증함 · 측정과 인계 ↗</a></div>
+ <div class="ux-start">${tasks.map(([path, i, title, body, output]) => `<a href="#${path}" class="ux-task ${i === 'person' ? 'cn-invite' : ''} ${i === 'paper' ? 'report-link' : ''}"><div><i>${icon(i)}</i><strong>${title}</strong>${icon('next')}</div><p>${body}</p><small>결과　${output}</small></a>`).join('')}</div></details>`;
 }
 const grouped = [
+  ['home', '업무 홈', [['0', '업무 홈']]],
+  ['desk','연료실 통합 업무함',[['common','연료실 통합 업무함'],['relay','서버 저장·업무 인계']]],
   [
-    'home',
-    '홈',
+    'graph',
+    '분기 업무',
     [
-      ['0', '업무 홈'],
-      ['learn', '처음 사용하기'],
-      ['field','현업 실증함'],
-      ['cost','API 비용 관리'],
+      ['marketlab', '01 시장정보 분석'],
+      ['forecast', '02 분기 가격전망'],
+      ['reportdesk', '03 AI 보고서 작성'],
+      ['handover', '04 구매 검토 인계'],
     ],
+    true,
   ],
-  ['graph','분기 가격전망',[['forecast','분기 가격전망']]],
+  ['data', '후행주기 종합관리', [['team3', '후행주기 종합관리']]],
   ['desk', '개인 업무비서', [['desk', '내 업무·통합 검색']]],
-  [
-    'web',
-    '시장정보',
-    [
-      ['marketlab','시장정보 통합 분석'],
-      ['research', '시장동향 조사'],
-      ['report', '정보지 두 호 비교'],
-      ['1', '공급망·분기 전망'],
-    ],
-  ],
-  ['person', '해외 출장·면담', [['connect', '글로벌 네트워크']]],
-  ['buy', '구매·계약', [['2', '조건 대조·문서 작성']]],
+  ['person', '해외 출장·면담', [['connect', '해외 출장·면담']]],
+  ['buy', '구매·계약', [['2', '구매·계약']]],
   [
     'data',
     '자료 취합·변경',
     [
-      ['3', '부서 자료 취합'],
-      ['changes', '변경 영향 검토'],
+      ['3', '자료 취합·검증'],
+      ['changes', '변경 영향 검토'],['ledger','4조 통합 관리대장'],['scan','5조 문서 판독'],['results','업무성과·판단 검색'],
     ],
   ],
   [
@@ -75,18 +74,49 @@ const grouped = [
     [
       ['docs', '결과물 모아보기'],
       ['briefings', '시장보고서 이력'],
-      ['4', '인수인계·승인 기록'],
+      ['4', '지식과 인수인계'],
     ],
   ],
-  ['graph', '업무성과', [['5', '실습 통계·예상 절감']]],
+  '자료 · 실습 · 관리',
+  [
+    'web',
+    '시장정보 자료',
+    [
+      ['actual', '공개 구매 실적'],
+      ['research', '시장동향 조사'],
+      ['report', '정보지 두 호 비교'],
+      ['1', '공급망·분기 전망'],
+      ['library', '기기 자료실 (선택)'],
+    ],
+  ],
+  [
+    'play',
+    '실습 과정',
+    [
+      ['tour3','3분 무료 체험'],['showroom','결과물 전시'],['helpdesk','업무 도움말·용어'],['learn', '처음 사용하기'],
+      ['labpractice', '통계·판본 실습'],
+      ['quarterpractice', '분기·사후평가 실습'],
+    ],
+  ],
+  [
+    'graph',
+    '실증·관리',
+    [
+      ['field', '현업 실증함'],
+      ['cost', 'API 비용 관리'],
+      ['5', '성과 대시보드'],
+    ],
+  ],
 ];
 export function mainNav(key) {
   return grouped
-    .map(([ic, label, links]) => {
+    .map((group) => {
+      if (typeof group === 'string') return `<p class="ux-navsep">${group}</p>`;
+      const [ic, label, links, pinned] = group;
       const link = ([path, title], single = false) =>
         `<a class="${path === key ? 'on' : ''}" ${path === key ? 'aria-current="page"' : ''} href="#${path}">${single ? icon(ic) : ''}${title}</a>`;
       if (links.length === 1) return link([links[0][0], label], true);
-      return `<details class="ux-navgroup" ${links.some(([p]) => p === key) ? 'open' : ''}><summary>${icon(ic)}${label}</summary>${links.map((l) => link(l)).join('')}</details>`;
+      return `<details class="ux-navgroup" ${pinned || links.some(([p]) => p === key) ? 'open' : ''}><summary>${icon(ic)}${label}</summary>${links.map((l) => link(l)).join('')}</details>`;
     })
     .join('');
 }
@@ -108,7 +138,7 @@ export function documents(s, esc, fresh, qOK) {
     .reverse();
   return `<h1>내 문서함</h1><p>현재 체험에서 승인한 판본과 결과를 모았습니다. 로그아웃·기록 삭제 전에 파일을 보관하세요.</p>
  <div class="ux-doc-links"><a href="#briefings">시장보고서 이력 <small>작성 중 · 보류 · 검토 대기 · 승인</small></a><a href="#connect" data-jump="trip">출장보고서 <small>행사별 면담과 후속 업무</small></a><a href="#changes">변경 검토서 <small>담당 업무별 확정 이력</small></a><a href="#4">승인 근거 <small>원본 파일 및 검토 사유 대조</small></a></div>
- <section><h2>시연 승인 이력 · ${list.length}건</h2>${list.join('') || '<p>아직 승인한 판본이 없습니다. 검토한 보고서나 구매안을 승인하면 여기에 표시됩니다.</p><a href="#learn">합성 예시로 연습하기 ↗</a>'}</section>`;
+ <section><h2>시연 승인 이력 · ${list.length}건</h2>${list.join('') || '<p>아직 승인한 판본이 없습니다. 검토한 보고서나 구매안을 승인하면 여기에 표시됩니다.</p><a href="#tour3">합성 예시로 연습하기 ↗</a>'}</section>`;
 }
 
 // A course changes only on an observed action or an actual result in the workbench.
@@ -402,7 +432,7 @@ export function experience({ read, render, network, research, desk, toast, healt
     if (!b) return;
     const k = b.dataset.jump;
     if (k === 'all') {
-      drawer.innerHTML = `<div class="spread"><h2>전체 메뉴</h2><button data-jump="close">닫기</button></div>${grouped.map(([ic, t, links]) => `<div><b>${icon(ic)}${t}</b>${links.map(([route, label]) => `<a href="#${route}">${label} ↗</a>`).join('')}</div>`).join('')}`;
+      drawer.innerHTML = `<div class="spread"><h2>전체 메뉴</h2><button data-jump="close">닫기</button></div>${grouped.filter((g) => typeof g !== 'string').map(([ic, t, links]) => `<div><b>${icon(ic)}${t}</b>${links.map(([route, label]) => `<a href="#${route}">${label} ↗</a>`).join('')}</div>`).join('')}`;
       drawer.showModal();
       drawer.scrollTop = 0;
     } else if (k === 'close' || !k) drawer.close();

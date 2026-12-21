@@ -1,0 +1,72 @@
+.qdHome,#qdRoot{font-variant-numeric:tabular-nums;min-width:0;word-break:keep-all;overflow-wrap:anywhere;color:#10314a;line-height:1.6}
+.qdHome{display:grid;grid-template-columns:1.9fr 1fr;background:radial-gradient(ellipse at right bottom,#007267,transparent 68%),#102e47;padding:34px;gap:28px;border-radius:18px;margin-bottom:16px}
+.qdHome section{background:transparent!important;border:0!important;padding:0!important;margin:0!important;align-self:center;box-shadow:none!important;color:#f4fcff}
+.qdHome :is(h1,h2,p,a){color:#f5fbff!important}
+.qdHome h1{font-size:clamp(25px,2.3vw,36px);letter-spacing:-1.4px;margin:12px 0!important;line-height:1.35}
+.qdHome small{color:#89f0d7!important;font-size:14px}
+.qdHome p,#qdRoot p{font-size:15px;margin:10px 0 16px}
+.qdHome .qdIntro{border:1px solid #ffffff40!important;background:#ffffff0c!important;padding:18px 22px!important}
+.qdIntro a{display:block;border-bottom:1px solid #ffffff32;font-weight:650;padding:8px 0;text-decoration:none}
+.qdIntro a b{color:#75ebd0;margin-right:12px}.qdIntro a span{float:right}
+.qdIntro h2{font-size:20px;margin:6px 0}.qdIntro p{font-size:13px;opacity:.82;margin:12px 0 0}
+.qdHome section:first-child div{display:flex;gap:5%;margin:24px 0;flex-wrap:wrap}
+.qdHome section:first-child div span{font-size:14px;color:#c0dbe6}
+.qdHome section:first-child div b{display:block;color:#fff;font-size:30px}
+.qdHome a.qdGo,#qdRoot .qdGo,#qdRoot button{display:inline-block;background:#fff;border:1px solid #c9dae1;color:#133f54;border-radius:9px;padding:10px 16px;text-decoration:none;font-weight:bold;font-size:15px;cursor:pointer}
+.qdHome a.qdGo{color:#113044!important;background:#74e9ce;border-color:transparent}
+#qdRoot small{font-size:14px;color:#087268;font-weight:bold;display:block}
+#qdRoot h1{margin:0;font-size:30px;letter-spacing:-.9px}
+#qdRoot h2{font-size:20px;letter-spacing:-.5px;margin:0 0 14px}
+#qdRoot h3{font-size:16px;margin:16px 0 4px}
+#qdRoot p{color:#486475}
+#qdRoot a{color:#006a63;text-underline-offset:3px}
+#qdRoot .qdGo,#qdRoot .picked,#qdRoot button:hover:not(:disabled){background:#007165;color:white;border-color:#007165}
+#qdRoot button:disabled{opacity:.5;cursor:default}
+.qdHeader,.qdActions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.qdActions{justify-content:flex-start;margin:18px 0 6px}
+.qdTiles,.qdPath,.qdSources,.qdPair,.qdFields{display:grid;gap:12px;margin:16px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.qdSources,.qdPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qdFields,.qdCard .qdTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qdPath a{border:1px solid #d3dfe5;border-radius:10px;text-align:center;padding:13px 4px;font-weight:700;background:white;text-decoration:none}
+#qdRoot .qdPath .here{background:#133950;color:#fff}
+.qdTiles>div,#qdRoot .qdCard,.qdSrc{padding:20px;border:1px solid #d9e5e9;background:white;border-radius:14px;min-width:0}
+#qdRoot>.qdCard{margin:16px 0}
+#qdRoot .qdPair section{margin:0}
+.qdTiles strong{font-size:29px;display:block}
+.qdTiles span{color:#526f80;font-size:14px}
+.qdSrc{background:#f7fafb}
+#qdRoot .qdSrc small{display:inline}
+#qdRoot :is(select,textarea,input:not([type=checkbox])){display:block;border:1px solid #c5d6e0;border-radius:8px;width:100%;background:white;color:#18374c;padding:11px;font-size:15px;max-width:100%;margin:5px 0}
+#qdRoot label{display:block;font-weight:650;margin:12px 0}
+#qdRoot textarea{min-height:76px;font-family:inherit}
+#qdRoot fieldset{min-width:0;padding:0;border:0;margin:0}
+#qdRoot input[type=checkbox]{display:inline;width:18px;height:18px;accent-color:#007165;vertical-align:middle}
+.qdNote,#qdNotice:not(:empty){background:#e6f6f2;border-left:4px solid #008575;padding:15px;margin:10px 0;border-radius:8px}
+#qdNotice:not(:empty){background:#fff4dd;border-color:#dc8d20;color:#694110}
+.qdScroll{overflow:auto}#qdRoot table{min-width:450px;width:100%;border-collapse:collapse}
+#qdRoot :is(th,td){padding:11px;border-bottom:1px solid #e1e9ef;text-align:left}
+#qdRoot th{background:#edf3f6}
+#qdRoot svg{width:100%;height:auto;margin-top:18px}
+#qdRoot svg text{font-size:21px;fill:#14384a;text-anchor:middle;font-weight:700}
+#qdRoot details{padding:12px;border:1px solid #cbdde6;border-radius:9px;margin:10px 0}
+#qdRoot summary{cursor:pointer;color:#006859;font-weight:700}
+@media(max-width:960px){.qdHome,.qdPair,.qdSources,.qdFields{grid-template-columns:1fr}.qdPath,.qdTiles,.qdCard .qdTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.qdHome{padding:22px;gap:20px}.qdTiles>div,#qdRoot .qdCard,.qdSrc{padding:14px}.qdHeader>*{min-width:0;max-width:100%}.qdHome section:first-child div b,.qdTiles strong{font-size:23px}.qdHome section:first-child div{gap:16px}.qdPath a{font-size:14px}.qdFields label{margin:2px 0!important}}
+
+
+/* 단계 상태 · 다음 행동 · 예시 구분 · 유료 분리 */
+.qdPath a{display:flex;flex-direction:column;gap:2px;padding:10px 4px}
+.qdPath a em{font-style:normal;font-size:12.5px;font-weight:650;color:#5b7686}
+.qdPath a.done em{color:#00796b}.qdPath a.now em{color:#a9600a}.qdPath a.wait:not(.here){color:#6b8291!important;background:#f5f8fa}
+#qdRoot .qdPath .here em{color:#b9f3e4}
+.qdNext{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #bfe3da;border-left:4px solid #008575;border-radius:10px;padding:12px 16px;margin:12px 0;font-weight:650}
+.qdNext.qdStop{border-color:#ecd3a6;border-left-color:#dc8d20;background:#fffaf0;font-weight:500}
+.qdWait{color:#6a5a36;background:#fff6e3;border-radius:8px;padding:9px 12px;font-size:14px}
+#qdRoot textarea.qdSample{color:#7a8f9b;font-style:italic;background:#f8fafb;border-style:dashed}
+#qdRoot .qdHint{display:block;font-style:normal;font-weight:500;font-size:13px;color:#a9600a;margin-top:2px}
+#qdRoot .qdHint[hidden]{display:none}
+#qdRoot p.qdErr{color:#a3261b;background:#fdecea;border-left:4px solid #c9372c;border-radius:6px;padding:9px 12px;margin:-4px 0 12px;font-weight:650;font-size:14px}
+.qdPaid{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px dashed #d9a441;background:#fffaf0;border-radius:10px;padding:12px 16px;margin:14px 0 4px}
+.qdPaid b{display:block;color:#7a4b06}.qdPaid span{font-size:13.5px;color:#6a5a36}
+#qdRoot .qdPaid button{background:#fff;color:#8a5200;border-color:#d9a441}
+#qdRoot .qdPaid button:hover:not(:disabled){background:#8a5200;color:#fff;border-color:#8a5200}
+#qdDraft{scroll-margin-top:12px;outline:0}

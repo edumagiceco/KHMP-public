@@ -1,7 +1,7 @@
 // Keep one backwards-compatible snapshot but merge only changed work domains.
 // Hold the browser's named lock around the entire read/compare/write operation.
 const groups = [
-  ['p', 'buy', 'reason', 'changes', 'purchaseFile', 'sections', 'replay', 'replayWhy'],
+  ['passage','passageKey','receipt','p', 'buy', 'reason', 'changes', 'purchaseFile', 'sections', 'replay', 'replayWhy'],
   ['market', 'outlook', 'why', 'table', 'prices', 'marketInfo', 'priceFile', 'bulletin'],
   [
     'quarter',
@@ -17,7 +17,7 @@ const groups = [
     'change',
     'rules',
   ],
-  ['desks'],
+  ['desks'], ['ledger4','passBuy','carry3'], ['scan5'], ['measures'], ['matches'], ['meetLinks','shareNote'],
   ['notes'],
 ];
 const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
@@ -114,6 +114,10 @@ export function protectWorkspace(key, readState, defaults) {
       if (!changed(baseline, disk, g)) continue;
       const sensitive =
         active === 'field' ||
+        (active === 'ledger' && (g.includes('ledger4') || g.includes('buy'))) ||
+        (active === 'scan' && g.includes('scan5')) ||
+        (active === 'results' && (g.includes('measures') || g.includes('matches'))) ||
+        (active === 'connect' && g.includes('meetLinks')) ||
         (active === 2 && (g.includes('buy') || g.includes('market'))) ||
         (active === 1 && g.includes('market')) ||
         (active === 'changes' && ['desks', 'market', 'quarter', 'buy'].some((k) => g.includes(k))) ||

@@ -1,5 +1,5 @@
 // Render Korean using the browser's fonts so shared hosting needs no font installation.
-export async function reportPdf(lines){
+export async function reportPdf(lines,publicData=false){
  await document.fonts.ready;
  const c=document.createElement('canvas');c.width=1350;c.height=1910;
  const ctx=c.getContext('2d'),pages=[];
@@ -13,10 +13,10 @@ export async function reportPdf(lines){
  }
  function start(){
    ctx.fillStyle='white';ctx.fillRect(0,0,1350,1910);
-   ctx.fillStyle='#007263';ctx.font='bold 26px sans-serif';ctx.fillText('AI4PM     /     1조 시장정보     /     교육용 합성 자료',90,108);
-   ctx.fillStyle='#123449';ctx.font='bold 50px sans-serif';put('시장정보 통합 분석 검토본',90,202);
+   ctx.fillStyle='#007263';ctx.font='bold 26px sans-serif';ctx.fillText(publicData==='quarter'?'AI4PM    /    분기 검토    /    공개 관측 · 교육용 판단':publicData?'AI4PM     /     연료실     /     미국 EIA 공개 통계':'AI4PM     /     1조 시장정보     /     교육용 합성 자료',90,108);
+   ctx.fillStyle='#123449';ctx.font='bold 50px sans-serif';put(publicData==='quarter'?'분기 시장분석과 가격전망':publicData?'미국 원전 사업자 구매 실적 검토':'시장정보 통합 분석 검토본',90,202);
    ctx.fillRect(90,244,1170,4);
-   ctx.font='27px sans-serif';ctx.fillText('합성 자료   ·   실제 구매 판단에 사용하지 마세요.',90,1830);ctx.fillText(String(pages.length+1),1200,1830);
+   ctx.font='27px sans-serif';ctx.fillText(publicData==='quarter'?'한수원 실제 계약·구매 지시 아님':publicData?'미국 공개 통계   /   한수원 실적 아님':'합성 자료   ·   실제 구매 판단에 사용하지 마세요.',90,1830);ctx.fillText(String(pages.length+1),1200,1830);
    y=320;
  }
  function end(){texts.push(layer.join('\n'));layer=[];pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),ch=>ch.charCodeAt(0)))}

@@ -5,7 +5,7 @@ require_once __DIR__.'/routing.php';
 // personal identifiers, PDF hashes or provider credentials are retained.
 const COST_TASKS = [
     'research'=>'공개 시장조사', 'pdf'=>'정보지 비교', 'brief'=>'면담 브리핑',
-    'parse'=>'면담 메모 정리', 'ask'=>'업무비서 질의'
+    'parse'=>'면담 메모 정리', 'ask'=>'업무비서 질의', 'team3'=>'3조 후행주기 행정문서'
 ];
 const COST_RATES = [
     // Nanodollars per token: ordinary input, read, write 30m, write 12h, output.

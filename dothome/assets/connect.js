@@ -20,7 +20,7 @@ const download = (blob, name) => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 6000);
 };
-export function createConnect({ esc: e, health, role, toast, latest, goCompany, selectedStaff, chooseStaff }, earth) {
+export function createConnect({ esc: e, health, role, toast, latest, meetingSources, goCompany, selectedStaff, chooseStaff }, earth) {
   let seed,
     state,
     root,
@@ -435,6 +435,14 @@ export function createConnect({ esc: e, health, role, toast, latest, goCompany, 
     const selecting = !!(read || query);
     return `<div id="cnChoose" class="cn-sheet" ${selecting ? '' : 'hidden'}><h2>인물을 확인해 주세요</h2><p>동명이인이 있을 수 있습니다. 이름과 소속, 직책이 일치하는 후보를 선택하면 면담 기록이 표시됩니다.</p></div><div class="cn-person" id="cnProfile" ${selecting ? 'hidden' : ''}>
  ${btn('back', '‹ 명단으로', '', 'cn-back')}
+ <div class="upPreview" id="brief10"><b>10초 브리핑 · ${e(p.contactId||'사례-'+(p.id+1))}</b>
+ <p>${e(p.name)} · 최근 등록 소속 ${e(seed.companies[state.affiliations?.[id]?.at(-1)?.to??p.company].name)} · 마지막 접촉 ${e(h[0]?.day||'없음')} · 미결 ${pending.length}건</p>
+ <p>확인할 질문 · ${e(pending[0]?.task||news(p)[0]?.check||'소속과 담당 업무를 확인하세요.')}</p>
+ <details><summary>동명이인 후보 및 소속 이력</summary>
+ ${people.filter(x=>x.id!==p.id&&x.name.toLowerCase().replace(/\s/g,'')===p.name.toLowerCase().replace(/\s/g,'')).map(x=>'<p>'+e(x.name)+' · '+e(org(x).name)+'</p>').join('')||'동일 이름 후보 없음'}
+ ${(state.affiliations?.[id]||[]).map(x=>'<p>'+e(x.date)+' '+e(seed.companies[x.from].name)+' → '+e(seed.companies[x.to].name)+'</p>').join('')}
+ <small>합성 인물만 사용합니다. 기등록 면담과 기관 뉴스는 당시 소속 기준입니다.</small>
+ ${own()?'<select id="moveOrg">'+seed.companies.map((x,i)=>'<option value="'+i+'">'+e(x.name)+'</option>').join('')+'</select><button id="saveOrg">소속 이력 추가</button>':''}</details></div>
  <div class="cn-pass"><div class="cn-identity">${ava(p)}<div><h2>${e(p.name)}</h2><div>${e(p.title)}</div><small>${e(c.en)} · ${e(c.country)}</small></div></div>
  <div class="cn-stats">${[
    ['본인 면담', mine.length + '회'],
@@ -444,7 +452,7 @@ export function createConnect({ esc: e, health, role, toast, latest, goCompany, 
  ]
    .map(([l, v], i) => btn('stat', '<small>' + l + '</small><b>' + e(v) + '</b>', i))
    .join('')}</div></div>
- <div class="p-brief"><b>현장 브리핑 · ${mine.length ? '직접 면담' : h.length ? '동료 면담' : '첫 접점 후보'}</b>
+ <details id="meetingSources"><summary>이 인물의 시장조사 근거·다음 질문</summary><div></div></details><div class="p-brief"><b>현장 브리핑 · ${mine.length ? '직접 면담' : h.length ? '동료 면담' : '첫 접점 후보'}</b>
  <p>${h.length ? e(h[0].day + ' · ' + seed.staff[h[0].staff] + ' / ' + h[0].note.slice(0, 130)) : '이전 면담 기록 없음 · 이름과 소속 확인'}</p>
  <p>${pending.length ? e('다음 약속 · ' + (pending[0].due || '기한 미정') + ' ' + pending[0].task) : '미결 약속 없음'}</p>
  <p>${e(news(p)[0]?.title || '기업 공지 미확인')}</p><small>${e(news(p)[0]?.check || '최근 담당 업무가 바뀌었는지 확인해 보세요.')}</small></div>
@@ -643,6 +651,50 @@ ${(state.trail || [])
               : tab === 'trip'
                 ? trip()
                 : `<div class="cn-grid">${directory()}${profile()}</div>`);
+    const change=root.querySelector('#saveOrg')
+    if(change)change.onclick=async ev=>{
+      ev.stopPropagation()
+      try{const data=await call('affiliation',{company:Number($('#moveOrg').value)});apply(data);draw()}catch(err){warn(err.message)}
+    }
+    const panel=root.querySelector('#meetingSources')
+    if(panel){
+      const who=id,sharedId=person().contactId||'합성 인물 '+(Number(id)+1),links=meetingSources(),text=panel.querySelector('div'),saved=[links.saved[who]||[]].flat()
+      panel.ontoggle=async()=>{
+        if(!panel.open)return
+        text.textContent='근거 조회 중…'
+        try{
+          const {choices}=await request(endpoint('qd/load'),{})
+          if(!panel.isConnected)return
+          text.innerHTML=`<p>${saved.length?saved.map((v,i)=>'<b>'+e(v.date||'기존')+' · '+e(v.label)+'</b><br>'+e(v.question)+' · '+e(v.answer||'미답변')+(own()?'<button type="button" data-reply="'+i+'">답변 기록</button><button type="button" data-share-note="'+i+'">지정 공유 준비</button>':'')+'<br>').join(''):'연결된 자료가 없습니다.'}</p><a href="#research">시장조사 열기 ↗</a>`
+          const shared=await request(endpoint('relay/list'),{})
+          const matched=shared.rows.filter(r=>r.kind==='면담'&&r.stage==='종결'&&r.valid&&r.events[0].data.공유==='승인'&&r.events[0].data.인물===sharedId)
+          text.insertAdjacentHTML('beforeend','<h3>출장 전 브리핑 · 공유 승인된 종결 기록 '+matched.length+'건</h3>'+matched.map(r=>{
+            const v=r.events[0].data;return '<p>'+e(r.closedAt||'')+' · '+e(v.질문)+' → '+e(v.답변)+' / '+e(r.result)+' · '+e(v.근거)+'</p>'
+          }).join(''))
+          for(const el of text.querySelectorAll('[data-reply]'))el.onclick=ev=>{
+            ev.stopPropagation();const a=prompt('합성 답변만 입력하세요. 실제 개인 메모 입력 금지')
+            if(!a?.trim())return
+            saved[+el.dataset.reply].answer=a.trim().slice(0,200);links.set(who,saved);panel.open=false
+          }
+          for(const el of text.querySelectorAll('[data-share-note]'))el.onclick=ev=>{
+            ev.stopPropagation()
+            const note=saved[+el.dataset.shareNote]
+            if(!confirm('이 합성 질문·답변과 근거를 인계함에 준비할까요? 수신자 지정과 공유 승인은 인계함에서 완료합니다.'))return
+            links.share({인물:sharedId,근거:note.label,질문:note.question,답변:note.answer||'답변 대기',조치:note.answer?'회신 검토':'추가 확인'})
+            location.hash='relay'
+          }
+          if(!choices.length||!own())return
+          text.insertAdjacentHTML('beforeend',`<select aria-label="시장 근거">${choices.map(x=>'<option>'+e(x.label)+'</option>').join('')}</select><input placeholder="다음 면담에서 확인할 질문" maxlength="140"><button type="button">면담 근거 저장</button>`)
+          text.querySelector('button:not([data-reply],[data-share-note])').onclick=ev=>{
+            ev.stopPropagation()
+            const question=text.querySelector('input').value.trim()
+            if(!question)return text.querySelector('input').focus()
+            const label=choices[text.querySelector('select').selectedIndex].label
+            saved.push({label,question,date:new Date().toISOString().slice(0,10)});links.set(who,saved);text.textContent=label+' · '+question+' / 누적 '+saved.length+'건'
+          }
+        }catch{text.textContent='근거 조회 실패 · 다시 열어 주세요.'}
+      }
+    }
   }
   function warn(message) {
     error = message;

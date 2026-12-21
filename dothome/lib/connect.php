@@ -149,18 +149,31 @@ function cn_action(string $action,array $data,?callable $transport=null):array {
         $rows=cn_records($seed,$state); $tasks=array_filter(array_merge(...array_column($rows,'actions')),fn($a)=>!$a['closed']);
         $staff=$data['staff']??0;
         if(!is_int($staff)||!isset($seed['staff'][$staff]))$staff=0;
-        $mine=[];$today=0;
+        $mine=[];$today=0;$overdue=0;$upcoming=0;
         foreach($rows as $row)if($row['staff']===$staff)foreach($row['actions'] as $a){
           if($a['closed'])continue;
           $mine[]=($a['due']?:'기한 미정').' · '.$a['task'];
-          if($a['due']&&$a['due']<=date('Y-m-d'))$today++;
+          if($a['due']){
+            if($a['due']===date('Y-m-d'))$today++;
+            elseif($a['due']<date('Y-m-d'))$overdue++;
+            else $upcoming++;
+          }
         }
         sort($mine);
-        return ['staff'=>$seed['staff'][$staff],'mine'=>$mine,'today'=>$today,'open'=>count($tasks),'late'=>count(array_filter($tasks,fn($a)=>$a['due']!==''&&$a['due']<date('Y-m-d'))),
+        return ['staff'=>$seed['staff'][$staff],'mine'=>$mine,'overdue'=>$overdue,'upcoming'=>$upcoming,'today'=>$today,'open'=>count($tasks),'late'=>count(array_filter($tasks,fn($a)=>$a['due']!==''&&$a['due']<date('Y-m-d'))),
                 'unscheduled'=>count(array_filter($tasks,fn($a)=>$a['due']===''))];
     }
     require_demo(($data['version']??null)===$state['version'],'다른 창에서 기록이 바뀌었습니다. 새로고침 후 확인하세요.',409);
     $people=array_merge($seed['people'],$state['contacts']);
+    if($action==='affiliation'){
+        $key=$data['person']??-1;$company=$data['company']??-1;
+        require_demo(is_int($key)&&isset($people[$key])&&is_int($company)&&isset($seed['companies'][$company])&&($data['role']??'')!=='검토자','인물과 기관을 확인하세요.',403);
+        $prior=$state['affiliations'][$key]??[];
+        $last=$prior?end($prior)['to']:$people[$key]['company'];
+        require_demo($last!==$company&&count($prior)<24,'다른 소속을 선택하세요.');
+        $state['affiliations'][$key][]=['date'=>date('Y-m-d'),'from'=>$last,'to'=>$company];
+        return cn_save($state);
+    }
     $rows=cn_records($seed,$state);
     if($action==='export'){
         $event=$data['event']??-1;
@@ -218,7 +231,7 @@ function cn_action(string $action,array $data,?callable $transport=null):array {
         $name=cn_text($data['name']??'',70,2);
         $title=cn_text($data['title']??'',65,1);
         foreach ($people as $existing)require_demo(!($company===$existing['company'] && mb_strtolower($existing['name'])===mb_strtolower($name)),'이름과 회사가 일치하는 인물이 이미 있습니다.');
-        $state['contacts'][]=compact('company','name','title')+['id'=>count($people),'ko'=>'','mail'=>'','attends'=>[$event]];
+        $state['contacts'][]=compact('company','name','title')+['contactId'=>bin2hex(random_bytes(8)),'id'=>count($people),'ko'=>'','mail'=>'','attends'=>[$event]];
         return cn_save($state);
     }
     $staff=$data['staff']??null;$person=$data['person']??null;
