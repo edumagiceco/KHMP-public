@@ -38,7 +38,18 @@ function df_patch($r,$in){
     require_demo($before[$key]!==$value,'기존과 다른 정정값이 필요합니다.');
     $i=array_search($key,DF_PARTS,true);
     if($i!==false)$v['문안'][$i]=$value;else $v[$key]=$value;
-    if(in_array($key,['수량','마감일','통화','인도일'],true)){
+    $extra=$in['extra']??[];
+    require_demo(is_array($extra)&&array_is_list($extra)&&count($extra)<=10&&(!$extra||$r['kind']==='구매'),'구매 정정 항목 확인');
+    $keys=[$key];
+    foreach($extra as $part){
+        $k=fq_choice($part['field']??'',df_options($r['kind'],$old));
+        $val=relay_text($part['value']??'',220);
+        require_demo(!in_array($k,$keys,true)&&$before[$k]!==$val,'중복 또는 미변경 항목');
+        $keys[]=$k;$ix=array_search($k,DF_PARTS,true);
+        if($ix!==false)$v['문안'][$ix]=$val;else $v[$k]=$val;
+    }
+    $affected=array_values(array_intersect($keys,['수량','마감일','통화','인도일']));
+    if($affected){
         $v['본문']=relay_text($in['body']??'',5000);
         require_demo($v['본문']!==$old['본문'],'조건이 바뀐 본문도 함께 대조하세요.');
     }
@@ -51,7 +62,7 @@ function df_patch($r,$in){
     else relay_payload($r['kind'],$v,$r['writer']);
     $after=df_values($v);$diff=[];
     foreach($before as $k=>$x)$diff[]=[$k,$x,$after[$k],$x!==$after[$k]?'변경':'유지'];
-    return [$v,['field'=>$key,'before'=>$before[$key],'after'=>$value,'diff'=>$diff,'impact'=>in_array($key,['수량','인도일','통화','마감일'],true)?'연결 대장 재검토':'대장 기준값 유지']];
+    return [$v,['field'=>$key,'before'=>$before[$key],'after'=>$value,'diff'=>$diff,'extra'=>$extra,'impactKey'=>$affected[0]??$key,'impact'=>$affected?'연결 대장 재검토':'대장 기준값 유지']];
 }
 function df_items($r){
     $v=end($r['events'])['data'];$fields=df_values($v);$docs=[];
@@ -84,7 +95,7 @@ function df_check($r,$bytes){
         foreach($patch['diff'] as [$key,$old,$new,$state])require_demo(($now[$key]??null)===$new,'검토본과 제출값 불일치',409);
     }
     return office_archive($bytes,static function($z)use($r,$docs,$patch){
-        $verified=[];$hits=0;
+        $verified=[];$hits=[];
         foreach($docs as $file=>$fields){
             $raw=office_part($z,$file);$sheet=str_ends_with($file,'.xlsx');$text=df_read($raw,$sheet);
             $clean=fn($v)=>preg_replace('/\s+/u','',(string)$v);
@@ -98,11 +109,11 @@ function df_check($r,$bytes){
                     $ok=in_array($clean($k.'  '.$value),$text,true);
                 }
                 require_demo($ok,'산출 문서 대조 실패 · '.$file.' / '.$k,409);
-                if($patch&&$patch['field']===$k)$hits++;
+                $hits[$k]=($hits[$k]??0)+1;
             }
             $verified[$file]=hash('sha256',$raw);
         }
-        if($patch)require_demo($hits>=2,'정정 대상 문서 반영 부족',409);
+        if($patch)foreach(array_merge([$patch['field']],array_column($patch['extra']??[],'field')) as $key)require_demo(($hits[$key]??0)>=2,'정정 대상 문서 반영 부족',409);
         return $verified;
     });
 }
@@ -150,7 +161,7 @@ function df_impacted($id){
         if(in_array($v['fieldname'],['수량','인도일','마감일','통화'],true))$last=$v;
         $id=$v['child'];
     }
-    return $last;
+    if($last)$last['child']=$id;return $last;
 }
 function df_seen($uid,$pilot,$id):int{
     if(!$pilot)return $_SESSION['seen'][$uid][$id]??0;
@@ -159,4 +170,80 @@ function df_seen($uid,$pilot,$id):int{
 function df_mark($uid,$pilot,$id,$rev):void{
     if(!$pilot){$_SESSION['seen'][$uid][$id]=$rev;return;}
     query_db("INSERT INTO ai4pm_reads VALUES(?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE ver=GREATEST(ver,?),stamp=UTC_TIMESTAMP()",[$uid,$id,$rev,$rev]);
+}
+
+// A follow-up is derived from the immutable source ledger, once per active lineage.
+function df_follow($old,$uid,$lock=false){
+    $target=df_impacted($old['parent']);
+    require_demo($old['kind']==='대장'&&$old['stage']==='종결'&&$old['writer']===$uid&&$target&&$target['phase']==='final'&&!df_version($old['id']),'재검토할 종결 대장이 아닙니다.',409);
+    $id=$target['child'];
+    while($next=df_version($id)){
+        require_demo($next['phase']==='final','정정 검토가 끝난 뒤 진행하세요.',409);
+        $id=$next['child'];
+    }
+    $raw=query_db("SELECT snapshot FROM ai4pm_pass WHERE id=? AND expires>UTC_TIMESTAMP()".($lock?' FOR UPDATE':''),[$id])->fetchColumn();
+    $p=$raw?json_decode($raw,true):null;
+    require_demo($p&&$p['stage']==='종결'&&$p['kind']==='구매'&&in_array($uid,[$p['writer'],$p['receiver']],true)&&relay_valid($p,$uid),'정정 구매본의 접근권한과 유효성을 확인하세요.',409);
+    $dup=query_db("SELECT id FROM ai4pm_pass WHERE writer=? AND expires>UTC_TIMESTAMP() AND JSON_UNQUOTE(JSON_EXTRACT(snapshot,'$.replacesLedger'))=? AND stage NOT IN ('취소','사유 종결','대체 종결') FOR UPDATE",[$uid,$old['id']])->fetchColumn();
+    require_demo(!$dup,'이미 대체 업무가 생성됐습니다.',409);
+    $v=end($old['events'])['data'];$a=end($p['events'])['data'];
+    $v['판본']=(string)((int)$v['판본']+1);
+    $v['계획']=$a['수량'];$v['단위']=$a['단위'];
+    $v['분기']=substr($a['인도일'],0,4).'Q'.ceil((int)substr($a['인도일'],5,2)/3);
+    $v['원본']=$id.' / 이전 대장 '.$old['id'];$v['사유']='상위 변경 대조 · '.$target['fieldname'];
+    return [$p,relay_payload('대장',$v,$uid)];
+}
+function df_overview(&$rows){
+    $idx=[];$families=[];$replacements=[];
+    foreach($rows as $i=>$r){
+        $idx[$r['id']]=$i;
+        if(isset($r['replacesLedger'])&&!in_array($r['stage'],['취소','대체 종결','사유 종결'],true))$replacements[$r['replacesLedger']]=$r['id'];
+    }
+    foreach($rows as &$r){
+        $line=[$r['id']];$x=$r;
+        while(isset($x['previous'],$idx[$x['previous']])&&!in_array($x['previous'],$line,true)){
+            $x=$rows[$idx[$x['previous']]];array_unshift($line,$x['id']);
+        }
+        $r['lineage']=$line;
+        if($r['kind']==='구매')$families[$r['id']]=$line[0];
+    }unset($r);
+    // Include ledgers invisible to a co-reviewer in totals, never in the response.
+    $visibleCount=count($rows);
+    if($families){
+        $keys=array_keys($families);$marks=implode(',',array_fill(0,count($keys),'?'));
+        $q=query_db("SELECT id,snapshot FROM ai4pm_pass WHERE expires>UTC_TIMESTAMP() AND JSON_UNQUOTE(JSON_EXTRACT(snapshot,'$.parent')) IN ($marks)",$keys);
+        while($entry=$q->fetch()){
+            if(isset($idx[$entry['id']]))continue;
+            $x=json_decode($entry['snapshot'],true);
+            if($x['kind']!=='대장')continue;
+            $x['supersession']=df_version($x['id'])?:null;
+            $x['impact']=df_impacted($x['parent']);
+            $x['valid']=relay_valid($x,$x['writer']);
+            if(isset($x['replacesLedger'])&&!in_array($x['stage'],['취소','대체 종결','사유 종결'],true))$replacements[$x['replacesLedger']]=$x['id'];
+            $idx[$x['id']]=count($rows);$rows[]=$x;
+        }
+    }
+    $stats=[];
+    foreach($rows as &$r){
+        if($r['kind']!=='대장'||!$r['parent']||in_array($r['stage'],['취소','사유 종결','대체 종결'],true))continue;
+        $family=$families[$r['parent']]??$r['parent'];
+        $next=$replacements[$r['id']]??null;
+        $r['substitute']=$next&&$idx[$next]<$visibleCount?$next:null;
+        if($r['supersession']&&$r['supersession']['phase']==='final')continue;
+        if($next){
+            $child=$rows[$idx[$next]];
+            $r['resolution']=$child['stage']==='종결'?'대체 종결':'대체 검토 중';
+            continue;
+        }
+        $r['needsReview']=(bool)$r['impact'];
+        if($r['needsReview'])$r['resolution']='재검토 필요';
+        $stats[$family]??=['total'=>0,'open'=>0];
+        $stats[$family]['total']++;
+        if(!$r['valid']||$r['stage']!=='종결'||$r['supersession'])$stats[$family]['open']++;
+    }unset($r);
+    $rows=array_slice($rows,0,$visibleCount);
+    foreach($rows as &$r)if($r['kind']==='구매'){
+        $r['chain']=$stats[$families[$r['id']]]??['total'=>0,'open'=>0];
+        $r['chain']['complete']=$r['valid']&&$r['stage']==='종결'&&!$r['supersession']&&!$r['chain']['open'];
+    }
 }

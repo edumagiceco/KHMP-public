@@ -158,7 +158,7 @@ function relay_action(string $op,array $in,?string $pilot):array{
             $rows[]=$r;
         }
         $backups=$pilot?query_db('SELECT id,expires FROM ai4pm_pass_archive WHERE writer=? ORDER BY expires DESC',[$uid])->fetchAll():[];
-        $rows=cy_related($rows);
+        df_overview($rows);$rows=cy_related($rows);
         require_once __DIR__.'/research.php';
         $catalog=$pilot?research_examples():[];
         return compact('rows','peers','backups','catalog');
@@ -215,6 +215,15 @@ function relay_action(string $op,array $in,?string $pilot):array{
             query_db('UPDATE ai4pm_pass SET rev=?,snapshot=?,stamp=UTC_TIMESTAMP() WHERE id=? AND rev=?',[$r['rev'],encode_data($r),$id,$rev]);
             db()->commit();return ['id'=>$id,'rev'=>$r['rev'],'stage'=>'해소 확인'];
         }
+        if($op==='follow'){
+            require_demo((int)query_db('SELECT COUNT(*) FROM ai4pm_pass WHERE writer=? AND expires>UTC_TIMESTAMP()',[$uid])->fetchColumn()<60,'최대 60건입니다.');
+            [$parentDoc,$v]=df_follow($r,$uid,true);
+            require_demo(($in['target']??'')===$parentDoc['id'],'상위 판본 변경 · 다시 확인하세요.',409);
+            $keep=array_intersect_key($r,array_flip(['writer','receiver','kind','required','cc','order','cohort','checksBy']));
+            $id='PX-'.strtoupper(bin2hex(random_bytes(6)));
+            $r=$keep+['id'=>$id,'replacesLedger'=>$r['id'],'basis'=>$parentDoc['basis'],'parent'=>$parentDoc['id'],'parentRev'=>$parentDoc['acceptedRev']??$parentDoc['rev'],'due'=>date('Y-m-d',strtotime('+7 days')),'events'=>[],'votes'=>[]];
+            $create=true;$rev=0;$custom='수신 대기';
+        }
         if($op==='reopen'){
             require_demo((int)query_db('SELECT COUNT(*) FROM ai4pm_pass WHERE writer=? AND expires>UTC_TIMESTAMP()',[$uid])->fetchColumn()<60,'최대 60건입니다.');
             require_demo($uid===$r['writer']&&$r['stage']==='종결'&&relay_valid($r,$uid),'유효한 종결본의 발신자만 정정 가능합니다.',403);
@@ -226,7 +235,7 @@ function relay_action(string $op,array $in,?string $pilot):array{
             $priorId=$id;$previousRev=$rev;
             $keep=array_intersect_key($r,array_flip(['writer','receiver','basis','parent','parentRev','kind','required','cc','order','cohort','parents','sourceAI','checksBy']));
             $r=$keep+['id'=>$newId,'previous'=>$priorId,'priorRev'=>$previousRev,'due'=>pass_date($in['due']??date('Y-m-d',strtotime('+7 days'))),'patch'=>$patch,'correction'=>$v['정정내용'],'events'=>[],'votes'=>[]];
-            query_db("INSERT INTO ai4pm_doc_versions VALUES(?,?,'open',?,UTC_TIMESTAMP()+INTERVAL 91 DAY)",[$priorId,$newId,$patch['field']]);
+            query_db("INSERT INTO ai4pm_doc_versions VALUES(?,?,'open',?,UTC_TIMESTAMP()+INTERVAL 91 DAY)",[$priorId,$newId,$patch['impactKey']??$patch['field']]);
             $id=$newId;$create=true;$rev=0;$custom='수신 대기';
         }
         if($op==='archive'){
@@ -241,6 +250,29 @@ function relay_action(string $op,array $in,?string $pilot):array{
     }
     $event=['who'=>$pilot??'방문 실습','time'=>date('Y-m-d H:i:s'),'memo'=>$memo];
     if(!$create){
+        if(in_array($op,['accept','finish','close','agree'],true))
+            foreach($r['issues']??[] as $issue)require_demo(isset($issue['confirmed']),'미해결 의견을 먼저 확인하세요.',409);
+        if(in_array($op,['comment','answer','confirmIssue'],true)){
+            require_demo($r['stage']==='검토 중'&&relay_valid($r,$uid),'검토 중인 유효본만 가능합니다.',409);
+            $n=(int)($in['issue']??-1);
+            if($op==='comment'){
+                require_demo($uid===$r['receiver']||in_array($uid,$r['required']??[],true),'검토자 전용',403);
+                $field=fq_choice($in['subject']??'',array_keys(df_values(end($r['events'])['data'])));
+                $r['issues'][]=['by'=>$uid,'field'=>$field,'text'=>$memo,'rev'=>$rev];
+                unset($r['votes'][$uid]);
+            }else{
+                require_demo(isset($r['issues'][$n])&&!isset($r['issues'][$n]['confirmed']),'이미 해결된 의견입니다.',409);
+                if($op==='answer'){
+                    require_demo($r['writer']===$uid,'작성자 전용',403);
+                    $r['issues'][$n]['answer']=$memo;
+                }else{
+                    require_demo($r['issues'][$n]['by']===$uid&&isset($r['issues'][$n]['answer']),'답변을 확인한 검토자 전용',403);
+                    $r['issues'][$n]['confirmed']=$memo;
+                }
+            }
+            $event['issue']=$op==='comment'?count($r['issues'])-1:$n;
+            $custom=$r['stage'];$v=end($r['events'])['data'];
+        }
         if($op==='agree'){
             $check=$r['checksBy'][$uid]??cy_req($r['kind']);
             require_demo(($in['checkItem']??null)===$check,'지정된 검토 항목을 확인하세요.');
@@ -253,14 +285,15 @@ function relay_action(string $op,array $in,?string $pilot):array{
             }
         }
         if(in_array($op,['retire','replace','cancel'],true))query_db("DELETE FROM ai4pm_doc_versions WHERE child=? AND phase='open'",[$id]);
-        if($op==='resend'&&isset($r['patch'])){
+        if($custom!==null){}elseif($op==='resend'&&isset($r['patch'])){
             require_demo($r['kind']!=='면담'||($in['consentTo']??'')===($pilot?$r['receiver']:'본인'),'보완한 면담의 공유 동의가 필요합니다.',403);
             require_demo($r['stage']==='반려'&&$r['writer']===$uid&&relay_valid($r,$uid),'반려된 정정본의 발신자만 재제출할 수 있습니다.',403);
             $base=query_db('SELECT snapshot FROM ai4pm_pass WHERE id=? AND writer=? AND expires>UTC_TIMESTAMP() FOR UPDATE',[$r['previous'],$uid])->fetchColumn();
             require_demo((bool)$base,'원 판본이 만료됐습니다.');
             $source=json_decode($base,true);
             require_demo(df_version($source['id'])['child']===$id&&relay_valid($source,$uid),'원본 상태 변경',409);
-            [$v,$r['patch']]=df_patch($source,['field'=>$r['patch']['field'],'newValue'=>$in['newValue']??null,'body'=>$in['body']??null]);
+            [$v,$r['patch']]=df_patch($source,['field'=>$r['patch']['field'],'newValue'=>$in['newValue']??null,'body'=>$in['body']??null,'extra'=>$in['extra']??($r['patch']['extra']??[])]);
+            query_db("UPDATE ai4pm_doc_versions SET fieldname=? WHERE origin=? AND child=? AND phase='open'",[$r['patch']['impactKey'],$r['previous'],$id]);
             $r['votes']=[];$v['정정내용']=$r['correction']=$memo;
             $custom='수신 대기';
         }else{
@@ -318,6 +351,7 @@ function relay_action(string $op,array $in,?string $pilot):array{
         if(in_array($op,['assign','due','remind'],true)){
             require_demo($owner&&$stage!=='종결','작성자만 진행 중인 업무를 관리할 수 있습니다.',403);
             if($op==='assign'){
+                foreach($r['issues']??[] as $item)require_demo(isset($item['confirmed']),'미해결 의견 확인 후 재배정하세요.');
                 $to=$in['to']??'';
                 require_demo($r['kind']!=='면담'&&($r['kind']!=='시장근거'||($to[1]??'')==='R')&&$pilot&&in_array($to,$peers,true)&&$to!==$r['receiver']&&in_array($stage,['수신 대기','검토 중','처리 중'],true),'담당자 또는 단계 확인',403);
                 $event['from']=$r['receiver'];$r['receiver']=$event['to']=$to;

@@ -18,7 +18,7 @@ export const examples = [
 ];
 export const sections = (s, pilot) => s.sections || fields.map((_, i) => (pilot ? '' : examples[i]));
 export function purchaseForm(s, e, edit, pilot) {
-  return `<details class="f-columns" ${pilot ? 'open' : ''}><summary>추진안 필수 문안 · 7개 항목</summary><p>합성 양식입니다. 각 항목은 4자 이상 작성하세요. 실증 시 담당자가 직접 입력합니다.</p>${fields.map((k, i) => `<label>${k}<textarea data-section="${i}" maxlength="220" rows="2" ${edit ? '' : 'readonly'}>${e(sections(s, pilot)[i])}</textarea></label>`).join('')}</details>`;
+  return `<details class="f-columns" ${pilot ? 'open' : ''}><summary>추진안 필수 문안 · 7개 항목</summary>${edit?`<label>검토 양식 · 2조 발표 기준, 합성용<select id="buyPreset"><option value="">선택</option><option>일반 구매</option><option>정정 공고</option>${s.buy.at(-1)?.sections?'<option>직전 문안 재사용</option>':''}</select></label><button type="button" id="fillPreset">빈 문안만 채우기</button><small>입력한 값과 조건표는 유지됩니다. 예시 문구는 제출 전 확인하세요.</small>`:''}<p>합성 양식입니다. 각 항목은 4자 이상 작성하세요. 실증 시 담당자가 직접 입력합니다.</p>${fields.map((k, i) => `<label>${k}<textarea data-section="${i}" maxlength="220" rows="2" ${edit ? '' : 'readonly'}>${e(sections(s, pilot)[i])}</textarea></label>`).join('')}</details>`;
 }
 export function purchaseDocs(v) {
   const [id, condition, reason, source, basis, ...diff] = v.lines;

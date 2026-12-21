@@ -1,19 +1,19 @@
-import {compareBody,bodyKey,bodyReady,reportBody} from './control.js?v=df1'
-import {relay,measureWork} from './relay.js?v=df1';
-import {five,checkLink,clauses} from './five.js?v=df1';
+import {compareBody,bodyKey,bodyReady,reportBody} from './control.js?v=res1'
+import {relay,measureWork} from './relay.js?v=res1';
+import {five,checkLink,clauses} from './five.js?v=res1';
 import * as up from './uxplus.js?v=u4';
-import {team3} from './team3.js?v=df1';
-import {quarterHome, mount as quarterMount} from './quarterdesk.js?v=df1';
+import {team3} from './team3.js?v=res1';
+import {quarterHome, mount as quarterMount} from './quarterdesk.js?v=res1';
 import { actual, library, ribbon } from './actual.js?v=u3';
 import { initTrace, observe } from './observation.js?v=p20';
-import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=df1';
+import { sections, purchaseForm, purchaseDocs, columnsInfo, trends } from './operations.js?v=res1';
 import { forecastDesk } from './forecast.js?v=w1';
-import { landing, mainNav, documents, learning, experience } from './experience.js?v=df1';
+import { landing, mainNav, documents, learning, experience } from './experience.js?v=res1';
 import { previewFile } from './preview.js?v=1';
 import { createDesk } from './desk.js?v=recover1';
-import { protectWorkspace } from './sync.js?v=df1';
+import { protectWorkspace } from './sync.js?v=res1';
 import { changesDesk, changeSign, outdated } from './changes.js?v=p20';
-import { createConnect } from './connect.js?v=df1';
+import { createConnect } from './connect.js?v=res1';
 import { createResearch } from './research.js?v=recover1';
 import { fieldDesk } from './field.js?v=t32';
 import { costDesk } from './cost.js?v=recover1';
@@ -1638,3 +1638,11 @@ document.onclick = async (e) => {
   }
 };
 render();
+
+document.addEventListener('click',ev=>{
+ if(ev.target.id!=='fillPreset')return
+ const preset=document.querySelector('#buyPreset').value
+ if(!preset)return
+ const start=preset==='직전 문안 재사용'?s.buy.at(-1)?.sections:preset==='정정 공고'?['변경 사유 검토','이전 공고 대조','정정 적용 범위 검토','기존 의견 재확인','변경 안내 창구 확인','재검토 일정 확인','정정 전후 대비표 첨부']:['구매 필요성 검토','직전 구매 이력 확인','구매 조건표 기준 적용','관련 부서 의견 확인','제출 목록 확인','검토 일정 확인','조건대조표 첨부']
+ document.querySelectorAll('[data-section]').forEach((el,i)=>{if(!el.value.trim()&&start?.[i]){el.value=start[i];el.dispatchEvent(new Event('input',{bubbles:true}))}})
+})

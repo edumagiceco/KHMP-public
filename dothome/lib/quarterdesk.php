@@ -349,7 +349,13 @@ function qd_action(string $op,array $in,?string $pilot):array{
             $m=$set['models'][$name][$h];$n=count($rows);$a=0;$b=0;
             foreach($rows as [$date,$real,$base,$full]){$a+=($real-$base)**2;$b+=($real-$full)**2;}
             $a=sqrt($a/$n);$b=sqrt($b/$n);
-            $checks[]=['name'=>$name,'months'=>$h,'n'=>$n,'base'=>$a,'full'=>$b,'expected'=>$m['rmse_full'],'ok'=>$n===$m['n_oos']&&abs($a-$m['rmse_base'])<1e-8&&abs($b-$m['rmse_full'])<1e-8];
+            $moves=$hits=$baseline=0;
+            foreach($rows as [$date,$real,$base,$full])if(abs($real)>0.005){
+                $moves++;$hits+=(($real<=>0)===($full<=>0));$baseline+=(($real<=>0)===($base<=>0));
+            }
+            $direction=$moves?$hits/$moves:null;
+            $match=$moves===$m['n_moved']&&$moves>0&&abs($direction-$m['hit_full'])<1e-8&&abs($baseline/$moves-$m['hit_base'])<1e-8;
+            $checks[]=['name'=>$name,'months'=>$h,'n'=>$n,'base'=>$a,'full'=>$b,'expected'=>$m['rmse_full'],'moved'=>$moves,'hit'=>$direction,'expectedHit'=>$m['hit_full'],'ok'=>$match&&$n===$m['n_oos']&&abs($a-$m['rmse_base'])<1e-8&&abs($b-$m['rmse_full'])<1e-8];
         }
         return ['checks'=>$checks,'asof'=>$d['asof'],'release'=>$d['sources']['Q'][1]];
     }

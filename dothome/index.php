@@ -41,6 +41,6 @@
     </main>
     <dialog></dialog>
     <div id="toast" role="status"></div>
-    <script type="module" src="assets/app.js?v=df1"></script>
+    <script type="module" src="assets/app.js?v=res1"></script>
   </body>
 </html>

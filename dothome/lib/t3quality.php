@@ -83,7 +83,7 @@ function t3prompt():string{
     .'state에는 status를 그대로, refs에는 items의 모든 키를 한 번씩 넣으세요. 항목이 없으면 S2 하나만 넣으세요. '
     .'서버가 verified의 숫자와 각 항목을 본문에 직접 넣습니다. focus에는 보고 대상에 맞는 후속 행정 조언 하나를 한국어 존댓말 한 문장으로 쓰세요. '
     .'현황 재진술, 완료·종결·정정 여부 단정, 수량, 식별번호, 기술 판단은 쓰지 마세요. n=0이면 정정 회신을 요구하지 말고 검증 기록 보관을 권하세요. n>0이고 o=0이면 예외 검토의 필요성을 안내하세요. resolved는 해소 이력으로 현재 미처리나 refs에 넣지 마세요. '
-    .'request는 미처리가 있으면 담당 부서에 보낼 짧은 행정 요청 한 문장, 없으면 정확히 해당 없음. transfer는 처리 상태에 맞는 인계 권고 한 문장입니다. 세 문장에 모두 위 제한을 적용하세요. '
+    .'request는 미처리가 있으면 담당 부서에 보낼 짧은 행정 요청 한 문장, 없으면 정확히 해당 없음. transfer는 처리 상태에 맞는 인계 권고 한 문장이며 미처리가 없으면 정확히 분기 검토 기록을 보관해 주세요. 로 작성합니다. 세 문장에 모두 위 제한을 적용하세요. '
     .'allowed의 행정 행동과 기록 인계만 권하세요. review에 지적이 있으면 transfer에서 지적 분류와 답변 확인을 언급하되 답변이 승인되었다고 간주하지 마세요. '
     .'부분 처리일 때에는 남은 항목의 확인을 권하세요. 회신 접수 건은 재요청보다 대조가 우선입니다.';
 }
@@ -113,7 +113,7 @@ function t3rules($f,$draft):array{
 function t3repair($f):array{
     return ['state'=>$f['status'],'refs'=>array_keys($f['items'])?:['S2'],
             'request'=>$f['o']?'항목별 대조 내역과 확인 근거를 공유해 주세요.':'해당 없음',
-            'transfer'=>$f['o']?'담당자에게 미처리 내역의 확인 순서를 안내해 주세요.':'이번 분기 검증 기록을 인계해 주세요.',
+            'transfer'=>$f['o']?'담당자에게 미처리 내역의 확인 순서를 안내해 주세요.':'분기 검토 기록을 보관해 주세요.',
             'focus'=>$f['o']?'후속 확인 목록의 처리 단계별로 근거를 대조해 주세요.':(!empty($f['n'])?'남아 있는 경고의 예외 검토 근거를 확인하세요.':'이번 분기 검증 내역을 보관해 주세요.')];
 }
 function t3quality(array $state,string $id,array $in,?callable $stub=null):array{
@@ -150,18 +150,28 @@ function t3quality(array $state,string $id,array $in,?callable $stub=null):array
          .'review는 행정 의견 별도 기록입니다. 담당자가 답변하고 검토자가 아직 확인하지 않은 상태와 원자료 경고가 모두 해소된 상태는 양립합니다. '
          .'focus, request, transfer는 조언이며 상태 단정으로 해석하지 마세요. 원표 수치, 단계, 근거 번호, 요청 대상이 사실과 어긋나거나 누락된 경우에만 hold입니다. 양식상 추가 절차나 장소가 필요하다고 추정하지 마세요. 보류 시 해당 field와 W 번호(집계는 S2), 근거와 대체 문장을 주세요. '
          .'일치하면 ok, field=없음, ref=S2, suggestion=없음으로 답하세요. reason은 실제 문장에 근거해 한국어 한 문장으로 작성하세요.';
+        if(!$f['o'])$judge.=' 미처리가 없을 때 transfer의 기록 보관은 신규 인계 요청이 아닙니다. 기록 보관 권고와 모순되지 않습니다. 미처리 항목에 대한 조치 요청이 실제로 있으면 보류하세요.';
         for($round=0;$round<2;$round++){
             $errors=t3rules($f,$draft);
-            $check=$call($other,$schema,$judge,['facts'=>$f,'본문'=>$fixed+$draft],$round?'3조 보완 재검증':'3조 독립 검증');
+            $retry=$round&&empty($trail[0]['rules'])&&isset(($fixed+$draft)[$field])&&$field!=='없음';
+            $review=$fixed+$draft;
+            if($retry){
+                $before=$trail[0]['text']+$trail[0]['draft'];
+                $review=array_filter($review,fn($v,$k)=>$k===$field||$v!==$before[$k],ARRAY_FILTER_USE_BOTH);
+            }
+            $check=$call($other,$schema,$judge.($retry?' 이번에는 본문에 제시한 보완 필드만 대조합니다. 생략된 다른 필드는 이전 검토와 동일하며 누락이 아닙니다.':''),['facts'=>$f,'본문'=>$review],$round?'3조 보완 재검증':'3조 독립 검증');
             $field=$check['field'];$reason=mb_substr($check['reason'],0,240);
             if(!trim($reason))$errors['judge']='판정 사유가 비어 있습니다.';
             if($check['result']==='hold'&&($field==='없음'||!trim($reason)))$errors['judge']='보류 근거가 불완전합니다.';
             if($check['result']==='ok'&&($field!=='없음'||$check['ref']!=='S2'))$errors['judge']='통과 판정과 지적 항목이 충돌합니다.';
             $result=(!$errors&&$check['result']==='ok')?'ok':'hold';
             $trail[]=['draft'=>$draft,'rules'=>$errors,'judge'=>$check,'decision'=>$result,'field'=>$field,
-              'text'=>$fixed,'sentence'=>($fixed+$draft)[$field]??'','cross'=>($errors?'hold':'ok')!==$check['result']];
+              'scope'=>array_keys($review),'text'=>$fixed,'sentence'=>($fixed+$draft)[$field]??'','cross'=>($errors?'hold':'ok')!==$check['result']];
             if($result==='ok'||$round===1)break;
-            $draft=t3repair($f);
+            $fix=t3repair($f);
+            $changedKeys=array_unique(array_merge(array_keys($errors),[$field]));
+            foreach($changedKeys as $key)if(isset($fix[$key]))$draft[$key]=$fix[$key];
+            if(!$f['o'])$draft['transfer']='분기 검토 기록을 보관해 주세요.';
             // Retry factual prose without optional audience-specific recommendations.
             if($field==='summary')$fixed['summary']='[S2] 최초 '.$f['initial'].'건 · 해소 '.count($f['resolved']).'건 · 현재 경고 '.$f['n'].'건 · 대조 완료 '.$f['d'].'건 · 미처리 '.$f['o'].'건 · '.$f['process'];
             if($field==='handoff')$fixed['handoff']=$f['n']?'[S2] 대조 기록 '.(implode(', ',$f['done'])?:'없음')."\n미처리 ".(implode(', ',$f['open'])?:'없음'):'[S2] 현재 미처리 경고 0건 · 해소 이력 '.count($f['resolved']).'건';

@@ -51,7 +51,7 @@ export async function relay(root,c){
  const own=r=>!me||r.writer===me,recipient=r=>!me||r.receiver===me
  const opts=xs=>xs.map(x=>`<option>${e(x)}</option>`).join('')
  const ended=r=>['종결','사유 종결','대체 종결','취소'].includes(r.stage)
- const pending=r=>r.valid&&!ended(r)
+ const pending=r=>r.needsReview||r.valid&&!ended(r)
  const choices=(key,arr)=>arr.map((x,i)=>`<option value="${i}">${e(key+' · '+(x.key||x.file||x.case||x.id||'')+' V'+(x.rev||i+1))}</option>`).reverse().join('')
  const people=type=>peers.map(id=>`<label><input type="checkbox" name="${type}" value="${e(id)}"> ${e(id)}</label>${type==='reviewers'?`<input data-duty="${e(id)}" aria-label="${e(id)} 검토 범위" maxlength="100" placeholder="이 검토자의 필수 확인 항목">`:''}`).join('')
  const readChecks=(el,n)=>[...el.querySelectorAll('[name='+n+']:checked')].map(x=>x.value)
@@ -61,7 +61,13 @@ export async function relay(root,c){
  const today=new Date(Date.now()+32400000).toISOString().slice(0,10)
  const due=r=>ended(r)?r.stage:!r.valid?'사용 중지':!r.due?'기한 미지정':r.due<today?'기한 경과':r.due===today?'오늘 마감':'예정'
  const stageNames=['사용 중지','미확인','대체 종결','사유 종결','취소','수신 대기','검토 중','반려','인수 완료','처리 중','결과 제출','종결']
- const verbs={agree:'의견 승인',disagree:'검토 반려',cancel:'취소',replace:'대체 종결',retire:'사유 종결',reopen:'정정 재개',send:'발신',read:'수신',return:'반려',resend:'재제출',accept:'인수',begin:'후속 생성',finish:'결과 보고',close:'종결',revise:'보완 요청',assign:'재배정',due:'기한 변경',remind:'재요청'}
+ const groups={
+ '재검토 필요':r=>r.needsReview,'대체 검토 중':r=>r.resolution==='대체 검토 중','인수 대기':r=>recipient(r)&&pending(r)&&['수신 대기','검토 중'].includes(r.stage),
+ '검토 요청':r=>r.stage==='검토 중'&&r.required?.includes(me)&&!r.votes?.[me],
+ '보완 요청':r=>own(r)&&r.stage==='반려','정정 진행':r=>r.patch&&pending(r),'참조 알림':r=>r.unread&&r.cc?.includes(me),
+ '마감 임박':r=>pending(r)&&r.due<=new Date(Date.now()+36e5*57).toISOString().slice(0,10),
+ '결과 확인':r=>own(r)&&r.stage==='결과 제출','전체 완료':r=>r.chain?.complete}
+ const verbs={comment:'항목 의견',answer:'답변',confirmIssue:'해결 확인',follow:'변경 대장 재인계',agree:'의견 승인',disagree:'검토 반려',cancel:'취소',replace:'대체 종결',retire:'사유 종결',reopen:'정정 재개',send:'발신',read:'수신',return:'반려',resend:'재제출',accept:'인수',begin:'후속 생성',finish:'결과 보고',close:'종결',revise:'보완 요청',assign:'재배정',due:'기한 변경',remind:'재요청'}
  const action=(op,t)=>`<button type="button" data-relay="${op}">${t}</button>`
  const memo='<label>전달·판정 사유 (4자 이상)<input maxlength="180" name="memo"></label>'
  root.innerHTML=`<div class="spread"><h1>서버 저장·업무 인계</h1><a href="#common">통합 업무함 ↗</a></div>
@@ -69,7 +75,9 @@ export async function relay(root,c){
  ${writer?`<section class="upCard" id="outgoing"><h2>현재 작업에서 보내기</h2>${l?.link&&!l.parent?'<p>로컬 구매와 연결한 대장은 인수 완료된 서버 구매본에서 다시 연결하세요.</p>':''}
  <div class="upActions"><a href="#2">구매 조건 맞추기</a><a href="#ledger">대장</a><a href="#scan">판독</a><a href="#results">성과</a><a href="#team3">후속</a></div>
  ${Object.keys(sources).length?`<div class="upGrid"><label>저장할 최신 작업<select id="kind">${opts(Object.keys(sources))}</select></label><label>받을 사람<select id="recipient">${opts(me?peers:['본인'])}</select></label></div><label>처리 기한<input type="date" name="due" value="${new Date(Date.now()+32400000+7*86400000).toISOString().slice(0,10)}"></label>${filters()}<div id="snapshot"></div>${memo}${action('send',me?'지정 수신자에게 보내기':'내 판본 서버 저장')}`:'등록할 작업이 없습니다. 구매계획과 조건표를 일치시키거나 대장·판독·성과를 먼저 저장하세요.'}</section>`:''}
- <section class="upCard" id="searchRelay"><h2>내 인계함</h2><div class="upGrid"><input type="search" id="queryRelay" placeholder="업무번호·담당자·키워드"><select aria-label="상태 필터" id="scopeRelay">${opts(['전체','보낸 업무','받은 업무','미처리','기한 경과','오늘 마감',...stageNames])}</select></div><p id="counts"></p>${action('seenAll','전체 읽음 처리')}
+ <section class="upCard"><h2>오늘의 업무</h2><div class="upActions">${Object.entries(groups).map(([k,f])=>'<button data-group="'+k+'">'+k+' '+rows.filter(f).length+'건</button>').join('')}</div>
+ <details><summary>변경 영향 · 대장별 조치 ${rows.filter(x=>x.impact).length}건</summary>${rows.filter(x=>x.impact).map(r=>'<p><button data-find="'+r.id+'">'+e(r.id)+'</button> '+e(r.writer)+' · '+e(r.impact.fieldname)+' → '+e(r.impact.child)+' · '+e(r.resolution||'이력')+' '+e(r.substitute||'')+'</p>').join('')}</details></section>
+ <section class="upCard" id="searchRelay"><h2>내 인계함</h2><div class="upGrid"><input type="search" id="queryRelay" placeholder="업무번호·담당자·키워드"><select aria-label="상태 필터" id="scopeRelay">${opts(['전체','보낸 업무','받은 업무','미처리','기한 경과','오늘 마감',...Object.keys(groups),...stageNames])}</select></div><p id="counts"></p>${action('seenAll','전체 읽음 처리')}
  <small>인수 → 후속 업무 생성 → 결과 제출 → 발신자 종결 · 재요청은 인계함에 기록됩니다. 사내 결재와 별도입니다.</small></section>
  ${me?`<details class="upCard" id="archivePanel"><summary>종결 보관함 · ${backups.length}건</summary><p>발신자가 선택한 합성 종결본만 90일간 보관합니다. 읽기 전용으로 복원합니다.</p>${backups.map(b=>`<button type="button" data-backup="${e(b.id)}">${e(b.id)} · ${e(b.expires)} UTC까지 복원</button>`).join('')}<div id="archiveView"></div></details>`:''}
  <div role="status" id="notice"></div><h2>인계 이력 · ${rows.length}건</h2><button data-relay="reload">새로고침</button>
@@ -79,7 +87,7 @@ export async function relay(root,c){
   const mine=left.includes(me)&&(r.order!=='순차'||left[0]===me)
   const lastProof=r.events.findLast(x=>x.proof)
   let cmd=!r.valid?'':recipient(r)&&r.stage==='수신 대기'?action('read','수신 확인'):recipient(r)&&r.stage==='검토 중'?action('return','반려')+(left.length?'':action('accept','인수 완료')):own(r)&&r.stage==='반려'?action('resend','현재 수정본으로 재제출'):''
-  if(r.valid&&r.patch&&own(r)&&r.stage==='반려')cmd=`<label>${e(r.patch.field)} 보완값<input name="newValue" value="${e(r.patch.after)}"></label>${['수량','마감일','통화','인도일'].includes(r.patch.field)?'<textarea name="body">'+e(v.data.본문)+'</textarea>':''}${r.kind==='면담'?'<label><input type="checkbox" name="consentAgain">보완한 면담을 기존 수신자에게 공유 승인</label>':''}${action('resend','보완 정정본 재제출')}`
+  if(r.valid&&r.patch&&own(r)&&r.stage==='반려')cmd=`<label>${e(r.patch.field)} 보완값<input name="newValue" value="${e(r.patch.after)}"></label>${(r.patch.extra||[]).map(a=>'<label>'+e(a.field)+' 보완값<input data-extra="'+e(a.field)+'" value="'+e(a.value)+'"></label>').join('')}${r.kind==='구매'?'<textarea name="body">'+e(v.data.본문)+'</textarea>':''}${r.kind==='면담'?'<label><input type="checkbox" name="consentAgain">보완한 면담을 기존 수신자에게 공유 승인</label>':''}${action('resend','보완 정정본 재제출')}`
   if(r.valid&&mine&&r.stage==='검토 중')cmd=`<label><input type="checkbox" name="duty"> 지정 항목 확인 · ${e(r.checksBy?.[me]||r.condition)}</label>`+action('agree','공동 검토 승인')+action('disagree','반려 의견 제출')
   if(r.valid&&recipient(r)&&r.stage==='인수 완료')cmd=action('begin','후속 업무 생성')
   if(r.valid&&recipient(r)&&r.stage==='처리 중')cmd=`<label>최종 결과물 이름·판본 또는 근거 위치<input name="proof" maxlength="180"></label><label><input type="checkbox" name="checked"> ${e(r.condition)} 확인</label>`+(v.data.미결목록||[]).map(t=>`<label>${e(t)}<input name="answer" placeholder="처리 결과 4자 이상"></label>`).join('')+action('finish','결과 제출')
@@ -95,7 +103,16 @@ export async function relay(root,c){
     <label>정정 항목<select name="field"><option value="">항목 선택</option>${opts(r.editable)}</select></label>
     <p class="upPreview" data-prior>항목을 선택하면 이전 값이 표시됩니다.</p>
     <label>새 값<input name="newValue" maxlength="220"></label>
+    ${r.kind==='구매'?'<details><summary>함께 바꿀 항목 · 필요한 값만 입력</summary>'+r.editable.map(k=>'<label>'+e(k)+'<input maxlength="220" data-extra="'+e(k)+'"></label>').join('')+'</details>':''}
     <label hidden data-editbody>표와 대조할 수정 본문<textarea name="body" maxlength="5000">${e(v.data.본문||'')}</textarea></label><input name="correction" maxlength="180" placeholder="바꿀 항목과 변경 전후"><input type="date" name="due" value="${today}">${r.kind==='면담'?'<label><input type="checkbox" name="consentAgain">기존 수신자 공유 승인</label>':''}${action('reopen','새 정정 업무 생성')}</details>`
+  if(r.needsReview&&own(r)&&r.stage==='종결')cmd+=action('follow','새 구매본으로 대체 대장 인계')
+  if(r.valid&&r.stage==='검토 중'){
+   if(recipient(r)||required.includes(me))cmd+='<label>의견 대상<select name="subject">'+opts([...Object.keys(v.data).filter(k=>k!=='문안'&&k!=='정정내용'),...(r.kind==='구매'?r.editable.slice(0,7):[])])+'</select></label>'+action('comment','사유를 필수 의견으로 등록')
+   for(const [n,t] of (r.issues||[]).entries())if(!t.confirmed){
+    if(own(r))cmd+='<button data-relay="answer" data-issue="'+n+'">의견 '+(n+1)+' 답변</button>'
+    if((!me||t.by===me)&&t.answer)cmd+='<button data-relay="confirmIssue" data-issue="'+n+'">의견 '+(n+1)+' 해결 확인</button>'
+   }
+  }
   return `<section class="upCard" data-refid="${e(r.id)}" data-index="${i}"><small>${e(r.id)} · V${r.rev} · ${me?e(r.writer+' → '+r.receiver):'방문자'}</small><h2>${e(r.kind)} · ${e(r.stage)}</h2>
   <div class="upActions"><small>${e(r.cohort||'구분 전')} · ${e(r.order||'단독')} · ${e(r.cc?.includes(me)?'참조 전용':own(r)?'발신':recipient(r)?'담당':'공동 검토')}</small>${r.unread?action('seen','미확인 · 읽음 처리'):''}${ended(r)?action('bundle','종결 기록 ↓'):''}</div>
   ${required.length?`<p>필수 검토　${required.map(id=>e(id)+' '+e(r.checksBy?.[id]||r.condition)+' '+(r.votes?.[id]?'승인':r.stage==='반려'?'재검토':'대기')).join(' / ')}</p>`:''}
@@ -106,7 +123,11 @@ export async function relay(root,c){
   ${(r.related||[]).map(t=>`<p>연결 결과 · ${e(t.id)} ${e(t.stage)} · ${e(t.result||t.why||'처리 전')}</p>`).join('')}
   ${lastProof?`<p>결과물 · ${e(lastProof.proof)} · ${e(lastProof.condition)}</p>`:''}
   ${r.supersession?`<p class="upPreview">${r.supersession.phase==='final'?'구판 · 새 업무에 사용 금지':'정정 검토 중 · 현재 원본 유효'} · ${e(r.supersession.fieldname)} → ${e(r.supersession.child)}</p>`:''}
-  ${r.impact?'<p class="alert">상위 '+e(r.impact.fieldname)+' 변경 · 반영 보류 / '+e(r.impact.child)+'</p>':''}
+  ${r.chain?'<p class="upPreview">'+(r.chain.complete?'전체 완료':!r.valid?'구판 또는 사용 중지':'전체 완료 대기')+' · 연결 대장 '+r.chain.total+'건 / 남은 검토 '+r.chain.open+'건</p>':''}
+  ${r.lineage?.length>1?'<p>판본 계보 · '+e(r.lineage.join(' → '))+'</p>':''}
+  ${r.replacesLedger?'<p>대체 대상 '+e(r.replacesLedger)+' · 실적·청구액은 이전 값을 가져왔습니다. 대조 후 제출하세요.</p>':''}
+  ${(r.issues||[]).map((t,n)=>'<p class="upPreview">'+(n+1)+' · '+e(t.field)+' / '+e(me?t.by:'방문 실습')+' · '+e(t.text)+' → '+e(t.answer||'답변 대기')+' · '+e(t.confirmed?'해결 확인 · '+t.confirmed:'미해결')+'</p>').join('')}
+  ${r.substitute?'<p>'+e(r.resolution)+' · '+e(r.substitute)+'</p>':r.impact?'<p class="alert">상위 '+e(r.impact.fieldname)+' 변경 · 반영 보류 / '+e(r.impact.child)+'</p>':''}
   ${r.patch?`<div class="upPreview"><b>${e(r.patch.field)} 변경</b><p>${e(r.patch.before)} → ${e(r.patch.after)}</p>${e(r.patch.impact)} · ${r.stage==='종결'&&r.valid?'유효 정정본':'판본 이력'}<details><summary>항목별 비교</summary>${r.patch.diff.map(([k,x,y,z])=>'<p>'+e(k)+' · '+e(z)+' · '+e(x)+(x===y?'':' → '+e(y))+'</p>').join('')}</details></div>`:''}
   ${r.artifact&&['종결','결과 제출'].includes(r.stage)?`<div class="upActions">${action('package','검증 결과물 ZIP ↓')}<small>제출 V${r.artifact.version} · 파일 ${Object.keys(r.artifact.files).length}개 대조 · ${e(r.artifact.digest.slice(0,12))}</small></div>`:''}
   <p>${e(r.basis)} ${e(r.parent)} ${r.valid?'':ended(r)?'이력 보존 · 재사용 금지':'상위 변경 또는 만료 · 사용 중지 및 재검토'}</p>
@@ -127,11 +148,12 @@ export async function relay(root,c){
   let count=0
   root.querySelectorAll('section[data-index]').forEach(el=>{
     const r=rows[+el.dataset.index]
-    const visible=(k==='전체'||k==='미처리'&&pending(r)||k==='미확인'&&r.unread||k==='보낸 업무'&&own(r)||k==='받은 업무'&&recipient(r)||r.stage===k||due(r)===k)&&JSON.stringify(r).toLowerCase().includes(q)
+    const visible=(k==='전체'||groups[k]?.(r)||k==='미처리'&&pending(r)||k==='미확인'&&r.unread||k==='보낸 업무'&&own(r)||k==='받은 업무'&&recipient(r)||r.stage===k||due(r)===k)&&JSON.stringify(r).toLowerCase().includes(q)
     el.hidden=!visible;if(visible)count++
   })
   $('#counts').textContent=count+'건 표시 · 미처리 '+rows.filter(pending).length+'건 · 사용 중지 '+rows.filter(x=>!x.valid&&!ended(x)).length+'건 · 종료 '+rows.filter(ended).length+'건'
  }
+ root.querySelectorAll('[data-group],[data-find]').forEach(b=>b.onclick=()=>{$('#queryRelay').value=b.dataset.find||'';$('#scopeRelay').value=b.dataset.group||'전체';filter();$('#searchRelay').scrollIntoView()})
  $('#queryRelay').oninput=filter;$('#scopeRelay').onchange=filter;filter()
  if($('#kind')){
   const choicesByKind={대장:(s.ledger4||[]).filter(a=>!a.link||a.parent),판독:s.scan5||[],성과:s.measures||[]}
@@ -168,7 +190,7 @@ export async function relay(root,c){
   const k=el.value,pos=['추진 배경과 목적','직전 검토 이력','적용 기준과 예외','협의 부서와 의견','제출 서류·문의 창구','검토 일정과 후속 조치','붙임 목록'].indexOf(k)
   box.querySelector('[data-prior]').textContent='이전 값 · '+(pos<0?data[k]||'':data.문안[pos])
   box.querySelector('[name=newValue]').value=''
-  box.querySelector('[data-editbody]').hidden=!['수량','통화','마감일','인도일'].includes(k)
+  box.querySelector('[data-editbody]').hidden=!box.querySelector('[data-extra]')&&!['수량','통화','마감일','인도일'].includes(k)
  })
  root.onclick=async ev=>{
   if(ev.target.dataset.backup){
@@ -218,6 +240,10 @@ export async function relay(root,c){
     for(const k of ['checked','verified'])data[k]=!!box.querySelector('[name='+k+']')?.checked
     if(['reopen','resend'].includes(op)&&box.querySelector('[name=consentAgain]')?.checked)data.consentTo=me?r.receiver:'본인'
     if(op==='agree'&&box.querySelector('[name=duty]')?.checked)data.checkItem=r.checksBy?.[me]||r.condition
+    if(op==='follow'){data.target=r.impact.child;if(!confirm('정정된 구매본을 기준으로 계획과 분기를 갱신합니다. 기존 실적과 청구액은 인수 후 검토하세요.'))return}
+    if(op==='comment')data.subject=box.querySelector('[name=subject]').value
+    if(b.dataset.issue)data.issue=Number(b.dataset.issue)
+    if(op==='reopen'||op==='resend'&&r.patch)data.extra=[...box.querySelectorAll('[data-extra]')].filter(x=>x.value.trim()).map(x=>({field:x.dataset.extra,value:x.value.trim()}))
     if(op==='send'){
      data.cohort=$('#cohort').value
      if(me&&kind!=='면담'){data.reviewers=readChecks(box,'reviewers');data.cc=readChecks(box,'cc');data.order=$('#order').value;data.checksBy=Object.fromEntries(data.reviewers.map(id=>[id,box.querySelector('[data-duty="'+id+'"]').value.trim()||'근거와 판본 일치 확인']))}

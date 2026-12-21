@@ -411,6 +411,7 @@ export function team3(root,s,log,role,esc,health){
    const names={focus:'보고 권고',request:'요청 문안',transfer:'인계 문안',state:'업무 상태',refs:'근거 목록',summary:'업무 요약',explain:'경고 설명',handoff:'인수인계',letter:'정정 요청'};
    return `<section id="t3quality" class="${a.result==='hold'?'hold':''}">
    <div class="t3line"><b>${label}</b><span>v${a.version} · ${e(a.audience)}용 · ${e(a.status)}</span></div>
+   <p class="upPreview">원자료 · 미처리 ${f.o}건 / 최초 정정 해소 ${Object.keys(f.resolved||{}).length}건　행정 규칙 오류 ${q.ruleErrors}건　문안 · ${e(label)}${a.result==='hold'?' · 담당자가 '+e(names[a.trail?.at(-1)?.field]||'검토 사유')+' 확인 후 보완':''}</p>
    <p>${e(a.summary)}</p>
    <div class="t3cards">${cards([['경고 대조 완료',f.d+' / '+f.n],['미처리',f.o+'건'],['필수 근거 연결률',q.coverage+'%'],['검증 의견 불일치',q.cross+'회']])}</div>
    <p>필수 근거 ${q.matched}/${q.required} · 누락 ${q.missing} · 최종 규칙 위반 ${q.ruleErrors} · ${e(a.mode)} · ${a.usage.calls}회 / ${a.usage.tokens}토큰</p>

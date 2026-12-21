@@ -64,6 +64,8 @@ export async function five(root,page,c){
    <button class="primary" ${edit()?'':'disabled'}>판본 저장</button>　<a href="#changes">기존 변경 대조 ↗</a></form>`)+section('대장 이력 · '+book.length+'건',book.slice().reverse().map(x=>`<p><b>${e(x.key)} V${x.rev} · ${changed(x)?'상위 변경 · 재검토':x.actual===x.plan?'일치':'차이 확인'}</b>　${e(x.origin)}<br>기초 ${x.opening} · 계획 ${x.plan} → 실적 ${x.actual} · 소요 ${x.need} · 차이 ${x.actual-x.plan}개<br>정산 차이 ${num((x.claimed||0)-(x.expected||0))}원 · ${e(x.note)} · ${e(x.date)}</p>`).join('')||'판본을 저장하면 대장별 변경 내역이 남습니다.'))
   root.insertAdjacentHTML('beforeend','<details class="upCard" id="bulk"></details>')
   importLedger(root,book,s,e,edit,rerun)
+  const linked=allPass.filter(x=>x.kind==='대장'&&x.parent)
+  if(linked.length)root.insertAdjacentHTML('afterbegin',section('연결 대장 · 변경 조치',linked.map(x=>'<p>'+e(x.events.at(-1).data.대장)+' · '+e(x.id)+' / '+e(x.parent)+' · '+e(x.resolution||(!x.valid?'사용 중지':x.stage))+' '+e(x.substitute||'')+'</p>').join('')+'<a href="#relay">인계함에서 재검토 →</a>'))
   if(impact.length)root.insertAdjacentHTML('afterbegin',section('정정 영향 대조',impact.map(([row,link])=>'<p>'+e(row.key)+' V'+row.rev+' · '+e(link.fieldname)+' → '+e(link.child)+' / '+(link.phase==='open'?'검토 중':changed(row)?'상위 판본 변경 · 새 유효본에서 재검토':'기준 유지 · 기존 대장 영향 없음')+'</p>').join('')))
   const f=$('form'),a=f.elements
   if(book.length){
@@ -111,9 +113,9 @@ export async function five(root,page,c){
   const layout=JSON.parse(localStorage.getItem(mapKey)||'null')||{mode:'A',order:'UNIT,PERIOD,COUNT,DAYS'}
   fill(head('5조 문서 판독·선택 반영')+section('원본 대조',`<p>합성 4항목 양식만 사용하세요. PDF 지정 쪽·한글 및 영문 이미지 (합성 부서 가팀~라팀은 A~D로 변환, 모호한 영문은 영문 양식에서 확인)·엑셀 첫 시트 A2:B5를 브라우저에서 읽습니다.</p>
   <div class="upActions"><button id="sample">예제 PDF 읽기</button><a href="${template}" download>엑셀 기준 양식 ↓</a></div>
-  <details id="mapping"><summary>엑셀 판독 양식 · 항목 대응</summary><p>변경 후보 첫 시트의 표 위치와 위에서 아래로 읽을 순서를 지정합니다. 수정 대상은 A2:B5 고정입니다.</p>
+  <details id="mapping"><summary>엑셀 판독 양식 · 항목 대응</summary><p>변경 후보 첫 시트의 표 위치와 위에서 아래로 읽을 순서를 지정합니다. 수정 대상은 기본 A2:B5 또는 지정한 대응표를 사용합니다.</p>
   <select id="layout">${['A','C','E'].map(k=>'<option '+(k===layout.mode?'selected':'')+'>'+k+'</option>').join('')}</select><label>항목 열 시작 A·C·E / 데이터는 바로 오른쪽 열<input id="mapOrder" value="${e(layout.order)}"></label><button id="saveMap">기기 양식 저장</button><small id="mapState"></small></details>
-  <label>① 수정 대상 원본 XLSX · 먼저 지정하세요<input id="original" type="file" accept=".xlsx"></label>
+  <label><input type="checkbox" id="targetMap">저장한 열·순서를 수정 대상에도 적용 (원본 열기 전 선택)</label><label>① 수정 대상 원본 XLSX · 먼저 지정하세요<input id="original" type="file" accept=".xlsx"></label>
    <p id="target" class="upPreview">${root.original?e(root.original.file.name)+' · '+e(base.join(' / ')):'기본 양식 사용 · 별도 원본을 지정하면 해당 셀 값을 직접 비교합니다.'}</p>
    <label>② 변경 후보 · PDF 쪽 번호<input type="number" id="scanPage" value="1" min="1" max="1000"></label><label>문자 판독<select id="ocrLang"><option value="eng">영문</option><option value="kor">한글</option></select></label><input id="read" multiple type="file"  accept=".pdf,.png,.jpg,.jpeg,.xlsx"><button id="allScan">대기 문서 일괄 판독</button><div id="allResult"></div><div class="upActions" id="scanList"></div><p id="progress"></p><div class="upGrid"><div id="image"></div><div id="cells"></div></div>`)+section('선택 반영 이력',`<p>결과는 기준 양식의 B2~B5에 누적합니다. 원본 업로드 파일은 변경하지 않습니다.</p>${scan?'<button id="write">검토본 XLSX ↓</button><button id="writeOriginal">대상 원본 복사본 ↓</button>':''}${(s.scan5||[]).slice().reverse().map(x=>`<p>V${x.rev} · ${e(x.file)} · ${e(x.changes.join(' / '))}</p>`).join('')}`))
   const sheet='xl/worksheets/sheet1.xml',text=x=>new TextDecoder().decode(x),xml=x=>new DOMParser().parseFromString(text(x),'application/xml')
@@ -124,6 +126,12 @@ export async function five(root,page,c){
     if(order.length!==4||!labels.every(k=>order.includes(k)))return warn('네 항목을 중복 없이 쉼표로 구분하세요.')
     layout.mode=$('#layout').value;layout.order=order.join(',');localStorage.setItem(mapKey,JSON.stringify(layout))
     serial++;$('#cells').innerHTML='';$('#mapState').textContent='저장 완료 · 후보 파일을 다시 열어 주세요.'
+  }
+  const rates='readRates.'+c.health.storageId
+  function track(type,ok){
+    const log=JSON.parse(sessionStorage.getItem(rates)||'{}')
+    const stats=log[type]??=[0,0];stats[ok?0:1]++
+    sessionStorage.setItem(rates,JSON.stringify(log))
   }
   async function read(file,target=false){
    if(!file)return
@@ -142,7 +150,7 @@ export async function five(root,page,c){
       if(!c||c.querySelector('f'))throw Error('수식이 없는 기준 양식 A2:B5를 확인하세요.')
       return c.getAttribute('t')==='s'?strings[+c.textContent]?.textContent:c.textContent
      }
-     const keyCol=target?'A':layout.mode,valCol=String.fromCharCode(keyCol.charCodeAt(0)+1),order=target?labels:layout.order.split(',')
+     const standard=target&&!$('#targetMap').checked,keyCol=standard?'A':layout.mode,valCol=String.fromCharCode(keyCol.charCodeAt(0)+1),order=standard?labels:layout.order.split(',')
      row=labels.map(k=>{const n=order.indexOf(k)+2;if(value(keyCol+n)!==k)throw Error('항목명과 순서를 확인하세요.');return value(valCol+n)})
      mode='XLSX';view=row.map((v,i)=>`<p>${valCol}${order.indexOf(labels[i])+2} · ${labels[i]}　${e(v)}</p>`).join('')
     }else{
@@ -155,11 +163,24 @@ export async function five(root,page,c){
      if(mode!=='XLSX')throw Error('엑셀 원본만 지정하세요.')
      const digest=await hash(file)
      if(serial!==id)return
-     root.original={row,file,digest};rerun();return
+     root.original={row,file,digest,keyCol:$('#targetMap').checked?layout.mode:'A',order:$('#targetMap').checked?layout.order.split(','):labels};rerun();return
     }
     progress(mode+' · '+file.name+' · 판독값을 직접 대조한 뒤 선택하세요.')
     $('#image').innerHTML=view
+    track(pdf?'PDF':mode==='XLSX'?'XLSX':'이미지',true)
     $('#cells').innerHTML=row.map((v,i)=>`<label><input type="checkbox" value="${i}" ${v===base[i]?'disabled':''}> ${labels[i]}　${e(base[i])} → ${e(v)}</label>`).join('')+`<button id="apply" ${edit()?'':'disabled'}>선택 항목만 반영</button>`
+    $('#cells').insertAdjacentHTML('beforeend','<details id="truth"><summary>판독 평가 · 원문 정답과 대조</summary><label>원문 4개 값 (쉼표 구분, 미입력 시 평가 제외)<input id="gold" placeholder="A,2026Q3,10,7"></label><p id="goldStats"></p></details>')
+    const quality=()=>{
+      if(!$('#gold').value.trim())return null
+      const gold=$('#gold').value.split(',').map(x=>x.trim())
+      if(gold.length!==4||gold.some((v,i)=>![/^[A-Z]$/,/^20\d\dQ[1-4]$/, /^\d{1,6}$/, /^\d{1,4}$/][i].test(v)))return {error:true}
+      const wrong=row.flatMap((v,i)=>gold[i]!==v?[i]:[])
+      return {wrong,selectedWrong:wrong.filter(i=>$('#cells input[value="'+i+'"]').checked),mode}
+    }
+    $('#cells').oninput=()=>{
+      const q=quality()
+      $('#goldStats').textContent=!q?'평가 제외':q.error?'원문 네 값의 형식을 확인하세요.':'판독 4/4 · 일치 '+(4-q.wrong.length)+'/4 · 오인식 '+(q.wrong.map(i=>labels[i]).join(', ')||'없음')+' · 오반영 후보 '+q.selectedWrong.length+'건'
+    }
     const flags=row.flatMap((v,i)=>{
      if(v===base[i])return []
      if(i===1)return ['분기 변경']
@@ -172,11 +193,15 @@ export async function five(root,page,c){
      if(flags.length&&!$('#checkFlag').checked)return progress('의심값을 원문과 대조하고 확인을 선택하세요.')
      const selected=[...root.querySelectorAll('#cells input[value]:checked')].map(x=>+x.value)
      if(!selected.length)return progress('변경된 항목을 선택하세요.')
-     s.scan5=[...(s.scan5||[]),{file:file.name+(pdf?' · '+pageNo+'쪽':''),flags,target:root.original?.digest||'',before:[...base],selected,rev:(scan?.rev||0)+1,row:base.map((x,i)=>selected.includes(i)?row[i]:x),changes:selected.map(i=>labels[i]+' '+base[i]+' → '+row[i])}]
+     const evaluation=quality()
+     if(evaluation?.error||evaluation?.selectedWrong.length)return progress('정답과 다른 선택값 또는 정답 형식 오류 · 반영 중지')
+     s.scan5=[...(s.scan5||[]),{evaluation,file:file.name+(pdf?' · '+pageNo+'쪽':''),flags,target:root.original?.digest||'',before:[...base],selected,rev:(scan?.rev||0)+1,row:base.map((x,i)=>selected.includes(i)?row[i]:x),changes:selected.map(i=>labels[i]+' '+base[i]+' → '+row[i])}]
      rerun()
     }
    }catch(err){
     if(target||id!==serial)return progress('원본 확인 실패 · '+err.message)
+    track(pdf?'PDF':/\.xlsx$/i.test(file.name)?'XLSX':'이미지',false)
+    $('#cells').oninput=null
     progress('반영 보류 · '+err.message)
     $('#cells').innerHTML='<details id="correctScan"><summary>판독 실패 · 원본을 확인하고 직접 정정</summary><p>파일을 별도로 열어 네 항목과 쪽 번호를 대조하세요. 직접 입력은 OCR 성공 건수에서 제외합니다.</p>'+labels.map((k,i)=>'<label>'+k+' · 기존 '+e(base[i])+'<input data-manual="'+i+'"></label>').join('')+'<label>정정 이유<input id="manualWhy" maxlength="90"></label><button id="manualConfirm">형식 재검증 후 정정본 저장</button></details>'
     $('#manualConfirm').onclick=()=>{
@@ -230,15 +255,17 @@ export async function five(root,page,c){
      if((total+=x.originalSize)>12e6||/vbaProject|externalLinks|embeddings|\.\.\//i.test(x.name))throw Error('이 형식은 지원하지 않습니다.')
      return true
    }})
+   const col=custom?root.original.keyCol||'A':'A',val=String.fromCharCode(col.charCodeAt(0)+1),order=custom?root.original.order||labels:labels
+   const dest=labels.map(k=>val+(order.indexOf(k)+2))
    const doc=xml(z[sheet]),ss=z['xl/sharedStrings.xml']?[...xml(z['xl/sharedStrings.xml']).querySelectorAll('si')]:[]
    for(let i=0;i<4;i++){
-    const a=doc.querySelector('c[r="A'+(i+2)+'"]')
+    const a=doc.querySelector('c[r="'+col+(order.indexOf(labels[i])+2)+'"]')
     if(!a||(a.getAttribute('t')==='s'?ss[+a.textContent]?.textContent:a.textContent)!==labels[i])throw Error('기준 항목 위치가 다릅니다.')
    }
    if(custom&&!scan.selected)throw Error('선택 기록이 있는 새 판본을 만드세요.')
    let xmlText=text(z[sheet])
    scan.row.forEach((v,i)=>{
-    const cell='B'+(i+2),el=i<2?'t':'v'
+    const cell=dest[i],el=i<2?'t':'v'
     if(custom&&!scan.selected.includes(i))return
     const source=doc.querySelector('c[r="'+cell+'"]')
     if(!source||source.querySelector('f'))throw Error('대상 셀 누락 또는 수식 포함 · 반영 중지')
@@ -258,7 +285,7 @@ export async function five(root,page,c){
    for(const key of parts)if(!outParts[key]||outParts[key].length!==z[key].length||z[key].some((b,i)=>b!==outParts[key][i]))throw Error('차트 또는 시트 변경 감지')
 
    for(const c of doc.querySelectorAll('c')){
-    const ref=c.getAttribute('r'),i=['B2','B3','B4','B5'].indexOf(ref)
+    const ref=c.getAttribute('r'),i=dest.indexOf(ref)
     const after=check.querySelector('c[r="'+ref+'"]')
     if(!after||after.getAttribute('s')!==c.getAttribute('s'))throw Error('서식 변경 · 저장 중지')
     if(i>=0&&(!custom||scan.selected.includes(i))){if(after.textContent!==String(scan.row[i]))throw Error('선택값 불일치')}
@@ -306,7 +333,18 @@ export async function five(root,page,c){
     const fees=new Map(completed.filter(x=>x.basis&&Number.isFinite(x.nano)).map(x=>[x.basis,x.nano]))
     return '<p><b>'+k+'</b> · '+list.length+'건 / 종결 '+completed.length+'건 / 지연 종결 '+overdue.length+'건 / 반려·재작업 '+list.flatMap(r=>r.events).filter(v=>['return','disagree','revise'].includes(v.op)).length+'회 / 근거별 중복 제외 비용 '+(fees.size?num([...fees.values()].reduce((x,y)=>x+y,0)*1327.7/1e9)+'원':'미집계')+'</p>'
  }).join('')+'<small>시험용 과거 기한은 현업 실적과 분리합니다. 같은 자료의 비용은 각 구분에서 한 번 집계합니다.</small>')
- const results=cohortTable+section('전체 인계 기록 · 시험 포함',`<p>종결 ${done.length} / ${allPass.length}건 · 평균 경과 ${elapsed.length?num(elapsed.reduce((a,b)=>a+b,0)/elapsed.length)+'분':'표본 없음'} · 반려 ${allEvents.filter(x=>x.op==='return').length}건 · 보완 ${allEvents.filter(x=>x.op==='revise').length}건</p><p>종결된 구매의 분기 근거당 AI 비용 · ${costs.size?num([...costs.values()].reduce((a,b)=>a+b,0)*1327.7/1e9/costs.size)+'원':'표본 없음'} (같은 근거 중복 제외, 단가 확인 ${costs.size}건)</p>`)
+ const samples=(s.scan5||[]).filter(x=>x.evaluation)
+ const accuracy=section('판독 실증 · 원문 정답을 제공한 반영본', [...new Set(samples.map(x=>x.evaluation.mode))].map(mode=>{
+   const set=samples.filter(x=>x.evaluation.mode===mode),n=set.length*4,bad=set.reduce((n,x)=>n+x.evaluation.wrong.length,0),errors=set.reduce((n,x)=>n+x.evaluation.selectedWrong.length,0)
+   return '<p>'+e(mode)+' · 판독 '+n+'항목 / 일치 '+num(100*(n-bad)/n)+'% · 오인식 '+num(100*bad/n)+'% · 오반영 '+errors+'건</p>'
+ }).join('')||'평가한 판독본 없음')
+ const closure=section('종결과 영향 해소 · 현재 열람 범위', ['구매','대장','후속','판독'].map(k=>{
+   const a=done.filter(x=>x.kind===k),re=a.filter(x=>x.previous),changed=allPass.filter(x=>x.kind===k&&x.impact&&!x.supersession)
+   const mins=rows=>rows.length?num(rows.reduce((n,x)=>n+(Date.parse(x.events.at(-1).time.replace(' ','T'))-Date.parse(x.events[0].time.replace(' ','T')))/60000,0)/rows.length)+'분':'표본 없음'
+   return '<p>'+k+' · 종결 '+a.length+'건 / 평균 '+mins(a)+' · 재종결 '+re.length+'건 / 평균 '+mins(re)+' · 반려 경험 '+a.filter(x=>x.events.some(t=>['return','disagree','revise'].includes(t.op))).length+'건'+(k==='구매'?' · 전체 완료 '+a.filter(x=>x.chain?.complete).length+'건':'')+(changed.length?' · 대체 종결 '+changed.filter(x=>x.resolution==='대체 종결').length+'/'+changed.length:'')+'</p>'
+ }).join('')+'<small>시험 포함 · 대기시간 포함 경과시간이며 실제 근무시간과 다를 수 있습니다.</small>')
+ const reads=Object.entries(JSON.parse(sessionStorage.getItem('readRates.'+c.health.storageId)||'{}'))
+ const results=closure+section('이 탭의 판독 성공률 · 단일 파일',reads.map(([k,[yes,no]])=>'<p>'+e(k)+' · 4개 값 판독 '+yes+'/'+(yes+no)+'건 ('+num(yes*100/(yes+no))+'%) · 실패 '+no+'건</p>').join('')||'기록 없음')+accuracy+cohortTable+section('전체 인계 기록 · 시험 포함',`<p>종결 ${done.length} / ${allPass.length}건 · 평균 경과 ${elapsed.length?num(elapsed.reduce((a,b)=>a+b,0)/elapsed.length)+'분':'표본 없음'} · 반려 ${allEvents.filter(x=>x.op==='return').length}건 · 보완 ${allEvents.filter(x=>x.op==='revise').length}건</p><p>종결된 구매의 분기 근거당 AI 비용 · ${costs.size?num([...costs.values()].reduce((a,b)=>a+b,0)*1327.7/1e9/costs.size)+'원':'표본 없음'} (같은 근거 중복 제외, 단가 확인 ${costs.size}건)</p>`)
  const comparison=section('동일 과제 전후 비교',records.length?records.map(m=>'<p>'+e(m.case)+' · '+e(m.team)+' · '+num(m.t0-m.t1)+'분 절감 · 수정 '+num(m.r1-m.r0)+'건 / 누락 '+num(m.m1-m.m0)+'건 변화</p>').join(''):'직접 측정값을 등록하세요.')
  const finalAI=done.filter(x=>x.kind==='구매'&&x.sourceAI?.models?.some(m=>m.startsWith('gpt-')))
  const screening=section('유료 근거가 있는 구매 종결본',finalAI.length?`<p>종결본 ${finalAI.length}건 · 재작업 없이 종결 ${num(100*finalAI.filter(x=>!x.events.some(t=>t.op==='resend')&&!x.previous).length/finalAI.length)}% (반려 재제출·정정 없이 종결한 비율) · 최초 보류 후 재검증 ${finalAI.filter(x=>x.sourceAI.first).length}건</p><small>초안 채택률은 아래 담당자 선택 기준입니다.</small>`:'대상 기록 없음')
@@ -336,8 +374,8 @@ export async function five(root,page,c){
  $('#rerun').onclick=async()=>{
   try{
    const r=await get('qd/replay')
-   $('#comparison').innerHTML=`<h3>원본 지표 일치 ${r.checks.filter(x=>x.ok).length} / ${r.checks.length}</h3><p>1조 합성 표본외 예측열에서 다시 산출한 평균제곱근오차(RMSE)입니다. 새 학습이나 실가격 예측이 아닙니다.</p>`+
-    r.checks.map(x=>`<p>${e(x.name)} · ${x.months}개월 · ${x.n}건 · 기준 ${x.base.toFixed(6)} / 뉴스 반영 ${x.full.toFixed(6)} · 원본 ${x.expected.toFixed(6)} · ${x.ok?'일치':'재확인'}</p>`).join('')
+   $('#comparison').innerHTML=`<h3>원본 지표 일치 ${r.checks.filter(x=>x.ok).length} / ${r.checks.length}</h3><p>1조 합성 표본외 예측열에서 다시 산출한 평균제곱근오차(RMSE)입니다. 방향 평가는 1조 08번 코드의 변동폭 0.005 초과 기준입니다. 제외 항목은 재학습과 실가격 예측입니다.</p>`+
+    r.checks.map(x=>`<p>${e(x.name)} · ${x.months}개월 · ${x.n}건 · 기준 ${x.base.toFixed(6)} / 뉴스 반영 ${x.full.toFixed(6)} · 원본 ${x.expected.toFixed(6)} · 변동월 ${x.moved}건 방향 일치 ${(100*x.hit).toFixed(1)}% / 원본 ${(100*x.expectedHit).toFixed(1)}% · ${x.ok?'일치':'재확인'}</p>`).join('')
   }catch(err){warn(err.message)}
  }
  if(!edit())root.querySelectorAll('form button').forEach(b=>b.disabled=true)
