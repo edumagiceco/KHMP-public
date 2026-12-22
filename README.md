@@ -68,3 +68,26 @@ php dothome/tests/market.php
 
 비공개 데이터가 필요한 시험과 일부 환경 의존 시험은 생략될 수 있습니다. 현재 `dothome/tests/briefing_export.php`의 고정 쪽수 검사와 `dothome/tests/office.php`의 분기 엑셀 반환 형식 검사는 현행 출력과 맞지 않아 실패합니다.
 
+
+## FuelOffice 1.5.0 · Windows x64
+
+Windows 소스는 [windows](windows), 합성 검토 인계 화면과 서버는 [dothome](dothome)에 있습니다. 실행 시 외부 LLM이나 인터넷 연결이 필요하지 않습니다. 5조의 주기계획 변경 이력, 원본 대조, 미결 처리, 암호화 인계 및 종결 증빙을 다룹니다. 검토 종결은 기술적 승인과 구분합니다.
+
+### 로컬 빌드
+
+저장소에는 제출 원본, 원문을 내장한 생성 파일, 개인 업무 자료와 실행 바이너리가 없습니다. 5조 기능을 포함한 빌드에는 사용 권한이 있는 5조 공개판 v1.0 ZIP과 Electron 43.8.10 Windows x64 공식 배포 ZIP이 필요합니다. 두 파일은 저장소 외부에서 준비합니다. 일반 웹 패키지는 아래의 첫 번째 Python 명령을 생략하면 주기계획 모듈 없이 생성됩니다.
+
+Python 3, python-pptx, PHP CLI를 준비하고 저장소 루트에서 실행합니다. 출력 ZIP이 이미 있으면 기존 파일을 보관한 후 다른 폴더로 옮겨 주세요.
+
+~~~sh
+mkdir -p delivery
+python3 windows/team5/prepare.py "/path/to/team5-public-v1.0.zip"
+python3 scripts/package_dothome.py delivery/web.zip
+python3 windows/package.py "/path/to/electron-v43.8.10-win32-x64.zip" delivery/FuelOffice-1.5.0-win-x64.zip
+~~~
+
+준비 과정에서 5조 HTML과 샘플을 로컬에 생성합니다. 생성된 웹 패키지와 Windows 배포본에도 해당 자료가 포함되므로 원본의 공유 범위를 확인하세요. 실제 운영 설정과 인증 파일은 공개 저장소의 예제와 별도로 관리하세요.
+
+### 자체 시험
+
+Windows에서 새 폴더에 압축을 모두 풀고 FuelOffice.exe를 실행합니다. SelfTest.cmd는 임시 프로필에서 700개 항목을 검증하며 FuelOffice-test.json에 기록합니다. [사용 안내](windows/README.txt)에서 백업, 판본 관리와 인계 순서를 확인할 수 있습니다. 합성 자료의 검증 결과는 현장 정확도나 매크로 호환성을 보장하지 않습니다. 일반 DB와 일반 내보내기는 평문이며 .foenc만 암호화됩니다.

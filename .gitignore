@@ -40,3 +40,14 @@ out-hwp-check/
 !dothome/assets/samples/field-buy.xlsx
 *.hwpx
 !dothome/assets/office/*.hwpx
+
+# Local-only inputs, derived team submissions and user records
+/windows/team5/public/
+/dothome/lib/team5demo.gz
+*.ai4pm
+*.fuelbackup
+*.foarchive
+*.foenc
+*.xlsm
+*.onnx
+*.exe

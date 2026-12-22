@@ -37,6 +37,7 @@ export async function relay(root,c){
  const {rows,peers,backups=[],catalog=[]}=await api('list')
  const $=q=>root.querySelector(q)
  const sources={}
+ if(window.__cycleRelay)sources.주기검토=window.__cycleRelay
  const a=s.p.PLAN,l=s.ledger4?.at(-1),x=s.scan5?.at(-1),m=s.measures?.at(-1)
  if(bodyReady(s)&&!diff().length&&a.length===4)sources.구매={본문:s.passage??templateBody(a),수량:a[0],통화:a[2],마감일:a[1],인도일:a[3],단위:'개',사유:s.reason,문안:sections(s,me)}
  if(l&&(!l.link||l.parent))sources.대장={대장:l.code,판본:l.rev,기초:l.opening,소요:l.need,분기:l.period,단위:l.unit||'개',계획:l.plan,실적:l.actual,원본:l.origin,사유:l.note,대조액:l.expected||0,청구액:l.claimed||0}

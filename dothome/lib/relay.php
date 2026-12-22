@@ -45,6 +45,17 @@ function pass_date($v):string{
 }
 function complete_stage($stage):bool{return in_array($stage,['인수 완료','처리 중','결과 제출','종결'],true);}
 function relay_payload(string $kind,array $a,string $uid):array{
+    if($kind==='주기검토'){
+        $v=relay_fields($a,['업무번호','판본','일정','조건','연계행','차이','점검','검토의견']);
+        require_demo(preg_match('/^[a-f0-9-]{36}$/D',$v['업무번호'])===1,'합성 업무 번호 확인');
+        foreach(['일정','조건','연계행','차이','점검'] as $key)require_demo(preg_match('/^[0-9]{1,6}$/D',$v[$key])===1,'합성 건수 확인');
+        require_demo((int)$v['연계행']>0,'연계 자료 확인');
+        $v['검토의견']=relay_text($v['검토의견'],180,4);
+        $v['미결목록']=['3조 인수본과 연계 '.$v['연계행'].'행 대조'];
+        if((int)$v['차이'])$v['미결목록'][]='반영 차이 '.$v['차이'].'건 처리 근거';
+        if((int)$v['점검'])$v['미결목록'][]='점검 '.$v['점검'].'건 대조 근거';
+        return $v;
+    }
     if($kind==='시장근거'){
         require_once __DIR__.'/research.php';
         $catalog=research_examples();$items=$a['items']??[];
@@ -374,7 +385,7 @@ function relay_action(string $op,array $in,?string $pilot):array{
             }
             if($op==='finish'){
                 $r['result']=$memo;
-                if(in_array($r['kind'],['후속','묶음'],true)){
+                if(in_array($r['kind'],['후속','묶음','주기검토'],true)){
                     require_demo(is_array($in['answers']??null)&&count($in['answers'])===count($v['미결목록']??[]),'모든 미결 항목을 확인하세요.');
                     $event['answers']=array_map(fn($x)=>relay_text($x,180,4),array_values($in['answers']));
                 }

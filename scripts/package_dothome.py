@@ -83,6 +83,11 @@ def package(output):
         }:
             raise ValueError(src)
         files['html/ai4pm/' + src.relative_to(base).as_posix()] = src
+    if (base / 'lib/team5demo.gz').is_file():
+        for name in ('cycle140.php','lib/cycleReader.js','lib/team5demo.gz'):
+            files['html/ai4pm/' + name] = base / name
+    else:
+        files['html/ai4pm/cycle140.php'] = base / 'cycle140.php'
     manifest = []
     with ZipFile(output, 'x', ZIP_DEFLATED, compresslevel=9) as z:
         for name, src in sorted(files.items()):

@@ -1,5 +1,5 @@
 import {compareBody,bodyKey,bodyReady,reportBody} from './control.js?v=res1'
-import {relay,measureWork} from './relay.js?v=res1';
+import {relay,measureWork} from './relay.js?v=t150';
 import {five,checkLink,clauses} from './five.js?v=res1';
 import * as up from './uxplus.js?v=u4';
 import {team3} from './team3.js?v=res1';
